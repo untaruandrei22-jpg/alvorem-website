@@ -1,3 +1,5 @@
+import type { ProjectId } from "../components/showroom/model.ts";
+
 export const serviceOptions = [
   ["bi", "Enterprise BI and reporting", "BI enterprise și raportare"],
   ["automation", "Data analytics and automation", "Analiză și automatizare de date"],
@@ -12,9 +14,21 @@ export const workloadOptions = [
   ["5-10h", "5–10h", "5–10h"],
   ["10-20h", "10–20h", "10–20h"],
   ["project", "Project-based", "Pe proiect"],
+  ["unsure", "Not sure yet", "Încă nu știu"],
 ] as const;
 
 export const contactLengths = { name: 100, company: 140, email: 254, country: 100, description: 4000 };
 
 // The DEV Worker overwrites this header before forwarding a contact POST.
 export const contactOriginHeader = "x-alvorem-contact-origin";
+
+export type ContactService = (typeof serviceOptions)[number][0];
+
+export const demoService = {
+  executive: "bi", procurement: "automation", migration: "quality",
+  monitoring: "maintenance", matching: "automation", finance: "bi",
+} as const satisfies Record<ProjectId, ContactService>;
+
+export function contactService(value: string | string[] | undefined): ContactService | undefined {
+  return serviceOptions.find(([id]) => id === value)?.[0];
+}

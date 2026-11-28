@@ -8,11 +8,11 @@ import type { Locale } from "./model";
 import style from "./showroom.module.css";
 
 const technologies: readonly { name: string; logo?: string }[] = [
-  { name: "Power BI" }, { name: "Tableau" }, { name: "Tableau Server" },
-  { name: "Talend" }, { name: "BigQuery" }, { name: "Google Cloud" },
-  { name: "SQL Server" }, { name: "Oracle" },
-  { name: "Python", logo: "/showroom-tech/python.svg" }, { name: "Dataiku" },
-  { name: "dbt", logo: "/showroom-tech/dbt.png" }, { name: "Excel" },
+  { name: "Microsoft Power BI" }, { name: "Tableau" }, { name: "Tableau Server" },
+  { name: "Talend" }, { name: "Google BigQuery" }, { name: "Google Cloud" },
+  { name: "Microsoft SQL Server" }, { name: "Oracle" },
+  { name: "Python®", logo: "/showroom-tech/python.svg" }, { name: "Dataiku" },
+  { name: "dbt™", logo: "/showroom-tech/dbt.png" }, { name: "Microsoft Excel" },
 ];
 
 export function TechnologyMarquee({ locale }: { locale: Locale }) {
@@ -31,7 +31,7 @@ export function TechnologyMarquee({ locale }: { locale: Locale }) {
           {[false, true].map(copy =>
             <ul key={String(copy)} aria-hidden={copy || undefined} data-duplicate={copy || undefined}>
               {technologies.map(({ name, logo }) =>
-                <li key={name}>{logo && <Image src={logo} alt="" width={25} height={25} unoptimized />}<span>{name}</span></li>
+                <li key={name}>{logo && <Image src={logo} alt="" width={36} height={36} unoptimized />}<span>{name}</span></li>
               )}
             </ul>
           )}

@@ -56,3 +56,28 @@ Next.js 16.4.6 and OpenNext Cloudflare 1.20.19 remediate inherited audit finding
 ## Rollback and publication boundary
 
 The existing homepage components, brand assets, legacy routes and APIs remain in the repository. Unset the showroom flag on a release-mode preview, or set it to zero and restart local development, to return to the original concept. The draft PR stays open for evaluation. Any future production switch requires a separate explicit decision about the public host gate, preview access, deployment and DNS.
+
+## V3 technology references
+
+The marquee represents technologies used in the independent consultancy's work. The assets are served locally, and the display includes attribution and a statement of independence.
+
+| Technology | Display | Official basis |
+| --- | --- | --- |
+| Microsoft Power BI | Name | [Microsoft brand guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks) and the [Power Platform icon terms](https://learn.microsoft.com/en-us/power-platform/guidance/icons). The latter permits architecture diagrams, documentation and training within its scope. |
+| Microsoft SQL Server | Name | [Microsoft brand guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks). A logo grant for this use has not been verified. |
+| Microsoft Excel | Name | [Microsoft 365 trademark guidelines](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/mscle/documents/presentations/Microsoft_365_trademark_guidelines_2024_.pdf) and [Microsoft permissions](https://www.microsoft.com/en-us/legal/intellectualproperty/copyright/permissions). |
+| Tableau, Tableau Server | Names | [Salesforce trademark guidelines](https://www.salesforce.com/company/legal/tmcusageguidelines/) and [Tableau terms](https://www.tableau.com/tos). |
+| Talend | Name | [Qlik trademarks](https://www.qlik.com/us/legal/trademarks) and [Qlik logo policy](https://assets.qlik.com/image/upload/v1718726024/qlik/docs/Legal/Policies/qlik-logo-and-trademark-policy_qkhsg5.pdf). |
+| Google BigQuery, Google Cloud | Names | [Google brand guidance](https://partnermarketinghub.withgoogle.com/brands/google/branding-guidelines/how-to-show-googles-brand/) and the [Cloud diagram icon library](https://cloud.google.com/icons). Commercial marquee use of the icons requires permission. |
+| Oracle | Name | [Oracle third-party logo guidelines](https://www.oracle.com/legal/logos/) require written authorization for the logo. |
+| Python | Official standalone mark, unaltered | [Python trademark policy](https://www.python.org/psf/trademarks/) and [official mark assets](https://www.python.org/community/logos/). The marque identifies the Python language. |
+| Dataiku | Name | [Dataiku media kit](https://www.dataiku.com/company/media-kit) and [Dataiku terms](https://www.dataiku.com/legal/dataiku-website/terms-of-service). Promotion rights for this use were not verified. |
+| dbt | Official mark | [dbt Labs trademark policy](https://www.getdbt.com/dbt-assets/dbt-trademark-guidelines), data-stack graphic exception. Display the authentic product role, same-sized logo frames and the non-affiliation statement together. |
+
+## Commercial email readiness
+
+The domain's MX resolves to Google's `smtp.google.com`. Prior correspondence references `hello@alvorem.ro`. The connected mailbox is a different account, and a search for recent inbound delivery to the commercial address found no matches. Domain-level routing and historical correspondence do not establish current delivery to that mailbox or permission to send from it. Keep the address out of the lead UI until a mailbox owner or administrator verifies it.
+
+The six demo CTAs preselect an allowlisted lead category, and Contact accepts the same validated inputs in both languages. The DEV handler validates, rate-limits and acknowledges test submissions without retaining the contents. Real delivery is an independent, approval-gated change.
+
+Once the address is verified and delivery approved, use existing Google Workspace infrastructure if mailbox authorization and API access are available. Attach the delivery adapter only after same-origin, rate-limit, honeypot and schema validation. Use a vendor-authorized sender, the verified commercial mailbox as the sole recipient, and the validated lead email as Reply-To. Format the body as plain text, keep sensitive fields out of logs, and keep credentials in runtime secrets. Return success only after acceptance by the provider and retain the form entries when delivery fails. Test the adapter with a fake transport and confirm delivery to an owner-controlled mailbox on explicit approval. [Gmail API scope reference](https://developers.google.com/workspace/gmail/api/auth/scopes)

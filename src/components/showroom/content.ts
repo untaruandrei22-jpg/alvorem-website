@@ -105,11 +105,11 @@ export const cases: Record<ProjectId, CaseStudy> = {
     evidence: [["Runtime", "Durată"], ["SLA target", "Țintă SLA"], ["Retries", "Reîncercări"]],
   },
   matching: {
-    title: ["AI Supplier Matching & Entity Resolution", "Potrivirea furnizorilor și rezoluția entităților cu AI"],
+    title: ["Supplier Matching & Entity Resolution", "Potrivirea furnizorilor și rezoluția entităților"],
     area: ["Entity resolution", "Rezoluția entităților"],
     short: ["Change the matching threshold and inspect what moves into human review.", "Modifică pragul de potrivire și vezi ce cazuri trec în revizuire manuală."],
     problem: ["Different spellings and legal suffixes hide duplicates and can distort supplier-level reporting.", "Variantele de scriere și sufixele juridice ascund duplicate și pot distorsiona raportarea pe furnizor."],
-    solution: ["Normalize names and score supplied candidate pairs using character-bigram overlap. Adjust the auto-match cutoff and inspect the intermediate review queue.", "Normalizează denumirile și evaluează perechile candidate prin suprapunerea grupurilor de câte două caractere. Ajustează pragul automat și inspectează cazurile de verificat."],
+    solution: ["Normalize names by removing accents, punctuation and legal suffixes and sorting words. A deterministic Sørensen–Dice score compares overlapping character pairs for each supplied candidate. Adjust the auto-match cutoff and inspect the cases sent for human review.", "Normalizăm denumirile prin eliminarea diacriticelor, a semnelor de punctuație și a sufixelor juridice și prin ordonarea cuvintelor. Scorul determinist Sørensen–Dice compară perechile de caractere comune pentru fiecare candidat furnizat. Ajustează pragul automat și inspectează cazurile trimise la revizuire manuală."],
     value: ["Evaluate the trade-off between automated coverage, reviewer workload and the accuracy of accepted pairs before changing master data.", "Evaluează echilibrul între automatizare, efortul de revizuire și precizia potrivirilor acceptate înainte de a modifica datele de referință."],
     architecture: [["Supplier records and candidate pairs", "Înregistrări de furnizori și perechi candidate"], ["Name normalization", "Normalizarea denumirilor"], ["Similarity score and threshold policy", "Scor de similitudine și praguri"], ["Dataiku-style review queue", "Coadă de revizuire de tip Dataiku"]],
     tools: ["Dataiku", "Python", "SQL", "Record linkage"],

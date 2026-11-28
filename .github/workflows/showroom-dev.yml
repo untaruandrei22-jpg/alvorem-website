@@ -1,0 +1,46 @@
+name: ALVOREM showroom DEV
+
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: alvorem-showroom-dev
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >-
+      github.repository == 'untaruandrei22-jpg/alvorem-website' &&
+      github.event.pull_request.number == 86 &&
+      github.event.pull_request.draft == true &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'dev-b2b-showroom' &&
+      github.event.review.body == 'Deploy isolated ALVOREM Showroom DEV.'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: alvorem-showroom-dev
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx --no-install opennextjs-cloudflare build --config infra/showroom-dev/wrangler.jsonc
+      - name: Configure Worker and verify Access
+        env:
+          ALVOREM_DEV_CLOUDFLARE_TOKEN: ${{ secrets.ALVOREM_DEV_CLOUDFLARE_TOKEN }}
+          ALVOREM_DEV_CLOUDFLARE_ACCOUNT_ID: ${{ secrets.ALVOREM_DEV_CLOUDFLARE_ACCOUNT_ID }}
+          ALVOREM_DEV_ACCESS_EMAIL: ${{ secrets.ALVOREM_DEV_ACCESS_EMAIL }}
+          ALVOREM_DEV_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 infra/showroom-dev/deploy.py

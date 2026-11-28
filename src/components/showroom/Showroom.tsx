@@ -1,9 +1,12 @@
 "use client";
 
-import Link from "next/link";
+import Link from "./ShowroomLink";
 import { useEffect } from "react";
+import { seoCopy } from "@/lib/showroom-seo-copy";
+import { localizedPath, showroomPath } from "@/lib/showroom-paths";
 import { useLocale } from "@/components/LocaleProvider";
 import { cases, ui } from "./content";
+import { ArchitectureMark } from "./ArchitectureMark";
 import { Dashboard } from "./Dashboard";
 import { ContactForm } from "./ContactForm";
 import { TechnologyMarquee } from "./TechnologyMarquee";
@@ -19,9 +22,16 @@ function Brand({ home }: { home: string }) {
   return <Link className={style.brand} href="/" aria-label={`ALVOREM · ${home}`}><i aria-hidden="true" />ALVOREM</Link>;
 }
 
-function Header({ locale, page, isDemo }: { locale: Locale; page: ShowroomPage; isDemo: boolean }) {
+function Header({ locale, page, isDemo }: { locale: Locale; page?: ShowroomPage; isDemo: boolean }) {
   const label = labels(locale);
-  const { setLocale } = useLocale();
+  const { setLocale, routeLocale } = useLocale();
+  function changeLanguage(next: Locale) {
+    setLocale(next);
+    if (routeLocale && routeLocale !== next) {
+      const current = showroomPath(window.location.pathname);
+      if (current) window.location.assign(localizedPath(current.base, next) + window.location.search + window.location.hash);
+    }
+  }
   return (
     <header className={style.header}>
       <div className={`${style.wrap} ${style.headerInside}`}>
@@ -33,8 +43,8 @@ function Header({ locale, page, isDemo }: { locale: Locale; page: ShowroomPage; 
         </nav>
         <div className={style.headerTools}>
           <div className={style.language} role="group" aria-label={label(ui.language)}>
-            <button type="button" lang="en" aria-pressed={locale === "en"} onClick={() => setLocale("en")}>EN</button>
-            <button type="button" lang="ro" aria-pressed={locale === "ro"} onClick={() => setLocale("ro")}>RO</button>
+            <button type="button" lang="en" aria-pressed={locale === "en"} onClick={() => changeLanguage("en")}>EN</button>
+            <button type="button" lang="ro" aria-pressed={locale === "ro"} onClick={() => changeLanguage("ro")}>RO</button>
           </div>
         </div>
       </div>
@@ -49,7 +59,7 @@ function Footer({ locale }: { locale: Locale }) {
       <div className={`${style.wrap} ${style.footerInside}`}>
         <Brand home={label(ui.top)} />
         <p>{label(ui.location)}</p>
-        <Link href="/contact">{label(ui.contact)}</Link>
+        <div className={style.footerLinks}><Link href="/contact">{label(ui.contact)}</Link><Link href={localizedPath("/privacy", locale)}>{label(["Privacy", "Confidențialitate"])}</Link><Link href={localizedPath("/legal", locale)}>{label(["Legal", "Informații legale"])}</Link></div>
       </div>
     </footer>
   );
@@ -137,7 +147,7 @@ function Listing({ locale }: { locale: Locale }) {
   );
 }
 
-function Contact({ locale, service }: { locale: Locale; service?: ContactService }) {
+function Contact({ locale, service, commercial = false }: { locale: Locale; service?: ContactService; commercial?: boolean }) {
   const label = labels(locale);
   return (
     <div className={`${style.wrap} ${style.section} ${style.innerPage} ${style.contactPage}`}>
@@ -146,13 +156,20 @@ function Contact({ locale, service }: { locale: Locale; service?: ContactService
         <p>{label(siteCopy.contactIntro)}</p>
         <p className={style.location}>{label(ui.engagement)}</p>
       </header>
-      <ContactForm key={service} locale={locale} service={service} />
+      <ContactForm key={service} locale={locale} service={service} commercial={commercial} />
     </div>
   );
 }
 
 function Project({ project, locale }: { project: ProjectId; locale: Locale }) {
   const study = cases[project];
+  const diagramTools: Partial<Record<ProjectId, Record<number, string[]>>> = {
+    executive: { 1: ["BigQuery"], 3: ["Power BI"] },
+    procurement: { 3: ["Power BI"] },
+    migration: { 1: ["BigQuery", "dbt"] },
+    finance: { 1: ["Python"], 3: ["Power BI"] },
+  };
+
   const label = labels(locale);
   return (
     <article className={`${style.wrap} ${style.detail}`} data-project={project}>
@@ -173,7 +190,7 @@ function Project({ project, locale }: { project: ProjectId; locale: Locale }) {
         <h2>{label(ui.architecture)}</h2>
         <ol>
           {study.architecture.map((stage, index) => (
-            <li key={stage[0]}><span>{label(ui.architectureSteps[index])}</span><strong>{label(stage)}</strong></li>
+            <li key={stage[0]}><span>{label(ui.architectureSteps[index])}</span><strong>{diagramTools[project]?.[index]?.map(tool => <ArchitectureMark key={tool} tool={tool} />)}{label(stage)}</strong></li>
           ))}
         </ol>
       </section>
@@ -189,20 +206,20 @@ function Project({ project, locale }: { project: ProjectId; locale: Locale }) {
 
 const pages = { home: Landing, showroom: Listing, about: AboutPage, contact: Contact };
 
-export function Showroom({ page = "home", project, service }: { page?: ShowroomPage; project?: ProjectId; service?: ContactService }) {
-  const { locale } = useLocale();
+export function Showroom({ page = "home", project, service, commercial, children }: { page?: ShowroomPage; project?: ProjectId; service?: ContactService; commercial?: boolean; children?: React.ReactNode }) {
+  const { locale, routeLocale } = useLocale();
   const label = labels(locale);
   const currentPage = project ? "showroom" : page;
-  const title = project ? label(cases[project].title) : label(navigation.find(item => item.page === currentPage)!.label);
-  useEffect(() => { document.title = `${title} · ALVOREM`; }, [title]);
+  const path = project ? `/showroom/${project}` : navigation.find(item => item.page === currentPage)!.href;
+  useEffect(() => { if (!routeLocale && !children) document.title = seoCopy(path, locale).title; }, [path, locale, routeLocale, children]);
   const Page = pages[page];
 
   return (
     <div className={style.site} data-b2b-showroom data-no-translate>
       <a className={style.skip} href="#showroom-content">{label(ui.skip)}</a>
-      <Header locale={locale} page={currentPage} isDemo={Boolean(project)} />
+      <Header locale={locale} page={children ? undefined : currentPage} isDemo={Boolean(project)} />
       <main id="showroom-content" tabIndex={-1}>
-        {project ? <Project key={project} project={project} locale={locale} /> : <Page locale={locale} service={service} />}
+        {children ?? (project ? <Project key={project} project={project} locale={locale} /> : <Page locale={locale} service={service} commercial={commercial} />)}
       </main>
       <Footer locale={locale} />
     </div>

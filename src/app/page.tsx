@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Showroom } from "@/components/showroom/Showroom";
 import { showroomEnabled } from "@/lib/showroom-dev";
+import { showroomMetadata } from "@/lib/showroom-seo";
+import { ShowroomStructured } from "@/lib/showroom-structured";
 import { HomeCompactTeam } from "@/components/HomeCompactTeam";
 import { HomeFooter } from "@/components/HomeLocaleSections";
 import { HomeTrustCTA } from "@/components/HomeTrustCTA";
@@ -11,16 +13,11 @@ import styles from "./home.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   if (!await showroomEnabled()) return {};
-  return {
-    title: "ALVOREM · Independent data consultancy",
-    description: "Business intelligence, data analytics and automation. Explore six interactive demonstrations.",
-    robots: { index: false, follow: false },
-    openGraph: null,
-  };
+  return showroomMetadata("/");
 }
 
 export default async function Home() {
-  if (await showroomEnabled()) return <Showroom />;
+  if (await showroomEnabled()) return <><ShowroomStructured locale="en" /><Showroom /></>;
   return (
     <main className={styles.page} id="top">
       <LocalizedSkipLink />

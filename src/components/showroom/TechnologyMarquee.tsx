@@ -23,8 +23,8 @@ export function TechnologyMarquee({ locale }: { locale: Locale }) {
         <div className={style.marqueeTrack}>
           {[false, true].map(copy =>
             <ul key={String(copy)} aria-hidden={copy || undefined} data-duplicate={copy || undefined}>
-              {technologies.map(technology =>
-                <li key={technology.name}>
+              {technologies.map((technology, index) =>
+                <li key={technology.name} data-tone={index}>
                   {"logo" in technology && <Image src={technology.logo} alt="" width={34} height={34} unoptimized />}
                   <span>{technology.name}</span>
                 </li>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Showroom } from "@/components/showroom/Showroom";
-import { showroomEnabled, showroomMetadata } from "@/lib/showroom-dev";
+import { showroomEnabled } from "@/lib/showroom-dev";
+import { showroomMetadata } from "@/lib/showroom-seo";
 import { AboutContent } from "@/components/AboutContent";
 import { HomeFooter } from "@/components/HomeLocaleSections";
 import { LocalizedSkipLink } from "@/components/LocalizedSkipLink";
@@ -12,7 +13,7 @@ const originalMetadata: Metadata = {
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-  if (await showroomEnabled()) return showroomMetadata("About", "Independent enterprise BI, data analytics and automation expertise.");
+  if (await showroomEnabled()) return showroomMetadata("/about");
   return originalMetadata;
 }
 

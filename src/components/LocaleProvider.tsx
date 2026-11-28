@@ -6,16 +6,22 @@ export type Locale = "en" | "ro";
 
 type LocaleContextValue = {
   locale: Locale;
+  routeLocale?: Locale;
   setLocale: (locale: Locale) => void;
 };
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 const STORAGE_KEY = "alvorem-locale";
 
-export function LocaleProvider({ children }: { children: React.ReactNode }) {
+export function LocaleProvider({ children, routeLocale }: { children: React.ReactNode; routeLocale?: Locale }) {
   const [locale, setLocaleState] = useState<Locale>("en");
 
   useEffect(() => {
+    if (routeLocale) {
+      document.documentElement.lang = routeLocale;
+      document.documentElement.dataset.locale = routeLocale;
+      return;
+    }
     try {
       const stored = window.localStorage.getItem(STORAGE_KEY);
       if (stored === "en" || stored === "ro") {
@@ -32,7 +38,7 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
 
     document.documentElement.lang = "en";
     document.documentElement.dataset.locale = "en";
-  }, []);
+  }, [routeLocale]);
 
   function setLocale(nextLocale: Locale) {
     setLocaleState(nextLocale);
@@ -46,7 +52,7 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     }
   }
 
-  const value = useMemo(() => ({ locale, setLocale }), [locale]);
+  const value = useMemo(() => ({ locale: routeLocale ?? locale, routeLocale, setLocale }), [locale, routeLocale]);
 
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 }

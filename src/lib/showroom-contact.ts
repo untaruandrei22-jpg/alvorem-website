@@ -1,11 +1,15 @@
 import { contactLengths, serviceOptions, workloadOptions } from "./showroom-contact-options.ts";
 
+import { enquiryMime, isReplyAddress, type MailTransport } from "./showroom-mail.ts";
+
 export const submissionLimit = 4;
 export const windowSeconds = 60;
 const maxPayloadBytes = 16_384;
-const serviceIds = new Set<string>(serviceOptions.map(([id]) => id));
-const workloadIds = new Set<string>(workloadOptions.map(([id]) => id));
-const shortFields = ["name", "company", "country"] as const;
+type Delivery = { transport: MailTransport; simulated: boolean };
+const simulatedDelivery: Delivery = {
+  simulated: true,
+  async transport(enquiry) { enquiryMime(enquiry); },
+};
 type Limit = () => Promise<boolean>;
 
 function response(code: string, status = 200, retryAfter?: number) {
@@ -15,7 +19,7 @@ function response(code: string, status = 200, retryAfter?: number) {
 }
 
 function validText(value: unknown, min: number, max: number): value is string {
-  return typeof value === "string" && value.trim().length >= min && value.length <= max;
+  return typeof value === "string" && value.trim().length >= min && value.length <= max && !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/u.test(value);
 }
 
 async function readPayload(request: Request): Promise<unknown> {
@@ -55,7 +59,7 @@ export function createLocalContactLimiter() {
   };
 }
 
-export async function handleShowroomContact(request: Request, allow: Limit, expectedOrigin = new URL(request.url).origin) {
+export async function handleShowroomContact(request: Request, allow: Limit, expectedOrigin = new URL(request.url).origin, delivery: Delivery | null = simulatedDelivery) {
   if (request.headers.get("origin") !== expectedOrigin ||
       request.headers.get("sec-fetch-site") === "cross-site") {
     return response("invalid_origin", 403);
@@ -80,18 +84,29 @@ export async function handleShowroomContact(request: Request, allow: Limit, expe
   if (!payload || typeof payload !== "object" || Array.isArray(payload)) return response("invalid_input", 400);
   const details = payload as Record<string, unknown>;
 
-  // A honeypot submission gets the same response as a valid DEV test.
-  if (typeof details.website === "string" && details.website.length > 0) return response("preview_accepted");
+  if (!delivery) return response("unavailable", 503);
+  if (typeof details.website === "string" && details.website.length > 0) {
+    return delivery.simulated ? response("preview_accepted") : response("invalid_input", 400);
+  }
 
-  const email = details.email;
-  if (shortFields.some(field => !validText(details[field], 2, contactLengths[field])) ||
-      !validText(email, 3, contactLengths.email) || !/^[^\s@<>]+@[^\s@<>.]+(?:\.[^\s@<>.]+)+$/.test(email.trim()) ||
-      typeof details.service !== "string" || !serviceIds.has(details.service) ||
-      typeof details.workload !== "string" || !workloadIds.has(details.workload) ||
-      !validText(details.description, 20, contactLengths.description)) {
+  const { name, company, country, email, description } = details;
+  const service = serviceOptions.find(([id]) => id === details.service);
+  const workload = workloadOptions.find(([id]) => id === details.workload);
+  if (!validText(name, 2, contactLengths.name) || !validText(company, 2, contactLengths.company) ||
+      !validText(country, 2, contactLengths.country) || !validText(email, 3, contactLengths.email) ||
+      !isReplyAddress(email.trim()) || !service || !workload ||
+      !validText(description, 20, contactLengths.description)) {
     return response("invalid_input", 400);
   }
 
-  // Access-protected DEV accepts a validation test without storing fields or contacting a mail provider.
-  return response("preview_accepted");
+  try {
+    await delivery.transport({
+      name: name.trim().replace(/\s+/g, " "), company: company.trim().replace(/\s+/g, " "),
+      country: country.trim().replace(/\s+/g, " "), email: email.trim(),
+      description: description.trim(), service, workload, locale: details.locale === "ro" ? "ro" : "en",
+    });
+  } catch {
+    return response("unavailable", 503);
+  }
+  return response(delivery.simulated ? "preview_accepted" : "delivered");
 }

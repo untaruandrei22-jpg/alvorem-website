@@ -476,3 +476,27 @@
   .marquee ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr)); }
   .projectCard:is(:hover, :focus-visible) { transform: none; }
 }
+
+.footerLinks { display: flex; flex-wrap: wrap; column-gap: .85rem; row-gap: .2rem; }
+.legalDocument { max-width: 870px; }
+.legalDocument section { margin-block: 0 1.5rem; }
+.legalDocument section h2 { margin-bottom: .4rem; color: var(--ink); }
+.legalDocument p + p { margin-top: .45rem; }
+.legalDocument :is(p, dd) { color: var(--muted); overflow-wrap: anywhere; }
+.legalDocument dt { color: var(--ink); font-weight: 650; }
+.legalDocument dd { margin-inline-start: 0; margin-bottom: .4rem; }
+.privacyNotice a, .legalDocument section a { color: var(--blue); text-decoration: underline; text-underline-offset: .15em; }
+.marquee li[data-tone="0"] > span { color: #eedeb1; }
+.marquee li[data-tone="1"] > span { color: #d1dcfa; }
+.marquee li[data-tone="2"] > span { color: #dcd0ef; }
+.marquee li[data-tone="3"] > span { color: #c4dfdc; }
+.marquee li[data-tone="4"] > span { color: #c6deed; }
+.marquee li[data-tone="5"] > span { color: #cfedf0; }
+.marquee li[data-tone="6"] > span { color: #d9d7ec; }
+.marquee li[data-tone="7"] > span { color: #efcfc9; }
+.marquee li[data-tone="8"] > span { color: #e0e5f3; }
+.marquee li[data-tone="9"] > span { color: #ccdcd4; }
+.marquee li[data-tone="10"] > span { color: #e9d5c4; }
+.marquee li[data-tone="11"] > span { color: #d6e4ca; }
+.architectureMark { width: 22px; height: 22px; object-fit: contain; flex: 0 0 auto; vertical-align: middle; margin-inline-end: .35rem; }
+.diagramTool { display: inline-flex; align-items: center; }

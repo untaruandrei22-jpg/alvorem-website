@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import Link from "./ShowroomLink";
+import { ArchitectureMark } from "./ArchitectureMark";
 import { useState } from "react";
 import { aboutHeadline, aboutIntro, capabilities, collaboration, delivery, lifecycle } from "./about-content";
 import { cases, ui } from "./content";
@@ -55,7 +56,7 @@ function Lifecycle({ locale }: { locale: Locale }) {
         <div className={about.stageSummary} aria-live="polite" aria-atomic="true">
           <h3>{label(stage.label)}</h3>
           <p>{label(stage.description)}</p>
-          <ul aria-label={label(ui.stack)}>{stage.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
+          <ul aria-label={label(ui.stack)}>{stage.tools.map(tool => <li key={tool} className={style.diagramTool}><ArchitectureMark tool={tool.replace(/^Microsoft Power BI$/, "Power BI")} />{tool}</li>)}</ul>
         </div>
         <ul className={about.stageLinks} aria-label={label(["Related demos", "Demo-uri relevante"])}>
           {stage.projects.map(project => (

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Showroom } from "@/components/showroom/Showroom";
-import { cases } from "@/components/showroom/content";
+import { showroomMetadata } from "@/lib/showroom-seo";
 import { projectIds, type ProjectId } from "@/components/showroom/model";
 import { showroomEnabled } from "@/lib/showroom-dev";
 
@@ -14,12 +14,7 @@ function projectId(value: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = projectId((await params).project);
   if (!project || !await showroomEnabled()) return {};
-  return {
-    title: `${cases[project].title[0]} · ALVOREM`,
-    description: cases[project].short[0],
-    robots: { index: false, follow: false },
-    openGraph: null,
-  };
+  return showroomMetadata(`/showroom/${project}`);
 }
 
 export default async function ShowroomProject({ params }: Props) {

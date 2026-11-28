@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "./ShowroomLink";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { cases, ui } from "./content";
 import { projectIds, type Locale } from "./model";

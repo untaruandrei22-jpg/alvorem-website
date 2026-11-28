@@ -1,11 +1,15 @@
 import { contactService } from "@/lib/showroom-contact-options";
 import { notFound } from "next/navigation";
 import { Showroom } from "@/components/showroom/Showroom";
-import { showroomEnabled, showroomMetadata } from "@/lib/showroom-dev";
+import { showroomEnabled } from "@/lib/showroom-dev";
+import { showroomMode } from "@/lib/showroom-dev";
+import { contactUsesRealDelivery } from "@/lib/showroom-release-settings";
 
-export const metadata = showroomMetadata("Contact", "Discuss a data, analytics or business intelligence project with ALVOREM.");
+import { showroomMetadata } from "@/lib/showroom-seo";
+
+export const generateMetadata = () => showroomMetadata("/contact");
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ service?: string | string[] }> }) {
   if (!await showroomEnabled()) notFound();
-  return <Showroom page="contact" service={contactService((await searchParams).service)} />;
+  return <Showroom page="contact" commercial={await showroomMode() === "public" || contactUsesRealDelivery()} service={contactService((await searchParams).service)} />;
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedPath } from "@/lib/showroom-paths";
+import Link from "./ShowroomLink";
 import { useState, type FormEvent } from "react";
 import { contactLengths, serviceOptions, workloadOptions, type ContactService } from "@/lib/showroom-contact-options";
 import { localize } from "./site-copy";
@@ -22,6 +24,12 @@ const copy = {
   sampleDescription: ["What are you working on, what needs to change, and what is your target date?", "La ce lucrezi, ce ai vrea să schimbi și când ai nevoie de rezultat?"],
   privacy: ["Privacy notice", "Notă de confidențialitate"],
   notice: ["This DEV form validates test enquiries without saving their content or sending any email. Use sample details and avoid confidential information.", "Formularul DEV validează solicitările de test fără a salva conținutul sau a trimite emailuri. Folosește date fictive și evită informațiile confidențiale."],
+  fullNotice: ["Read the privacy policy", "Citește politica de confidențialitate"],
+  liveNotice: ["ALVOREM uses these details to assess and respond to your enquiry. Avoid sharing confidential or sensitive information.", "ALVOREM folosește aceste date pentru a evalua și a răspunde solicitării. Evită informațiile confidențiale sau sensibile."],
+  liveSubmit: ["Send enquiry", "Trimite solicitarea"],
+  liveWorking: ["Sending…", "Se trimite…"],
+  delivered: ["Your enquiry was accepted for delivery. Thank you for contacting ALVOREM.", "Solicitarea a fost acceptată pentru livrare. Îți mulțumim că ai contactat ALVOREM."],
+  liveFailed: ["We could not confirm delivery. Your entries are still here.", "Nu am putut confirma livrarea. Datele introduse sunt încă aici."],
   submit: ["Test enquiry", "Testează solicitarea"],
   working: ["Checking…", "Se verifică…"],
   success: ["Test enquiry validated. No email was sent.", "Solicitarea de test a fost validată. Nu s-a trimis niciun email."],
@@ -30,9 +38,9 @@ const copy = {
   failed: ["The form could not be validated. Your entries are still here. Please try again.", "Formularul nu a putut fi validat. Datele introduse sunt încă aici. Încearcă din nou."],
 } as const;
 
-type Feedback = "success" | "invalid" | "limited" | "failed";
+type Feedback = "success" | "delivered" | "invalid" | "limited" | "failed";
 
-export function ContactForm({ locale, service }: { locale: Locale; service?: ContactService }) {
+export function ContactForm({ locale, service, commercial }: { locale: Locale; service?: ContactService; commercial: boolean }) {
   const label = localize(locale);
   const [working, setWorking] = useState(false);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
@@ -47,12 +55,12 @@ export function ContactForm({ locale, service }: { locale: Locale; service?: Con
       const response = await fetch(form.action, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), locale }),
       });
       const result = await response.json();
-      if (response.ok && result.code === "preview_accepted") {
+      if (response.ok && (result.code === "delivered" || (!commercial && result.code === "preview_accepted"))) {
         form.reset();
-        setFeedback("success");
+        setFeedback(result.code === "delivered" ? "delivered" : "success");
       } else if (response.status === 429) {
         setFeedback("limited");
       } else {
@@ -84,12 +92,12 @@ export function ContactForm({ locale, service }: { locale: Locale; service?: Con
       <label>{label(copy.description)}<textarea required name="description" placeholder={label(copy.sampleDescription)} rows={5} minLength={20} maxLength={contactLengths.description} /></label>
       <div hidden><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <div className={style.privacyNotice} id="contact-privacy">
-        <h2>{label(copy.privacy)}</h2><p>{label(copy.notice)}</p>
+        <h2>{label(copy.privacy)}</h2><p>{label(commercial ? copy.liveNotice : copy.notice)} <Link href={localizedPath("/privacy", locale)}>{label(copy.fullNotice)}</Link></p>
       </div>
       <div className={style.formActions}>
-        <button className={style.primary} disabled={working} type="submit">{label(working ? copy.working : copy.submit)}</button>
-        {feedback === "success" && <p className={style.formSuccess} role="status">{label(copy.success)}</p>}
-        {feedback && feedback !== "success" && <p className={style.formError} role="alert">{label(copy[feedback])}</p>}
+        <button className={style.primary} disabled={working} type="submit">{label(commercial ? working ? copy.liveWorking : copy.liveSubmit : working ? copy.working : copy.submit)}</button>
+        {(feedback === "success" || feedback === "delivered") && <p className={style.formSuccess} role="status">{label(copy[feedback])}</p>}
+        {feedback && feedback !== "success" && feedback !== "delivered" && <p className={style.formError} role="alert">{label(feedback === "failed" && commercial ? copy.liveFailed : copy[feedback])}</p>}
       </div>
     </form>
   );

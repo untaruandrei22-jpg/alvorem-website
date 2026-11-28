@@ -1,16 +1,16 @@
 import { headers } from "next/headers";
+import { isPublicHost, showroomHost } from "./showroom-paths";
+import { publicShowroomConfigured } from "./showroom-release-settings";
 
-const publicHosts = new Set(["alvorem.ro", "www.alvorem.ro"]);
-
-export async function showroomEnabled() {
-  const flag = process.env.B2B_SHOWROOM_DEV;
-  if (flag !== "1" && (flag !== undefined || process.env.NODE_ENV !== "development")) return false;
-
+export async function showroomMode() {
   const request = await headers();
-  const hosts = [request.get("host"), request.get("x-forwarded-host")].flatMap(value => (value ?? "").split(","));
-  return !hosts.some(host => publicHosts.has(host.trim().toLowerCase().split(":")[0].replace(/\.$/, "")));
+  const host = showroomHost(request.get("host"));
+  if (isPublicHost(host)) return publicShowroomConfigured() ? "public" : null;
+  if ((request.get("x-forwarded-host") ?? "").split(",").some(value => isPublicHost(showroomHost(value)))) return null;
+  const flag = process.env.B2B_SHOWROOM_DEV;
+  return flag === "1" || (flag === undefined && process.env.NODE_ENV === "development") ? "dev" : null;
 }
 
-export function showroomMetadata(title: string, description: string) {
-  return { title: `${title} · ALVOREM`, description, robots: { index: false, follow: false }, openGraph: null };
+export async function showroomEnabled() {
+  return await showroomMode() !== null;
 }

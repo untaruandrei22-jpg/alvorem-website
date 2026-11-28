@@ -453,7 +453,7 @@
 .techHeader h2 { font-size: 1rem; }
 .motionButton { min-height: 35px; padding: .3rem .5rem; border: 1px solid var(--edge); border-radius: 4px; background: var(--panel); color: var(--muted); font-size: .78rem; }
 .motionButton:hover { border-color: var(--blue); color: var(--ink); }
-.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.marquee { width: min(100%, 1280px); margin-inline: auto; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .marqueeTrack { display: flex; width: max-content; animation: techScroll 38s linear infinite; }
 .marquee:hover .marqueeTrack, .marquee[data-paused="true"] .marqueeTrack { animation-play-state: paused; }
 .marquee ul { display: flex; gap: .65rem; list-style: none; margin: 0; padding: 0 .65rem 0 0; }

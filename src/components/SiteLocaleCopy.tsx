@@ -351,6 +351,8 @@ export function SiteLocaleCopy() {
   const pathname = usePathname();
 
   useEffect(() => {
+    if (document.querySelector("[data-b2b-showroom]")) return;
+
     let frame = 0;
 
     const apply = () => {

@@ -1,18 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { existsSync } from "node:fs";
 import { technologies } from "../src/components/showroom/technology-visuals.ts";
 import { aboutHeadline, aboutIntro, capabilities, collaboration, delivery, lifecycle } from "../src/components/showroom/about-content.ts";
 import { projectIds } from "../src/components/showroom/model.ts";
 import { canServeShowroom } from "../infra/showroom-dev/routes.mjs";
 
-test("all twelve technology names are present and verified logos are local", () => {
+test("all twelve technology names are present, with separate conceptual symbols", () => {
   assert.equal(technologies.length, 12);
   assert.equal(new Set(technologies.map(item => item.name)).size, 12);
-  const logos = technologies.filter(item => "logo" in item);
-  assert.deepEqual(logos.map(item => item.name), ["Python®", "dbt™"]);
-  for (const { logo } of logos) assert(existsSync(new URL(`../public${logo}`, import.meta.url)));
-  for (const item of technologies.filter(item => !("logo" in item))) assert.deepEqual(Object.keys(item), ["name"]);
+  assert.equal(new Set(technologies.map(item => item.icon)).size, 12);
 });
 
 test("the illustrative lifecycle represents all five stages and links to each existing demo", () => {

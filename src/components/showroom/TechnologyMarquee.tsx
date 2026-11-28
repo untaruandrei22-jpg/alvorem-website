@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { ui } from "./content";
 import { localize, siteCopy } from "./site-copy";
 import type { Locale } from "./model";
-import { technologies } from "./technology-visuals";
+import { technologies, technologySprite } from "./technology-visuals";
 import style from "./showroom.module.css";
 
 export function TechnologyMarquee({ locale }: { locale: Locale }) {
@@ -25,7 +24,9 @@ export function TechnologyMarquee({ locale }: { locale: Locale }) {
             <ul key={String(copy)} aria-hidden={copy || undefined} data-duplicate={copy || undefined}>
               {technologies.map((technology, index) =>
                 <li key={technology.name} data-tone={index}>
-                  {"logo" in technology && <Image src={technology.logo} alt="" width={34} height={34} unoptimized />}
+                  <svg className={style.technologyIcon} width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                    <use href={`${technologySprite}#${technology.icon}`} />
+                  </svg>
                   <span>{technology.name}</span>
                 </li>
               )}

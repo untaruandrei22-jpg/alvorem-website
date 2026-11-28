@@ -443,7 +443,7 @@
 .marquee:hover .marqueeTrack, .marquee[data-paused="true"] .marqueeTrack { animation-play-state: paused; }
 .marquee ul { display: flex; gap: clamp(1.5rem, 3vw, 3.25rem); list-style: none; margin: 0; padding: 0 clamp(1.5rem, 3vw, 3.25rem) 0 0; }
 .marquee li { display: grid; justify-items: center; align-content: center; gap: .48rem; min-width: 7.9rem; min-height: 82px; color: #e6edf7; font-size: .89rem; font-weight: 650; white-space: nowrap; }
-.marquee img { display: block; width: 34px; height: 34px; object-fit: contain; }
+.technologyIcon { display: block; }
 .techNote { margin-top: .65rem; max-width: 76rem; color: var(--low); font-size: .75rem; }
 @keyframes techScroll { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 
@@ -486,17 +486,17 @@
 .legalDocument dt { color: var(--ink); font-weight: 650; }
 .legalDocument dd { margin-inline-start: 0; margin-bottom: .4rem; }
 .privacyNotice a, .legalDocument section a { color: var(--blue); text-decoration: underline; text-underline-offset: .15em; }
-.marquee li[data-tone="0"] > span { color: #eedeb1; }
-.marquee li[data-tone="1"] > span { color: #d1dcfa; }
-.marquee li[data-tone="2"] > span { color: #dcd0ef; }
-.marquee li[data-tone="3"] > span { color: #c4dfdc; }
-.marquee li[data-tone="4"] > span { color: #c6deed; }
-.marquee li[data-tone="5"] > span { color: #cfedf0; }
-.marquee li[data-tone="6"] > span { color: #d9d7ec; }
-.marquee li[data-tone="7"] > span { color: #efcfc9; }
-.marquee li[data-tone="8"] > span { color: #e0e5f3; }
-.marquee li[data-tone="9"] > span { color: #ccdcd4; }
-.marquee li[data-tone="10"] > span { color: #e9d5c4; }
-.marquee li[data-tone="11"] > span { color: #d6e4ca; }
+.marquee li[data-tone="0"] { color: #eedeb1; }
+.marquee li[data-tone="1"] { color: #d1dcfa; }
+.marquee li[data-tone="2"] { color: #dcd0ef; }
+.marquee li[data-tone="3"] { color: #c4dfdc; }
+.marquee li[data-tone="4"] { color: #c6deed; }
+.marquee li[data-tone="5"] { color: #cfedf0; }
+.marquee li[data-tone="6"] { color: #d9d7ec; }
+.marquee li[data-tone="7"] { color: #efcfc9; }
+.marquee li[data-tone="8"] { color: #e0e5f3; }
+.marquee li[data-tone="9"] { color: #ccdcd4; }
+.marquee li[data-tone="10"] { color: #e9d5c4; }
+.marquee li[data-tone="11"] { color: #d6e4ca; }
 .architectureMark { width: 22px; height: 22px; object-fit: contain; flex: 0 0 auto; vertical-align: middle; margin-inline-end: .35rem; }
 .diagramTool { display: inline-flex; align-items: center; }

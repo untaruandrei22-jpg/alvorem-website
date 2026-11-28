@@ -14,7 +14,6 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 DEV = "alvorem-website-dev"
 PRODUCTION = "alvorem-website"
 ACCESS_NAME = "ALVOREM Showroom DEV"
-LOCALE_END_TO_END_PENDING = "Founder sign-in remains to be verified in the Founder browser."
 DIRECTORY = Path(__file__).resolve().parent
 ROOT = DIRECTORY.parents[1]
 
@@ -90,16 +89,21 @@ def access_policy_matches(policies, email):
 
 def worker_access(call, worker_id, hostname, email):
     destination = {"type": "worker", "worker_id": worker_id}
+    def matches_destination(destinations):
+        return len(destinations) == 1 and all(
+            destinations[0].get(key) == value for key, value in destination.items()
+        )
+
     apps = pages(call, "access/apps")
     candidates = []
     for app in apps:
         destinations = app.get("destinations") or []
         same_worker = any(item.get("worker_id") == worker_id for item in destinations)
         hosts = [app.get("domain") or "", *(item.get("uri", "") for item in destinations)]
-        if any(value.lower().split("/")[0] == hostname for value in hosts):
+        if not same_worker and any((value or "").lower().split("/")[0] == hostname for value in hosts):
             raise DeploymentError("An existing hostname-specific Access application overlaps the DEV hostname.")
         if app.get("name") == ACCESS_NAME or same_worker:
-            if app.get("name") != ACCESS_NAME or destinations != [destination]:
+            if app.get("name") != ACCESS_NAME or not matches_destination(destinations):
                 raise DeploymentError("An existing Access application overlaps the requested Worker.")
             candidates.append(app["id"])
     if len(candidates) > 1:
@@ -121,7 +125,7 @@ def worker_access(call, worker_id, hostname, email):
         })["result"]
         app_id = result["id"]
     saved = call("GET", f"access/apps/{app_id}")["result"]
-    if saved.get("destinations") != [destination] or not saved.get("aud"):
+    if not matches_destination(saved.get("destinations") or []) or not saved.get("aud"):
         raise DeploymentError("Cloudflare did not confirm the dedicated Worker Access destination.")
     policies = pages(call, f"access/apps/{app_id}/policies")
     if not access_policy_matches(policies, email):
@@ -252,7 +256,7 @@ def main():
     print(f"DEV URL: {base}/", flush=True)
     print("Verified Access redirects for the homepage, one demo and a static asset.", flush=True)
     print("The ALVOREM production deployment list matched the initial read.", flush=True)
-    print(LOCALE_END_TO_END_PENDING, flush=True)
+    print("Founder sign-in remains to be verified in the Founder browser.", flush=True)
 
 
 if __name__ == "__main__":

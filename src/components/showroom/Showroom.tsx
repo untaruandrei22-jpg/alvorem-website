@@ -10,7 +10,7 @@ import { TechnologyMarquee } from "./TechnologyMarquee";
 import { localize as labels, navigation, siteCopy, type ShowroomPage } from "./site-copy";
 import { HeroShowcase } from "./HeroShowcase";
 import { ProjectPreview } from "./ProjectPreview";
-import { AboutDetails } from "./AboutDetails";
+import { AboutPage } from "./AboutDetails";
 import { demoService, type ContactService } from "@/lib/showroom-contact-options";
 import { projectIds, type Locale, type ProjectId } from "./model";
 import style from "./showroom.module.css";
@@ -137,20 +137,6 @@ function Listing({ locale }: { locale: Locale }) {
   );
 }
 
-function About({ locale }: { locale: Locale }) {
-  const label = labels(locale);
-  return (
-    <div className={`${style.wrap} ${style.section} ${style.innerPage}`}>
-      <header className={`${style.sectionIntro} ${style.pageIntro}`}>
-        <h1>{label(siteCopy.aboutTitle)}</h1>
-        <p>{label(siteCopy.aboutIntro)}</p>
-      </header>
-      <AboutDetails locale={locale} />
-      <div className={style.pageEnd}><ProjectInvitation locale={locale} /></div>
-    </div>
-  );
-}
-
 function Contact({ locale, service }: { locale: Locale; service?: ContactService }) {
   const label = labels(locale);
   return (
@@ -201,7 +187,7 @@ function Project({ project, locale }: { project: ProjectId; locale: Locale }) {
   );
 }
 
-const pages = { home: Landing, showroom: Listing, about: About, contact: Contact };
+const pages = { home: Landing, showroom: Listing, about: AboutPage, contact: Contact };
 
 export function Showroom({ page = "home", project, service }: { page?: ShowroomPage; project?: ProjectId; service?: ContactService }) {
   const { locale } = useLocale();

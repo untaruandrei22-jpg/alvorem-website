@@ -57,22 +57,24 @@ Next.js 16.4.6 and OpenNext Cloudflare 1.20.19 remediate inherited audit finding
 
 The existing homepage components, brand assets, legacy routes and APIs remain in the repository. Unset the showroom flag on a release-mode preview, or set it to zero and restart local development, to return to the original concept. The draft PR stays open for evaluation. Any future production switch requires a separate explicit decision about the public host gate, preview access, deployment and DNS.
 
-## V3 technology references
+## V3.1 technology marquee
 
-The marquee represents technologies used in the independent consultancy's work. The assets are served locally, and the display includes attribution and a statement of independence.
+The SVG line icons are original ALVOREM pictograms for technology categories. They use a common light-blue palette and do not trace vendor icons, wordmarks or distinctive silhouettes. The two official marks use unfiltered local assets in the same 34 × 34 frames.
 
-| Technology | Display | Official basis |
+| Technology | V3.1 visual | Official source and decision |
 | --- | --- | --- |
-| Microsoft Power BI | Name | [Microsoft brand guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks) and the [Power Platform icon terms](https://learn.microsoft.com/en-us/power-platform/guidance/icons). The latter permits architecture diagrams, documentation and training within its scope. |
-| Microsoft SQL Server | Name | [Microsoft brand guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks). A logo grant for this use has not been verified. |
-| Microsoft Excel | Name | [Microsoft 365 trademark guidelines](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/mscle/documents/presentations/Microsoft_365_trademark_guidelines_2024_.pdf) and [Microsoft permissions](https://www.microsoft.com/en-us/legal/intellectualproperty/copyright/permissions). |
-| Tableau, Tableau Server | Names | [Salesforce trademark guidelines](https://www.salesforce.com/company/legal/tmcusageguidelines/) and [Tableau terms](https://www.tableau.com/tos). |
-| Talend | Name | [Qlik trademarks](https://www.qlik.com/us/legal/trademarks) and [Qlik logo policy](https://assets.qlik.com/image/upload/v1718726024/qlik/docs/Legal/Policies/qlik-logo-and-trademark-policy_qkhsg5.pdf). |
-| Google BigQuery, Google Cloud | Names | [Google brand guidance](https://partnermarketinghub.withgoogle.com/brands/google/branding-guidelines/how-to-show-googles-brand/) and the [Cloud diagram icon library](https://cloud.google.com/icons). Commercial marquee use of the icons requires permission. |
-| Oracle | Name | [Oracle third-party logo guidelines](https://www.oracle.com/legal/logos/) require written authorization for the logo. |
-| Python | Official standalone mark, unaltered | [Python trademark policy](https://www.python.org/psf/trademarks/) and [official mark assets](https://www.python.org/community/logos/). The marque identifies the Python language. |
-| Dataiku | Name | [Dataiku media kit](https://www.dataiku.com/company/media-kit) and [Dataiku terms](https://www.dataiku.com/legal/dataiku-website/terms-of-service). Promotion rights for this use were not verified. |
-| dbt | Official mark | [dbt Labs trademark policy](https://www.getdbt.com/dbt-assets/dbt-trademark-guidelines), data-stack graphic exception. Display the authentic product role, same-sized logo frames and the non-affiliation statement together. |
+| Microsoft Power BI | Reporting trend | [Microsoft trademark guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks) and [Power Platform icons](https://learn.microsoft.com/en-us/power-platform/guidance/icons). The icon library permits use in architectural diagrams, training and documentation. It does not establish rights for this commercial marquee. |
+| Tableau | Analysis workspace | [Salesforce trademark guidelines](https://www.salesforce.com/company/legal/tmcusageguidelines/) and [Tableau site terms](https://www.tableau.com/tos). No license to display the Tableau logo in this placement was established. |
+| Tableau Server | Server rack | [Tableau site terms](https://www.tableau.com/tos) govern product marks too. No separate Tableau Server asset or permission was verified for this placement. |
+| Talend | ETL flow | [Qlik trademark register](https://www.qlik.com/us/legal/trademarks) and [Qlik logo and trademark policy](https://assets.qlik.com/image/upload/v1718726024/qlik/docs/Legal/Policies/qlik-logo-and-trademark-policy_qkhsg5.pdf). Commercial use of vendor artwork was not authorized. |
+| Google BigQuery | Query results grid | The [Cloud diagram library](https://cloud.google.com/icons) supplies BigQuery artwork for technical depictions. The [Google brand hub](https://partnermarketinghub.withgoogle.com/brands/google/branding-guidelines/how-to-show-googles-brand/) directs third parties to request approval for product icons. |
+| Google Cloud | Infrastructure cube | [Google's service-provider guidance](https://partnermarketinghub.withgoogle.com/brands/google/use-cases/product-co-branding/) favors factual text. Google Cloud logo use in this marquee is unconfirmed. |
+| Microsoft SQL Server | Database cylinder | [Microsoft brand guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks) distinguish accurate product references from icons that require a license. No marketplace or documentation exception was found for the marquee. |
+| Oracle | Relational schema | [Oracle third-party logo guidelines](https://www.oracle.com/legal/logos/) require written authorization for the corporate logo or O Tag. |
+| Python | Official standalone symbol | [Python trademark policy](https://www.python.org/psf/trademarks/), [promotion FAQ](https://www.python.org/psf/trademarks-faq/) and [logo downloads](https://www.python.org/community/logos/). The original mark identifies the language, with trademark and non-affiliation text. |
+| Dataiku | Data workflow | The [Dataiku media kit](https://www.dataiku.com/company/media-kit) publishes assets but does not establish promotional rights for this use. The [website terms](https://www.dataiku.com/legal/dataiku-website/terms-of-service) reserve logo and trademark rights. |
+| dbt | Official symbol | [dbt Labs trademark policy](https://www.getdbt.com/dbt-assets/dbt-trademark-guidelines) permits actual data-stack graphics, including commercial use, with an unaltered mark of equal size, at least one other official mark, an accurate role and non-affiliation text. V3.1 satisfies those conditions. |
+| Microsoft Excel | Spreadsheet page | [Microsoft 365 guidelines](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/mscle/documents/presentations/Microsoft_365_trademark_guidelines_2024_.pdf) and [Microsoft copyright permissions](https://www.microsoft.com/en-us/legal/intellectualproperty/copyright/permissions). The published app icon does not confer a license for this promotional use. |
 
 ## Commercial email readiness
 

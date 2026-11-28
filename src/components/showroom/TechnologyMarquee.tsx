@@ -5,15 +5,8 @@ import Image from "next/image";
 import { ui } from "./content";
 import { localize, siteCopy } from "./site-copy";
 import type { Locale } from "./model";
+import { technologies } from "./technology-visuals";
 import style from "./showroom.module.css";
-
-const technologies: readonly { name: string; logo?: string }[] = [
-  { name: "Microsoft Power BI" }, { name: "Tableau" }, { name: "Tableau Server" },
-  { name: "Talend" }, { name: "Google BigQuery" }, { name: "Google Cloud" },
-  { name: "Microsoft SQL Server" }, { name: "Oracle" },
-  { name: "Python®", logo: "/showroom-tech/python.svg" }, { name: "Dataiku" },
-  { name: "dbt™", logo: "/showroom-tech/dbt.png" }, { name: "Microsoft Excel" },
-];
 
 export function TechnologyMarquee({ locale }: { locale: Locale }) {
   const label = localize(locale);
@@ -30,8 +23,13 @@ export function TechnologyMarquee({ locale }: { locale: Locale }) {
         <div className={style.marqueeTrack}>
           {[false, true].map(copy =>
             <ul key={String(copy)} aria-hidden={copy || undefined} data-duplicate={copy || undefined}>
-              {technologies.map(({ name, logo }) =>
-                <li key={name}>{logo && <Image src={logo} alt="" width={36} height={36} unoptimized />}<span>{name}</span></li>
+              {technologies.map(technology =>
+                <li key={technology.name}>
+                  {"logo" in technology
+                    ? <Image src={technology.logo} alt="" width={34} height={34} unoptimized />
+                    : <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d={technology.path} /></svg>}
+                  <span>{technology.name}</span>
+                </li>
               )}
             </ul>
           )}

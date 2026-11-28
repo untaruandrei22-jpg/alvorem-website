@@ -218,13 +218,8 @@
 .cardAction { margin-top: auto; }
 .projectCard:hover .cardAction { text-decoration: underline; text-underline-offset: 4px; }
 
-.stackGrid ul, .toolTags { list-style: none; margin: 0; padding: 0; }
-.stackGrid h3 { font-size: .99rem; text-wrap: pretty; }
-.stackGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
-.stackGrid > section { border: 1px solid var(--edge); border-radius: 7px; background: var(--panel); padding: 1.18rem; }
-.stackGrid ul, .toolTags { display: flex; flex-wrap: wrap; gap: .43rem; }
-.stackGrid ul { margin-top: .85rem; }
-.stackGrid li, .toolTags li { border: 1px solid #35465b; border-radius: 4px; padding: .23rem .48rem; color: #c5d5e8; font: 500 .78rem/1.45 var(--mono); }
+.toolTags { display: flex; flex-wrap: wrap; gap: .43rem; list-style: none; margin: 0; padding: 0; }
+.toolTags li { border: 1px solid #35465b; border-radius: 4px; padding: .23rem .48rem; color: #c5d5e8; font: 500 .78rem/1.45 var(--mono); }
 .engagement { font-weight: 700; margin-bottom: .18rem; }
 .contact {
   display: flex;
@@ -382,7 +377,7 @@
   .heroCopy h1 { font-size: clamp(2.95rem, 7.65vw, 4.5rem); max-width: 15ch; }
   .featured { padding: 1.15rem; }
   .featuredTrend .chartCanvas svg { height: 155px; }
-  .projects, .stackGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 670px) {
@@ -405,7 +400,6 @@
   .brand { font-size: .92rem; }
   .heroCopy h1 { font-size: clamp(2.4rem, 10.5vw, 3.2rem); }
   .projects { grid-template-columns: 1fr; }
-  .stackGrid > section { padding: .76rem; }
   .featured { padding: .75rem; }
   .featuredTop .dataBadge { white-space: normal; text-align: center; }
   .dashboardHead { flex-direction: column; }
@@ -436,29 +430,6 @@
 }
 .pageIntro p:not(.location) { max-width: 45rem; color: var(--muted); font-size: 1.05rem; }
 .pageIntro .location { font-size: .82rem; margin-top: 1rem; }
-.aboutSection { margin-top: clamp(2.3rem, 5vw, 4.1rem); }
-.aboutIndicators, .experienceCards, .processFlow, .engagementList {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: .75rem;
-}
-.aboutIndicators, .processFlow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.aboutIndicators > div { display: flex; flex-direction: column-reverse; gap: .22rem; border-top: 1px solid #54769b; padding: .85rem .7rem; min-width: 0; background: linear-gradient(#172638, #101722); }
-.aboutIndicators dd { margin: 0; color: var(--blue); font: 650 clamp(1.5rem, 4vw, 2.4rem)/1 var(--mono); }
-.aboutIndicators dt { color: var(--muted); font-size: .89rem; }
-.experienceCards, .engagementList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.experienceCards li, .engagementList li { display: flex; align-items: flex-start; gap: .72rem; }
-.experienceCards li, .processFlow li { position: relative; border: 1px solid var(--edge); border-radius: 6px; padding: 1rem; background: var(--panel); transition: border-color 180ms ease, background-color 180ms ease; }
-.experienceCards li:hover, .processFlow li:hover { border-color: #58789b; background: #172437; }
-.experienceCards h3, .processFlow h3 { font-size: 1rem; }
-.experienceCards p, .processFlow p { color: var(--muted); margin-top: .32rem; font-size: .91rem; }
-.experienceCards svg, .processFlow svg, .engagementList svg { color: var(--blue); width: 24px; height: 24px; flex: 0 0 auto; }
-.processFlow li:not(:last-child)::after { content: ""; position: absolute; background: #58789b; width: .77rem; height: 1px; top: 1.85rem; right: -.77rem; }
-.processFlow h3 { margin-top: .65rem; }
-.engagementList li { align-items: center; padding: .46rem 0; }
-.engagementList svg { width: 18px; height: 18px; }
 .pageEnd { margin-top: clamp(2rem, 4vw, 3.4rem); }
 
 .techSection { padding-block: 1.6rem 1.25rem; overflow: clip; border-block: 1px solid var(--edge); background: #0d1521; }
@@ -471,9 +442,10 @@
 .marqueeTrack { display: flex; width: max-content; animation: techScroll 38s linear infinite; }
 .marquee:hover .marqueeTrack, .marquee[data-paused="true"] .marqueeTrack { animation-play-state: paused; }
 .marquee ul { display: flex; gap: clamp(1.5rem, 3vw, 3.25rem); list-style: none; margin: 0; padding: 0 clamp(1.5rem, 3vw, 3.25rem) 0 0; }
-.marquee li { display: flex; align-items: center; justify-content: center; gap: .55rem; min-height: 62px; color: #e6edf7; font-size: clamp(.95rem, 1.45vw, 1.16rem); font-weight: 650; letter-spacing: -.035em; white-space: nowrap; }
-.marquee img { width: 36px; height: 36px; object-fit: contain; }
-.techNote { margin-top: .82rem; color: var(--low); font-size: .79rem; }
+.marquee li { display: grid; justify-items: center; align-content: center; gap: .48rem; min-width: 7.9rem; min-height: 82px; color: #e6edf7; font-size: .89rem; font-weight: 650; white-space: nowrap; }
+.marquee :is(img, svg) { display: block; width: 34px; height: 34px; object-fit: contain; }
+.marquee svg { color: #a6d6f6; padding: 3px; }
+.techNote { margin-top: .65rem; max-width: 76rem; color: var(--low); font-size: .75rem; }
 @keyframes techScroll { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 
 .contactPage { max-width: 960px; }
@@ -492,10 +464,7 @@
 .formSuccess { color: #b4f2d5; }
 .formError { color: #ffd0ca; }
 @media (max-width: 670px) {
-  .aboutIndicators, .processFlow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .showcaseSlide .cardGraphic { min-height: 156px; }
-  .processFlow li:nth-child(even)::after { content: none; }
-  .experienceCards, .engagementList { grid-template-columns: minmax(0, 1fr); }
   .formGrid { grid-template-columns: minmax(0, 1fr); }
   .pageIntro h1 { font-size: clamp(2.05rem, 9.2vw, 3.2rem); }
 }
@@ -504,6 +473,7 @@
   .marquee { mask-image: none; }
   .marqueeTrack { animation: none; transform: none; width: auto; }
   .marquee ul { flex-wrap: wrap; justify-content: center; gap: .5rem 1.35rem; width: 100%; padding-inline: 1rem; }
-  .marquee li { min-height: 40px; }
+  .marquee li { min-width: min(100%, 8.25rem); min-height: 63px; }
+  .marquee ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr)); }
   .projectCard:is(:hover, :focus-visible) { transform: none; }
 }

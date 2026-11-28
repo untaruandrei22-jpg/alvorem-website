@@ -6,15 +6,13 @@ import { aboutHeadline, aboutIntro, capabilities, collaboration, delivery, lifec
 import { projectIds } from "../src/components/showroom/model.ts";
 import { canServeShowroom } from "../infra/showroom-dev/routes.mjs";
 
-test("all twelve technology names have a local logo or a distinct neutral vector", () => {
+test("all twelve technology names are present and verified logos are local", () => {
   assert.equal(technologies.length, 12);
   assert.equal(new Set(technologies.map(item => item.name)).size, 12);
   const logos = technologies.filter(item => "logo" in item);
   assert.deepEqual(logos.map(item => item.name), ["Python®", "dbt™"]);
   for (const { logo } of logos) assert(existsSync(new URL(`../public${logo}`, import.meta.url)));
-  const vectors = technologies.filter(item => "path" in item).map(item => item.path);
-  assert.equal(vectors.length, 10);
-  assert.equal(new Set(vectors).size, vectors.length);
+  for (const item of technologies.filter(item => !("logo" in item))) assert.deepEqual(Object.keys(item), ["name"]);
 });
 
 test("the illustrative lifecycle represents all five stages and links to each existing demo", () => {

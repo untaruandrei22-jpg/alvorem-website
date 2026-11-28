@@ -443,8 +443,7 @@
 .marquee:hover .marqueeTrack, .marquee[data-paused="true"] .marqueeTrack { animation-play-state: paused; }
 .marquee ul { display: flex; gap: clamp(1.5rem, 3vw, 3.25rem); list-style: none; margin: 0; padding: 0 clamp(1.5rem, 3vw, 3.25rem) 0 0; }
 .marquee li { display: grid; justify-items: center; align-content: center; gap: .48rem; min-width: 7.9rem; min-height: 82px; color: #e6edf7; font-size: .89rem; font-weight: 650; white-space: nowrap; }
-.marquee :is(img, svg) { display: block; width: 34px; height: 34px; object-fit: contain; }
-.marquee svg { color: #a6d6f6; padding: 3px; }
+.marquee img { display: block; width: 34px; height: 34px; object-fit: contain; }
 .techNote { margin-top: .65rem; max-width: 76rem; color: var(--low); font-size: .75rem; }
 @keyframes techScroll { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 

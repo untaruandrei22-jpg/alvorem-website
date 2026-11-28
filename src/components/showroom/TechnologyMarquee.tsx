@@ -25,9 +25,7 @@ export function TechnologyMarquee({ locale }: { locale: Locale }) {
             <ul key={String(copy)} aria-hidden={copy || undefined} data-duplicate={copy || undefined}>
               {technologies.map(technology =>
                 <li key={technology.name}>
-                  {"logo" in technology
-                    ? <Image src={technology.logo} alt="" width={34} height={34} unoptimized />
-                    : <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d={technology.path} /></svg>}
+                  {"logo" in technology && <Image src={technology.logo} alt="" width={34} height={34} unoptimized />}
                   <span>{technology.name}</span>
                 </li>
               )}

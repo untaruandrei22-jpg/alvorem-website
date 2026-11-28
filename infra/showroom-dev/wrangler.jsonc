@@ -2,7 +2,9 @@
   "name": "alvorem-website-dev",
   "main": "./worker.mjs",
   "compatibility_date": "2026-11-28",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
   "workers_dev": false,
   "preview_urls": false,
   "assets": {
@@ -11,5 +13,15 @@
   },
   "vars": {
     "B2B_SHOWROOM_DEV": "1"
-  }
+  },
+  "ratelimits": [
+    {
+      "name": "SHOWROOM_CONTACT_LIMIT",
+      "namespace_id": "86112802",
+      "simple": {
+        "limit": 4,
+        "period": 60
+      }
+    }
+  ]
 }

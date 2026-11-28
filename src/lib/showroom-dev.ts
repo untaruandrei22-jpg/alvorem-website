@@ -10,3 +10,7 @@ export async function showroomEnabled() {
   const hosts = [request.get("host"), request.get("x-forwarded-host")].flatMap(value => (value ?? "").split(","));
   return !hosts.some(host => publicHosts.has(host.trim().toLowerCase().split(":")[0].replace(/\.$/, "")));
 }
+
+export function showroomMetadata(title: string, description: string) {
+  return { title: `${title} · ALVOREM`, description, robots: { index: false, follow: false }, openGraph: null };
+}

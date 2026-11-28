@@ -172,6 +172,8 @@ def main():
         "preview_urls": False,
         "assets": {"directory": "../../.open-next/assets", "binding": "ASSETS"},
         "vars": {"B2B_SHOWROOM_DEV": "1"},
+        "ratelimits": [{"name": "SHOWROOM_CONTACT_LIMIT", "namespace_id": "86112802",
+                        "simple": {"limit": 4, "period": 60}}],
     }:
         raise DeploymentError("DEV configuration differs from the isolated deployment configuration.")
     built = ROOT / ".open-next"

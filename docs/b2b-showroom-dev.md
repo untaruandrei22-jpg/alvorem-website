@@ -2,7 +2,7 @@
 
 ## Development and review
 
-The showroom lives on `dev-b2b-showroom` and uses the existing Next.js App Router. The development homepage links to six project routes under `/showroom/`. Each project has an interactive dashboard, source evidence, a business case and a reference architecture. The interface defaults to English and stores the chosen language in the browser.
+The showroom lives on `dev-b2b-showroom` and uses the existing Next.js App Router. The primary destinations are `/`, `/showroom`, `/about` and `/contact`. Home and Showroom link to the same six case studies at `/showroom/[project]`. Each case has an interactive dashboard, source evidence, a business case and a reference architecture. The interface defaults to English and stores the chosen language in the browser.
 
 ```sh
 npm ci
@@ -11,13 +11,17 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). Set `B2B_SHOWROOM_DEV=0` in the local environment and restart to review the original ALVOREM homepage on the same branch. A release-mode server requires `B2B_SHOWROOM_DEV=1` for the showroom. Both public domain names are explicitly denied by the showroom route guard. The original public-host handling remains in the root layout. Showroom pages set `noindex, nofollow`; use authenticated hosting for access control.
 
-## Existing infrastructure
+## DEV hosting and contact
 
-- The live response identifies Next.js and OpenNext, with Cloudflare in the HTTP path. The repository pins Next.js, React and the OpenNext Cloudflare adapter through its lockfile.
-- Prior GitHub PRs show Cloudflare Worker Builds delivering branch and commit previews for the Worker `alvorem-website`. The repository tracks a PR validation workflow which runs lint, tests and a Next.js build. It has no tracked Wrangler configuration or GitHub production deployment step.
-- Live Worker environment variables, branch control, route bindings and Access policy require Cloudflare dashboard access. These settings were unavailable in the review session. No DNS, Worker settings, secrets or production refs were changed.
-- Review uses the isolated session preview. If a persistent Cloudflare preview is later authorized, use an access-protected Worker Preview with isolated bindings and set `B2B_SHOWROOM_DEV=1` there only. Verify the Access challenge before sharing a URL. A legacy Worker Version URL can share production bindings, and is unsuitable for this review.
-- The branch uses a skip-build commit marker to avoid relying on the existing Cloudflare preview settings. Validate locally until the dedicated preview configuration is verified. `main` remains the base for evaluation.
+The showroom uses a dedicated Cloudflare Worker, `alvorem-website-dev`, under the existing hostname `alvorem-website-dev.untaruandrei22.workers.dev`. Cloudflare Access covers all traffic to that Worker. Version URLs are disabled. The DEV Wrangler config lives in `infra/showroom-dev`, outside the checked-in defaults used by other hosts. A guarded, explicit deployment is required to update the DEV Worker.
+
+The DEV Worker routes the four pages, six case studies and `POST /api/showroom-contact`. The submit endpoint requires a same-origin JSON request and caps the request body at 16 KiB. It checks required fields, allowed service and workload choices, and a honeypot. Cloudflare's Worker rate limiting binding allows four attempts per 60 seconds per connecting IP and Cloudflare location. Local Next.js runs use an in-memory substitute. A successful DEV validation does not store form content, send mail or enqueue delivery.
+
+On 28 November 2026, the domain MX pointed to Google and historical Gmail metadata showed correspondence to and from the designated commercial address. This evidence does not verify current mailbox access or a server-side sending credential. Delivery remains disabled in DEV.
+
+## Technology references
+
+The carousel identifies technologies used in the data stack. It has a pause control, pauses on hover and displays a stationary list with reduced motion. The official [Python symbol](https://www.python.org/community/logos/) and [dbt symbol](https://www.getdbt.com/brand-guidelines) are sourced from the providers. The dbt trademark policy permits accurate data-stack graphics under its stated conditions. Other names use regular text until an applicable logo authorization is verified. The site attributes the trademarks and states ALVOREM's independence.
 
 ## Demo contents and calculations
 
@@ -34,7 +38,7 @@ All six datasets are generated deterministically in `src/components/showroom/mod
 
 Supplier matching normalises case, diacritics, legal suffixes and token order, then compares character bigrams. Candidates are supplied by the synthetic dataset. The demo evaluates a decision threshold and an illustrative review floor of 68. A real deployment would require candidate generation, calibrated rules and independent validation on approved data.
 
-Dashboards run in the browser. They simulate selected Power BI, Tableau and Dataiku workflows and display their synthetic provenance next to the controls. The reference architectures show a possible delivery pattern. The demos use no live integrations, credentials, APIs, analytics trackers or customer data. The contact link opens a draft in the visitor's email client using the published ALVOREM address.
+Dashboards run in the browser. They simulate selected Power BI, Tableau and Dataiku workflows and display their synthetic provenance next to the controls. The reference architectures show a possible delivery pattern. The demos use no live integrations, credentials, APIs, analytics trackers or customer data. The Contact page is a protected DEV validation form.
 
 ## Verification
 

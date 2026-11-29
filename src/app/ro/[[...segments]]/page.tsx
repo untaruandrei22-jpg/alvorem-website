@@ -5,7 +5,7 @@ import { projectIds } from "@/components/showroom/model";
 import { contactService } from "@/lib/showroom-contact-options";
 import { showroomEnabled } from "@/lib/showroom-dev";
 import { showroomMode } from "@/lib/showroom-dev";
-import { contactUsesRealDelivery } from "@/lib/showroom-release-settings";
+import { contactUsesRealDelivery } from "@/lib/showroom-runtime-settings";
 import { showroomPath } from "@/lib/showroom-paths";
 import { showroomMetadata } from "@/lib/showroom-seo";
 import { ShowroomStructured } from "@/lib/showroom-structured";

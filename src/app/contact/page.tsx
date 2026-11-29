@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Showroom } from "@/components/showroom/Showroom";
 import { showroomEnabled } from "@/lib/showroom-dev";
 import { showroomMode } from "@/lib/showroom-dev";
-import { contactUsesRealDelivery } from "@/lib/showroom-release-settings";
+import { contactUsesRealDelivery } from "@/lib/showroom-runtime-settings";
 
 import { showroomMetadata } from "@/lib/showroom-seo";
 

@@ -1,0 +1,62 @@
+name: V4.7.1 Local Runtime Recovery
+
+on:
+  pull_request:
+    branches:
+      - dev-b2b-showroom
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v471-recovery-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'untaruandrei22-jpg/alvorem-website' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'fix/v471-runtime-recovery'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [baseline, recovery]
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - name: Checkout harness
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: harness
+          persist-credentials: false
+      - name: Checkout subject
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.variant == 'baseline' && '05ed2105420c577e36875643ac822dc1f658f86b' || github.event.pull_request.head.sha }}
+          path: subject
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: subject/package-lock.json
+      - name: Install
+        working-directory: subject
+        run: npm ci
+      - name: Full regression and lint
+        working-directory: subject
+        run: |
+          npm run lint
+          npm test
+      - name: Build production-shaped OpenNext bundle (no deployment)
+        working-directory: subject
+        run: npx --no-install opennextjs-cloudflare build --config infra/showroom-production/wrangler.jsonc
+      - name: Run isolated local workerd harness
+        working-directory: subject
+        run: |
+          mkdir -p infra/showroom-recovery
+          cp ../harness/infra/showroom-recovery/worker.mjs ../harness/infra/showroom-recovery/run.mjs infra/showroom-recovery/
+          node infra/showroom-recovery/run.mjs

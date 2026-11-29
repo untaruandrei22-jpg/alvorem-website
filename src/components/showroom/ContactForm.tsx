@@ -16,7 +16,8 @@ const copy = {
   service: ["Service of interest", "Serviciul de interes"],
   workload: ["Estimated weekly workload", "Volum estimat de lucru pe săptămână"],
   description: ["Project description", "Descrierea proiectului"],
-  choose: ["Select an option", "Alege o opțiune"],
+  choose: ["Not specified", "Nespecificat"],
+  optional: ["Optional project details", "Detalii opționale despre proiect"],
   sampleName: ["Example: Alex Morgan", "Exemplu: Alex Popescu"],
   sampleCompany: ["Example: Northwind Analytics", "Exemplu: Northwind Analytics"],
   sampleEmail: ["alex@example.com", "alex@example.com"],
@@ -33,7 +34,7 @@ const copy = {
   submit: ["Test enquiry", "Testează solicitarea"],
   working: ["Checking…", "Se verifică…"],
   success: ["Test enquiry validated. No email was sent.", "Solicitarea de test a fost validată. Nu s-a trimis niciun email."],
-  invalid: ["Check all fields and enter at least 20 characters in the description.", "Verifică toate câmpurile și scrie cel puțin 20 de caractere în descriere."],
+  invalid: ["Check the required fields and enter at least 20 characters in the description.", "Verifică datele obligatorii și scrie cel puțin 20 de caractere în descriere."],
   limited: ["Too many attempts. Wait a minute and try again.", "Prea multe încercări. Așteaptă un minut și încearcă din nou."],
   failed: ["The form could not be validated. Your entries are still here. Please try again.", "Formularul nu a putut fi validat. Datele introduse sunt încă aici. Încearcă din nou."],
 } as const;
@@ -77,19 +78,24 @@ export function ContactForm({ locale, service, commercial }: { locale: Locale; s
     <form className={style.contactForm} action="/api/showroom-contact" method="post" onSubmit={submit} aria-describedby="contact-privacy" aria-busy={working}>
       <div className={style.formGrid}>
         <label>{label(copy.name)}<input required name="name" placeholder={label(copy.sampleName)} autoComplete="name" minLength={2} maxLength={contactLengths.name} /></label>
-        <label>{label(copy.company)}<input required name="company" placeholder={label(copy.sampleCompany)} autoComplete="organization" minLength={2} maxLength={contactLengths.company} /></label>
         <label>{label(copy.email)}<input required name="email" placeholder={label(copy.sampleEmail)} type="email" autoComplete="email" maxLength={contactLengths.email} /></label>
-        <label>{label(copy.country)}<input required name="country" placeholder={label(copy.sampleCountry)} autoComplete="country-name" minLength={2} maxLength={contactLengths.country} /></label>
-        <label>{label(copy.service)}<select required name="service" defaultValue={service ?? ""}>
-          <option value="" disabled>{label(copy.choose)}</option>
-          {serviceOptions.map(([id, en, ro]) => <option key={id} value={id}>{label([en, ro])}</option>)}
-        </select></label>
-        <label>{label(copy.workload)}<select required name="workload" defaultValue="">
-          <option value="" disabled>{label(copy.choose)}</option>
-          {workloadOptions.map(([id, en, ro]) => <option key={id} value={id}>{label([en, ro])}</option>)}
-        </select></label>
       </div>
       <label>{label(copy.description)}<textarea required name="description" placeholder={label(copy.sampleDescription)} rows={5} minLength={20} maxLength={contactLengths.description} /></label>
+      <details className={style.optionalDetails} open={service ? true : undefined} onInvalidCapture={event => { event.currentTarget.open = true; }}>
+        <summary>{label(copy.optional)}</summary>
+        <div className={style.formGrid}>
+          <label>{label(copy.company)}<input name="company" placeholder={label(copy.sampleCompany)} autoComplete="organization" minLength={2} maxLength={contactLengths.company} /></label>
+          <label>{label(copy.country)}<input name="country" placeholder={label(copy.sampleCountry)} autoComplete="country-name" minLength={2} maxLength={contactLengths.country} /></label>
+          <label>{label(copy.service)}<select name="service" defaultValue={service ?? ""}>
+            <option value="">{label(copy.choose)}</option>
+            {serviceOptions.map(([id, en, ro]) => <option key={id} value={id}>{label([en, ro])}</option>)}
+          </select></label>
+          <label>{label(copy.workload)}<select name="workload" defaultValue="">
+            <option value="">{label(copy.choose)}</option>
+            {workloadOptions.map(([id, en, ro]) => <option key={id} value={id}>{label([en, ro])}</option>)}
+          </select></label>
+        </div>
+      </details>
       <div hidden><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <div className={style.privacyNotice} id="contact-privacy">
         <h2>{label(copy.privacy)}</h2><p>{label(commercial ? copy.liveNotice : copy.notice)} <Link href={localizedPath("/privacy", locale)}>{label(copy.fullNotice)}</Link></p>

@@ -154,6 +154,7 @@ function Contact({ locale, service, commercial = false }: { locale: Locale; serv
         <h1>{label(ui.discuss)}</h1>
         <p>{label(siteCopy.contactIntro)}</p>
         <p className={style.location}>{label(ui.engagement)}</p>
+        <p>{label(["Prefer email? ", "Preferi emailul? "])}<a className={style.back} href="mailto:hello@alvorem.ro">hello@alvorem.ro</a></p>
       </header>
       <ContactForm key={service} locale={locale} service={service} commercial={commercial} />
     </div>

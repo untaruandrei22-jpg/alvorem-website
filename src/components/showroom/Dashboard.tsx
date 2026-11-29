@@ -8,6 +8,15 @@ import style from "./showroom.module.css";
 
 const pageSize = 8;
 
+const exploreHint = {
+  executive: ["Try selecting a market to see how its revenue and margin compare with the overall result.", "Selectează o piață pentru a vedea cum se compară veniturile și marja sa cu rezultatul general."],
+  procurement: ["Select a category, then review the underlying orders and contract coverage.", "Selectează o categorie, apoi analizează comenzile și acoperirea contractuală."],
+  migration: ["Filter by reconciliation outcome to inspect checks that need investigation before cutover.", "Filtrează după rezultatul reconcilierii pentru a analiza verificările care necesită investigație înainte de migrare."],
+  monitoring: ["Select a pipeline family or outcome to find runs that need investigation.", "Selectează o familie de fluxuri sau un rezultat pentru a găsi execuțiile care necesită investigație."],
+  matching: ["Increase the matching threshold to see how automated coverage and the manual review queue change.", "Mărește pragul de potrivire pentru a vedea cum se modifică acoperirea automată și lista de revizuire manuală."],
+  finance: ["Select a cost centre to trace budget variances to the records behind them.", "Selectează un centru de cost pentru a urmări abaterile față de buget până la înregistrările sursă."],
+} as const satisfies Record<ProjectId, readonly [string, string]>;
+
 export function Dashboard({ project, locale }: { project: ProjectId; locale: Locale }) {
   const language = locale === "en" ? 0 : 1;
   const label = (pair: readonly [string, string]) => pair[language];
@@ -41,6 +50,7 @@ export function Dashboard({ project, locale }: { project: ProjectId; locale: Loc
         </div>
         <span className={style.dataBadge}>{label(ui.synthetic)}</span>
       </div>
+      <p className={style.demoHint}>{label(exploreHint[project])}</p>
       <div className={style.filters}>
         <label>{label(ui.period)}
           <select value={filters.month} onChange={event => setFilter("month", Number(event.target.value) as Filters["month"])}>

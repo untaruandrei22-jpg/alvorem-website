@@ -42,6 +42,26 @@ test("validates every required field, permitted selections and character bounds"
   }
 });
 
+test("accepts minimal enquiries and preserves validation for supplied optional details", async () => {
+  const minimal = { name: sample.name, email: sample.email, description: sample.description };
+  for (const payload of [minimal, { ...minimal, company: "", country: "", service: "", workload: "" }]) {
+    let received;
+    const reply = await send(payload, { delivery: { simulated: false, async transport(enquiry) { received = enquiry; } } });
+    assert.deepEqual(await reply.json(), { code: "delivered" });
+    assert.equal(received.company, "");
+    assert.equal(received.country, "");
+    assert.equal(received.service[0], "other");
+    assert.equal(received.workload[0], "unsure");
+  }
+  for (const [key, value] of Object.entries({ company: null, country: 42, service: null, workload: "invalid" })) {
+    assert.equal((await send({ ...minimal, [key]: value })).status, 400, key);
+  }
+  for (const key of ["name", "email", "description"]) {
+    const incomplete = { ...minimal }; delete incomplete[key];
+    assert.equal((await send(incomplete)).status, 400, key);
+  }
+});
+
 test("rejects malformed, cross-origin and unsupported requests", async () => {
   assert.equal((await send(null)).status, 400);
   assert.equal((await send([], { body: "{" })).status, 400);

@@ -478,6 +478,10 @@
 }
 
 .footerLinks { display: flex; flex-wrap: wrap; column-gap: .85rem; row-gap: .2rem; }
+ .demoHint { margin-block: .65rem .85rem; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+.optionalDetails { border: 1px solid var(--edge); border-radius: 6px; padding: .8rem 1rem; }
+.optionalDetails summary { cursor: pointer; color: var(--blue); font-size: .9rem; font-weight: 600; }
+.optionalDetails[open] summary { margin-bottom: .85rem; }
 .legalDocument { max-width: 870px; }
 .legalDocument section { margin-block: 0 1.5rem; }
 .legalDocument section h2 { margin-bottom: .4rem; color: var(--ink); }

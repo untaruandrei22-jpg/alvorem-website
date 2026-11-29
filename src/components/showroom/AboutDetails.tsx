@@ -84,6 +84,12 @@ export function AboutPage({ locale }: { locale: Locale }) {
         </dl>
       </header>
 
+      <section aria-labelledby="consultant-title" className={style.sectionIntro}>
+        <p className={style.eyebrow}>{label(["Independent expertise", "Expertiză independentă"])}</p>
+        <h2 id="consultant-title">{label(["The consultant behind ALVOREM", "Consultantul din spatele ALVOREM"])}</h2>
+        <p>{label(["Work directly with an independent senior data and BI specialist with 6+ years of professional experience. The focus is enterprise reporting, semantic modelling, source-to-target reconciliation, and maintaining existing analytics platforms.", "Lucrezi direct cu un specialist senior independent în date și BI, cu peste 6 ani de experiență profesională. Ariile principale sunt raportarea enterprise, modelarea semantică, reconcilierea sursă–destinație și mentenanța platformelor de analiză existente."])}</p>
+      </section>
+
       <Lifecycle locale={locale} />
 
       <section aria-labelledby="capabilities-title">
@@ -116,7 +122,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         <header>
           <div>
             <h2 id="collaboration-title">{label(["Ways to collaborate", "Modele de colaborare"])}</h2>
-            <p>{label(["Remote from Romania across Europe, through a Romanian PFA.", "Colaborări la distanță în Europa, prin PFA românesc."])}</p>
+            <p>{label(["Flexible B2B engagements across Europe.", "Colaborări B2B flexibile în Europa."])}</p>
           </div>
           <Link className={style.primary} href="/contact">{label(ui.discuss)}</Link>
         </header>

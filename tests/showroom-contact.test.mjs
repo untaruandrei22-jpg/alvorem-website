@@ -174,3 +174,40 @@ test("DEV authorization check exchanges the token without calling Gmail send", a
   assert.deepEqual(await reply.json(), { code: "preview_accepted" });
   assert.deepEqual(urls, ["https://oauth2.googleapis.com/token"]);
 });
+
+test("provider redirects are blocked without following locations or exposing private redirect data", async () => {
+  for (const blockedStage of ["oauth", "gmail"]) {
+    const urls = [];
+    const events = [];
+    const transport = gmailTransport(fakeConfig, async (url, init) => {
+      assert.equal(init.redirect, "manual");
+      urls.push(url);
+      if (blockedStage === "gmail" && urls.length === 1) return token();
+      return new Response(null, { status: 307, headers: { Location: "https://untrusted.example/private" } });
+    });
+    const reply = await send(sample, { delivery: { transport, simulated: false }, diagnose: event => events.push(event) });
+    assert.equal(reply.status, 503);
+    assert.deepEqual(events, [{ stage: blockedStage, category: "delivery", reason: "redirect_blocked", providerStatus: 307 }]);
+    assert.deepEqual(urls, blockedStage === "oauth" ? ["https://oauth2.googleapis.com/token"] :
+      ["https://oauth2.googleapis.com/token", "https://gmail.googleapis.com/gmail/v1/users/me/messages/send"]);
+  }
+});
+
+test("default OAuth fetch preserves the runtime receiver and uses a Workers-compatible redirect mode", async () => {
+  const original = globalThis.fetch;
+  let calls = 0;
+  try {
+    globalThis.fetch = async function (url, init) {
+      assert.equal(this, globalThis);
+      assert.equal(init.redirect, "manual");
+      assert.equal(url, "https://oauth2.googleapis.com/token");
+      calls++;
+      return token();
+    };
+    const reply = await send(sample, { delivery: { transport: gmailAuthorizationCheck(fakeConfig), simulated: true } });
+    assert.deepEqual(await reply.json(), { code: "preview_accepted" });
+    assert.equal(calls, 1);
+  } finally {
+    globalThis.fetch = original;
+  }
+});

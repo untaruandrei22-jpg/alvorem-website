@@ -11,7 +11,11 @@ V4.1 passed Founder Acceptance and its design is frozen. This record covers oper
 | SPF | Apex TXT contained a Google verification value and no SPF record. | Confirm whether Workspace is the sole legitimate sender. |
 | DKIM | Workspace Admin reports “Authenticating email with DKIM” for `alvorem.ro`, using `google._domainkey`. DNS publishes a key at that selector. | Check the actual signature on an approved message if the recipient exposes authentication headers. |
 | DMARC | `_dmarc.alvorem.ro` returned NXDOMAIN. | Choose and approve a reporting mailbox or omit aggregate reports until one is approved. |
-| Search Console | Neither the personal Google account nor the Workspace account showed the domain property in the property selector. A Google verification TXT exists. | Identify an existing owner or prepare ownership verification for `alvorem.ro`. Keep the DEV preview out of Search Console. |
+| Search Console | The `alvorem.ro` Domain property is visible under `hello@alvorem.ro`. Search Console auto-verified ownership using the existing DNS record. | Submit the sitemap or request indexing only after approval for GO LIVE. |
+
+## Outbound sender inventory
+
+Google Workspace is the only mail sender identified so far. The ALVOREM organisation's Gmail routing settings show no configured outbound gateway or SMTP relay and no enabled outbound routing rule. The original website uses visitor-side `mailto:` links. Its Contact API sends HTTPS lead events to a configurable `CONTACT_WEBHOOK_URL`. The source does not reveal the live destination or whether it relays email. The ALVO backend repository has no indexed matches for that lead event or the SMTP and Resend terms checked. The live webhook and any external account-level integrations still need confirmation before claiming Workspace is the only authorised sender. Keep the SPF and DMARC proposals pending and preserve MX, DKIM and verification records.
 
 ## DNS proposal for approval
 
@@ -27,11 +31,21 @@ Leave MX unchanged while verifying the existing Workspace configuration. Record 
 
 All 139 local regression tests passed on the V4.2 source before this documentation-only update.
 
-## Separate approvals
+## Approved single DEV mail test
 
-1. **Workspace confirmed.** The mailbox is active and accessible. A separate Gmail API sending grant for the Worker is still required. Search Console ownership remains unverified.
+The owner approved one synthetic form submission to `hello@alvorem.ro`. No send or DEV deployment occurred in this pass. Google Cloud Console returned “Site Unavailable” after a retry, so the OAuth client and refresh token could not be provisioned. The Cloudflare browser session and Wrangler are unauthenticated. Live sending remains blocked pending client setup, owner consent, secure installation of the bindings on `alvorem-website-dev`, and scoped access to that Worker.
+
+- Configure a Workspace-owned internal OAuth web client with Gmail API enabled. If using Google's OAuth 2.0 Playground with the project's own credentials, register `https://developers.google.com/oauthplayground` as the redirect URI, use offline access, and consent as `hello@alvorem.ro` with only `https://www.googleapis.com/auth/gmail.send`. Exchange the authorization code for a refresh token. Keep the credentials in authenticated provider interfaces and use Cloudflare’s Secret type for `B2B_GMAIL_CLIENT_ID`, `B2B_GMAIL_CLIENT_SECRET` and `B2B_GMAIL_REFRESH_TOKEN`. Keep the live mode disabled during secret setup.
+- Record the DEV deployment serving traffic after secret setup and verify Access. Use a temporary Worker version with `B2B_CONTACT_MODE=gmail` and the existing DEV-only flags and rate limiter. Submit the form once with synthetic data and a unique marker. The endpoint returns live success only after Gmail API returns a message ID. Verify the inbox, message layout, Reply-To and, if present, the matching DKIM signature or authentication result. If the outcome is ambiguous, check the inbox and delivery logs before taking further action.
+- Restore simulation by rolling back to the recorded DEV version or removing the live mode setting. Confirm the active Worker version and simulated response without generating any further email. A same-mailbox delivery may omit external authentication results.
+
+[Google server-side authorization](https://developers.google.com/workspace/gmail/api/auth/web-server) · [Google OAuth 2.0 Playground](https://developers.google.com/oauthplayground/) · [Cloudflare Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
+
+## Approval status
+
+1. **Workspace confirmed.** The mailbox is active and accessible. A separate Gmail API sending grant for the Worker is still required. Search Console ownership is verified.
 2. **DNS changes.** Obtain confirmation of the outbound sender inventory and explicit approval for the exact TXT additions. Preserve MX, DKIM and the existing verification TXT.
-3. **Live email in private DEV.** Once the sender and mailbox are verified, obtain approval to enable mail and send one synthetic enquiry. Use OAuth limited to `gmail.send`, dedicated secret bindings and the existing DEV rate limiter. Confirm provider acceptance, mailbox receipt and correct Reply-To. Inspect authentication headers when available. Remove the DEV live flag after the bounded test unless the owner explicitly approves leaving it enabled. Confirm the form returns to simulation. Never send a live test to a real lead.
+3. **Live email in private DEV.** The single synthetic test is approved. Credential setup and test execution are pending. Continued live delivery or further sends require separate approval.
 4. **Legal publication.** Obtain the approved registered PFA name, professional address, trade-register number, CUI, public telephone and any applicable VAT or authorisation disclosures through a private channel. Obtain approved enquiry retention, deletion workflow and owner, processor agreements and safeguards, and the applicable lawful bases. Keep drafts private until sign-off and publish only the approved fields; keep About anonymous. For unconverted enquiries, 90 days from last meaningful contact is a review proposal, not an approved retention rule. Contract and statutory retention must be assessed separately.
 5. **Production release.** Authorise merge and production deployment separately. Record known-good version and rollback steps. Verify the approved public release and language alternates. Submit the sitemap and request indexing only after public launch approval.
 

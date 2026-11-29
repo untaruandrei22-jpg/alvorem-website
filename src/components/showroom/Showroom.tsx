@@ -58,7 +58,7 @@ function Footer({ locale }: { locale: Locale }) {
     <footer className={style.footer}>
       <div className={`${style.wrap} ${style.footerInside}`}>
         <Brand home={label(ui.top)} />
-        <p>{label(ui.location)}</p>
+        <p>{label(ui.studio)}</p>
         <div className={style.footerLinks}><Link href="/contact">{label(ui.contact)}</Link><Link href={localizedPath("/privacy", locale)}>{label(["Privacy", "Confidențialitate"])}</Link><Link href={localizedPath("/legal", locale)}>{label(["Legal", "Informații legale"])}</Link></div>
       </div>
     </footer>
@@ -115,7 +115,6 @@ function Landing({ locale }: { locale: Locale }) {
               <Link className={style.primary} href="/showroom">{label(ui.explore)}</Link>
               <Link className={style.secondary} href="/contact">{label(ui.discuss)}</Link>
             </div>
-            <p className={style.location}>{label(ui.location)}</p>
           </div>
           <HeroShowcase locale={locale} />
         </div>

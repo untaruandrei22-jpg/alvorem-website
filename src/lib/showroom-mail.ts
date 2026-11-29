@@ -27,9 +27,9 @@ export function enquiryMime(enquiry: Enquiry) {
   const ro = enquiry.locale === "ro";
   const fields = [
     [ro ? "Nume" : "Name", enquiry.name],
-    [ro ? "Companie" : "Company", enquiry.company],
+    [ro ? "Companie" : "Company", enquiry.company || (ro ? "Nespecificată" : "Not provided")],
     ["Email", enquiry.email],
-    [ro ? "Țară" : "Country", enquiry.country],
+    [ro ? "Țară" : "Country", enquiry.country || (ro ? "Nespecificată" : "Not provided")],
     [ro ? "Serviciu" : "Service", enquiry.service[ro ? 2 : 1]],
     [ro ? "Volum estimat" : "Estimated workload", enquiry.workload[ro ? 2 : 1]],
   ];

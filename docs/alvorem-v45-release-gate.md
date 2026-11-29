@@ -119,6 +119,10 @@ Private register schema (no real data here): reference | status | legal basis | 
 
 Official command references: [version-only secret commands](https://developers.cloudflare.com/workers/wrangler/commands/workers/), [version retention and deployments](https://developers.cloudflare.com/workers/versions-and-deployments/), [rollback constraints](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/).
 
+## V4.6 inactive commercial candidate — 29 November 2026
+
+Founder explicitly authorized inactive commercial configuration only, without merge, deployment, real email or indexing. Owner terminal evidence confirms latest uploaded source `c795f30c-7ba6-44f1-8943-5322d17aa13a`; one version-only secret bulk update created `e325052f-9b7c-4c12-a229-85a95fc7ee41` with four secret updates and zero deletions. Submitted values: `B2B_SHOWROOM_PUBLIC=1`, `B2B_CONTACT_MODE=gmail`, `B2B_SHOWROOM_INDEX=0`, `B2B_SHOWROOM_DEV=0`. Subsequent deployments list confirms original `95b5a13c-47e3-477c-b109-6fc7d49285af` remains latest active deployment at 100%; new candidate is not assigned traffic. Pending: read back new version metadata (all 14 secret names/types, four resource bindings, compatibility), recheck Builds/Version URLs disabled and rollback availability before activation. Hidden secret values cannot independently be read back. Private GDPR operational register and external-copy controls must be ready before real processing; separate exact-version activation, synthetic real email and indexing approvals remain outstanding. No production activation, merge, or email performed. DESIGN FREEZE and HOLD remain.
+
 ## Founder GO LIVE and rollback
 
 **Approval required before executing any step in this section.**

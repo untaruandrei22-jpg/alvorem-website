@@ -1,13 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { isPublicHost, localeHeader, nonceHeader, publicOrigin, showroomHost, showroomPath } from "./lib/showroom-paths";
 import { securityHeaders, showroomCsp } from "./lib/showroom-security";
-import { publicShowroomConfigured } from "./lib/showroom-release-settings";
+import { publicShowroomConfigured, runtimeSetting } from "./lib/showroom-runtime-settings";
 
 export function proxy(request: NextRequest) {
   const host = showroomHost(request.headers.get("host"));
   const publicHost = isPublicHost(host);
   const publicReady = publicHost && publicShowroomConfigured();
-  const devReady = !publicHost && (process.env.B2B_SHOWROOM_DEV === "1" || (process.env.B2B_SHOWROOM_DEV === undefined && process.env.NODE_ENV === "development"));
+  const devReady = !publicHost && (runtimeSetting("B2B_SHOWROOM_DEV") === "1" || (runtimeSetting("B2B_SHOWROOM_DEV") === undefined && process.env.NODE_ENV === "development"));
   const incoming = new Headers(request.headers);
   incoming.delete(localeHeader);
   incoming.delete(nonceHeader);
@@ -32,7 +32,7 @@ export function proxy(request: NextRequest) {
   for (const [name, value] of Object.entries(securityHeaders)) response.headers.set(name, value);
   response.headers.set("Content-Security-Policy", csp);
   response.headers.set("Cache-Control", "private, no-store");
-  if (!publicReady || process.env.B2B_SHOWROOM_INDEX !== "1") response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+  if (!publicReady || runtimeSetting("B2B_SHOWROOM_INDEX") !== "1") response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
   if (publicReady || request.nextUrl.protocol === "https:") response.headers.set("Strict-Transport-Security", "max-age=31536000");
   return response;
 }

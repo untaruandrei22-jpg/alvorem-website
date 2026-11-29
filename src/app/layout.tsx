@@ -12,7 +12,7 @@ import { PublicComingSoon } from "@/components/PublicComingSoon";
 import { SiteLocaleCopy } from "@/components/SiteLocaleCopy";
 import "./globals.css";
 import { localeHeader, nonceHeader } from "@/lib/showroom-paths";
-import { publicShowroomConfigured } from "@/lib/showroom-release-settings";
+import { publicShowroomConfigured } from "@/lib/showroom-runtime-settings";
 
 export const metadata: Metadata = {
   title: "ALVOREM — Your business, simpler.",

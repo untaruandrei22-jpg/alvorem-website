@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { showroomMode } from "@/lib/showroom-dev";
 import { localizedPath, type ShowroomLocale } from "@/lib/showroom-paths";
-import { providerDetails } from "@/lib/showroom-release-settings";
+import { providerDetails } from "@/lib/showroom-runtime-settings";
 import style from "./showroom.module.css";
 
 type Pair = readonly [string, string];

@@ -1,0 +1,24 @@
+// V4.5 release candidate. Do not upload/deploy without separate owner approval.
+// No routes, preview switches, secrets or public enablement flags are declared.
+// Confirm non-versioned settings and account-wide limiter namespace uniqueness before upload.
+{
+  "name": "alvorem-website",
+  "main": "../../.open-next/worker.js",
+  "compatibility_date": "2026-11-28",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": "../../.open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "alvorem-website" }
+  ],
+  "images": { "binding": "IMAGES" },
+  "ratelimits": [
+    {
+      "name": "SHOWROOM_CONTACT_LIMIT",
+      "namespace_id": "86112803",
+      "simple": { "limit": 4, "period": 60 }
+    }
+  ]
+}

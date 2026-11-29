@@ -11,6 +11,8 @@ import { LocaleProvider } from "@/components/LocaleProvider";
 import { PublicComingSoon } from "@/components/PublicComingSoon";
 import { SiteLocaleCopy } from "@/components/SiteLocaleCopy";
 import "./globals.css";
+import { localeHeader, nonceHeader } from "@/lib/showroom-paths";
+import { publicShowroomConfigured } from "@/lib/showroom-release-settings";
 
 export const metadata: Metadata = {
   title: "ALVOREM — Your business, simpler.",
@@ -54,22 +56,25 @@ const publicHosts = new Set(["alvorem.ro", "www.alvorem.ro"]);
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const requestHeaders = await headers();
-  const host = (requestHeaders.get("x-forwarded-host") || requestHeaders.get("host") || "")
+  const host = (requestHeaders.get("host") || "")
     .split(":")[0]
     .toLowerCase();
-  const isPublicComingSoonHost = publicHosts.has(host);
+  const isPublicComingSoonHost = publicHosts.has(host) && !publicShowroomConfigured();
+  const explicit = requestHeaders.get(localeHeader);
+  const locale = explicit === "ro" || explicit === "en" ? explicit : undefined;
+  const nonce = requestHeaders.get(nonceHeader) ?? undefined;
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={locale ?? "en"} data-locale={locale} suppressHydrationWarning>
       <head>
-        {!isPublicComingSoonHost && <script dangerouslySetInnerHTML={{ __html: themeScript }} />}
-        {!isPublicComingSoonHost && <script dangerouslySetInnerHTML={{ __html: localeScript }} />}
+        {!isPublicComingSoonHost && <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeScript }} />}
+        {!isPublicComingSoonHost && !locale && <script nonce={nonce} dangerouslySetInnerHTML={{ __html: localeScript }} />}
       </head>
       <body>
         {isPublicComingSoonHost ? (
           <PublicComingSoon />
         ) : (
-          <LocaleProvider>
+          <LocaleProvider routeLocale={locale}>
             <SiteLocaleCopy />
             {children}
           </LocaleProvider>

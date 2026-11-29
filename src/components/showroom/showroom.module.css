@@ -36,7 +36,7 @@
 .site section[id], .site div[id] { scroll-margin-top: 6rem; }
 .site ::selection { background: var(--blue); color: var(--base); }
 
-.wrap { width: min(100% - 6rem, 1280px); margin-inline: auto; }
+.wrap { width: min(100% - 6rem, 1400px); margin-inline: auto; }
 .skip { position: fixed; z-index: 10; inset: 1rem auto auto 1rem; padding: .7rem 1rem; background: var(--blue); color: var(--base); transform: translateY(-170%); }
 .skip:focus { transform: none; }
 

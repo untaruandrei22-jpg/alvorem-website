@@ -1,6 +1,6 @@
 import { contactLengths, serviceOptions, workloadOptions } from "./showroom-contact-options.ts";
 
-import { enquiryMime, isReplyAddress, type MailTransport } from "./showroom-mail.ts";
+import { enquiryMime, isReplyAddress, MailDeliveryError, type MailTransport } from "./showroom-mail.ts";
 
 export const submissionLimit = 4;
 export const windowSeconds = 60;
@@ -11,6 +11,11 @@ const simulatedDelivery: Delivery = {
   async transport(enquiry) { enquiryMime(enquiry); },
 };
 type Limit = () => Promise<boolean>;
+export type ContactDiagnostic =
+  | { stage: "runtime"; category: "configuration"; reason: "missing_delivery_configuration" | "missing_rate_limiter" }
+  | { stage: "limiter"; category: "rate_limit"; reason: "denied" | "unavailable" }
+  | { stage: "oauth" | "gmail"; category: MailDeliveryError["category"]; reason: MailDeliveryError["reason"]; providerStatus?: number }
+  | { stage: "transport"; category: "delivery"; reason: "unexpected" };
 
 function response(code: string, status = 200, retryAfter?: number) {
   const headers: Record<string, string> = { "Cache-Control": "no-store" };
@@ -59,7 +64,7 @@ export function createLocalContactLimiter() {
   };
 }
 
-export async function handleShowroomContact(request: Request, allow: Limit, expectedOrigin = new URL(request.url).origin, delivery: Delivery | null = simulatedDelivery) {
+export async function handleShowroomContact(request: Request, allow: Limit, expectedOrigin = new URL(request.url).origin, delivery: Delivery | null = simulatedDelivery, diagnose: (event: ContactDiagnostic) => void = () => {}) {
   if (request.headers.get("origin") !== expectedOrigin ||
       request.headers.get("sec-fetch-site") === "cross-site") {
     return response("invalid_origin", 403);
@@ -68,8 +73,12 @@ export async function handleShowroomContact(request: Request, allow: Limit, expe
   if (mediaType !== "application/json") return response("invalid_type", 415);
 
   try {
-    if (!await allow()) return response("rate_limited", 429, windowSeconds);
+    if (!await allow()) {
+      diagnose({ stage: "limiter", category: "rate_limit", reason: "denied" });
+      return response("rate_limited", 429, windowSeconds);
+    }
   } catch {
+    diagnose({ stage: "limiter", category: "rate_limit", reason: "unavailable" });
     return response("unavailable", 503);
   }
 
@@ -84,7 +93,10 @@ export async function handleShowroomContact(request: Request, allow: Limit, expe
   if (!payload || typeof payload !== "object" || Array.isArray(payload)) return response("invalid_input", 400);
   const details = payload as Record<string, unknown>;
 
-  if (!delivery) return response("unavailable", 503);
+  if (!delivery) {
+    diagnose({ stage: "runtime", category: "configuration", reason: "missing_delivery_configuration" });
+    return response("unavailable", 503);
+  }
   if (typeof details.website === "string" && details.website.length > 0) {
     return delivery.simulated ? response("preview_accepted") : response("invalid_input", 400);
   }
@@ -105,7 +117,13 @@ export async function handleShowroomContact(request: Request, allow: Limit, expe
       country: country.trim().replace(/\s+/g, " "), email: email.trim(),
       description: description.trim(), service, workload, locale: details.locale === "ro" ? "ro" : "en",
     });
-  } catch {
+  } catch (error) {
+    if (error instanceof MailDeliveryError) {
+      const { stage, category, reason, providerStatus } = error;
+      diagnose({ stage, category, reason, providerStatus });
+    } else {
+      diagnose({ stage: "transport", category: "delivery", reason: "unexpected" });
+    }
     return response("unavailable", 503);
   }
   return response(delivery.simulated ? "preview_accepted" : "delivered");

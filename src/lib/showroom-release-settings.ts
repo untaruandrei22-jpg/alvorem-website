@@ -13,6 +13,6 @@ export function publicShowroomConfigured() {
   return process.env.B2B_SHOWROOM_PUBLIC === "1" && providerDetails() !== null;
 }
 
-export function contactUsesRealDelivery() {
-  return process.env.B2B_CONTACT_MODE === "gmail";
+export function contactUsesRealDelivery(mode = process.env.B2B_CONTACT_MODE) {
+  return mode === "gmail";
 }

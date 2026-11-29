@@ -51,27 +51,113 @@ export function enquiryMime(enquiry: Enquiry) {
   ].join("\r\n");
 }
 
+type ProviderStage = "oauth" | "gmail";
+type ProviderCategory = "authorization" | "configuration" | "rate_limit" | "timeout" | "delivery";
+type ProviderReason = "invalid_grant" | "invalid_client" | "invalid_scope" | "unauthorized_client" |
+  "access_denied" | "api_disabled" | "invalid_response" | "request_failed" | "rejected" | "unexpected";
+
+export class MailDeliveryError extends Error {
+  readonly stage: ProviderStage;
+  readonly category: ProviderCategory;
+  readonly reason: ProviderReason;
+  readonly providerStatus?: number;
+
+  constructor(stage: ProviderStage, category: ProviderCategory, reason: ProviderReason, providerStatus?: number) {
+    super("Mail transport failed");
+    this.stage = stage;
+    this.category = category;
+    this.reason = reason;
+    this.providerStatus = providerStatus;
+  }
+}
+
+function objectValue(value: unknown): Record<string, unknown> {
+  return value !== null && typeof value === "object" ? value as Record<string, unknown> : {};
+}
+
+async function readProviderJson(response: Response, stage: ProviderStage) {
+  try {
+    return objectValue(await response.json());
+  } catch (error) {
+    if (error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError")) {
+      throw new MailDeliveryError(stage, "timeout", "request_failed", response.status);
+    }
+    if (!response.ok) return {};
+    throw new MailDeliveryError(stage, "delivery", "invalid_response", response.status);
+  }
+}
+
+async function providerRequest(request: typeof fetch, stage: ProviderStage, url: string, init: RequestInit, timeout: number) {
+  const signal = AbortSignal.timeout(timeout);
+  try {
+    return await request(url, { ...init, signal, redirect: "error" });
+  } catch (error) {
+    const timedOut = signal.aborted ||
+      (error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError"));
+    throw new MailDeliveryError(stage, timedOut ? "timeout" : "delivery", "request_failed");
+  }
+}
+
+function oauthFailure(status: number, code: unknown) {
+  if (status === 429) return new MailDeliveryError("oauth", "rate_limit", "rejected", status);
+  switch (code) {
+    case "invalid_client":
+    case "invalid_scope":
+    case "unauthorized_client":
+      return new MailDeliveryError("oauth", "configuration", code, status);
+    case "invalid_grant":
+    case "access_denied":
+      return new MailDeliveryError("oauth", "authorization", code, status);
+    default:
+      return new MailDeliveryError("oauth", status === 401 || status === 403 ? "authorization" : "delivery", "rejected", status);
+  }
+}
+
+function gmailFailure(status: number, payload: Record<string, unknown>) {
+  const error = objectValue(payload.error);
+  const reasons = Array.isArray(error.errors) ? error.errors.map(item => objectValue(item).reason) : [];
+  if (status === 429 || reasons.some(reason => reason === "rateLimitExceeded" || reason === "userRateLimitExceeded" || reason === "dailyLimitExceeded")) {
+    return new MailDeliveryError("gmail", "rate_limit", "rejected", status);
+  }
+  if (status === 403 && (reasons.includes("accessNotConfigured") || reasons.includes("serviceDisabled"))) {
+    return new MailDeliveryError("gmail", "configuration", "api_disabled", status);
+  }
+  return new MailDeliveryError("gmail", status === 401 || status === 403 ? "authorization" : "delivery", "rejected", status);
+}
+
+async function gmailAccessToken(config: GmailConfig, request: typeof fetch) {
+  const response = await providerRequest(request, "oauth", "https://oauth2.googleapis.com/token", {
+    method: "POST",
+    body: new URLSearchParams({
+      client_id: config.clientId, client_secret: config.clientSecret,
+      refresh_token: config.refreshToken, grant_type: "refresh_token",
+    }),
+  }, 6000);
+  const payload = await readProviderJson(response, "oauth");
+  if (!response.ok) throw oauthFailure(response.status, payload.error);
+  const token = payload.access_token;
+  if (typeof token !== "string" || !token.trim()) {
+    throw new MailDeliveryError("oauth", "authorization", "invalid_response", response.status);
+  }
+  return token;
+}
+
+export function gmailAuthorizationCheck(config: GmailConfig, request = fetch): MailTransport {
+  return async () => { await gmailAccessToken(config, request); };
+}
+
 export function gmailTransport(config: GmailConfig, request = fetch): MailTransport {
   return async enquiry => {
-    const tokenResponse = await request("https://oauth2.googleapis.com/token", {
-      method: "POST",
-      body: new URLSearchParams({
-        client_id: config.clientId, client_secret: config.clientSecret,
-        refresh_token: config.refreshToken, grant_type: "refresh_token",
-      }),
-      redirect: "error", signal: AbortSignal.timeout(6000),
-    });
-    if (!tokenResponse.ok) throw new Error("Mail authorization failed");
-    const { access_token: token } = await tokenResponse.json() as { access_token?: unknown };
-    if (typeof token !== "string" || !token) throw new Error("Mail authorization failed");
-    const response = await request("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
+    const token = await gmailAccessToken(config, request);
+    const response = await providerRequest(request, "gmail", "https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify({ raw: Buffer.from(enquiryMime(enquiry), "utf8").toString("base64url") }),
-      redirect: "error", signal: AbortSignal.timeout(8000),
-    });
-    if (!response.ok) throw new Error("Mail delivery rejected");
-    const { id } = await response.json() as { id?: unknown };
-    if (typeof id !== "string" || !id) throw new Error("Mail acceptance not confirmed");
+    }, 8000);
+    const payload = await readProviderJson(response, "gmail");
+    if (!response.ok) throw gmailFailure(response.status, payload);
+    if (typeof payload.id !== "string" || !payload.id.trim()) {
+      throw new MailDeliveryError("gmail", "delivery", "invalid_response", response.status);
+    }
   };
 }

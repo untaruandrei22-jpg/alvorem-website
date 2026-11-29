@@ -1,3 +1,4 @@
+import { runtimeSetting } from "@/lib/showroom-runtime-settings";
 import type { Metadata } from "next";
 import { showroomMode } from "./showroom-dev";
 import { localizedPath, publicOrigin, type ShowroomLocale } from "./showroom-paths";
@@ -14,10 +15,10 @@ export function alternateUrls(path: string) {
 export async function showroomMetadata(path: string, locale: ShowroomLocale = "en"): Promise<Metadata> {
   const copy = seoCopy(path, locale);
   const isPublic = await showroomMode() === "public";
-  const index = isPublic && process.env.B2B_SHOWROOM_INDEX === "1";
+  const index = isPublic && runtimeSetting("B2B_SHOWROOM_INDEX") === "1";
   const url = publicPageUrl(path, locale);
   const image = { url: publicOrigin + `/showroom-social-${locale}.png`, width: 1200, height: 630, alt: "ALVOREM" };
-  const verification = isPublic ? process.env.B2B_GOOGLE_SITE_VERIFICATION : undefined;
+  const verification = isPublic ? runtimeSetting("B2B_GOOGLE_SITE_VERIFICATION") : undefined;
   return {
     ...copy,
     icons: { icon: "/showroom-favicon.svg" },

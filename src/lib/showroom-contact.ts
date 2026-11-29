@@ -27,6 +27,10 @@ function validText(value: unknown, min: number, max: number): value is string {
   return typeof value === "string" && value.trim().length >= min && value.length <= max && !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/u.test(value);
 }
 
+function optionalText(value: unknown, max: number): value is string | undefined {
+  return value === undefined || value === "" || validText(value, 2, max);
+}
+
 async function readPayload(request: Request): Promise<unknown> {
   const reader = request.body?.getReader();
   if (!reader) throw new SyntaxError();
@@ -102,10 +106,10 @@ export async function handleShowroomContact(request: Request, allow: Limit, expe
   }
 
   const { name, company, country, email, description } = details;
-  const service = serviceOptions.find(([id]) => id === details.service);
-  const workload = workloadOptions.find(([id]) => id === details.workload);
-  if (!validText(name, 2, contactLengths.name) || !validText(company, 2, contactLengths.company) ||
-      !validText(country, 2, contactLengths.country) || !validText(email, 3, contactLengths.email) ||
+  const service = serviceOptions.find(([id]) => id === (details.service === undefined || details.service === "" ? "other" : details.service));
+  const workload = workloadOptions.find(([id]) => id === (details.workload === undefined || details.workload === "" ? "unsure" : details.workload));
+  if (!validText(name, 2, contactLengths.name) || !optionalText(company, contactLengths.company) ||
+      !optionalText(country, contactLengths.country) || !validText(email, 3, contactLengths.email) ||
       !isReplyAddress(email.trim()) || !service || !workload ||
       !validText(description, 20, contactLengths.description)) {
     return response("invalid_input", 400);
@@ -113,8 +117,8 @@ export async function handleShowroomContact(request: Request, allow: Limit, expe
 
   try {
     await delivery.transport({
-      name: name.trim().replace(/\s+/g, " "), company: company.trim().replace(/\s+/g, " "),
-      country: country.trim().replace(/\s+/g, " "), email: email.trim(),
+      name: name.trim().replace(/\s+/g, " "), company: (company ?? "").trim().replace(/\s+/g, " "),
+      country: (country ?? "").trim().replace(/\s+/g, " "), email: email.trim(),
       description: description.trim(), service, workload, locale: details.locale === "ro" ? "ro" : "en",
     });
   } catch (error) {

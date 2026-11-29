@@ -1,10 +1,11 @@
+import { runtimeSetting } from "@/lib/showroom-runtime-settings";
 import { headers } from "next/headers";
 import { showroomMode } from "./showroom-dev";
 import { nonceHeader, publicOrigin, type ShowroomLocale } from "./showroom-paths";
 import { publicPageUrl } from "./showroom-seo";
 
 export async function ShowroomStructured({ locale }: { locale: ShowroomLocale }) {
-  if (await showroomMode() !== "public" || process.env.B2B_SHOWROOM_INDEX !== "1") return null;
+  if (await showroomMode() !== "public" || runtimeSetting("B2B_SHOWROOM_INDEX") !== "1") return null;
   const nonce = (await headers()).get(nonceHeader) ?? undefined;
   const organisation = publicOrigin + "/#alvorem";
   const data = {

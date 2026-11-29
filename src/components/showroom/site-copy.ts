@@ -15,7 +15,7 @@ export const siteCopy = {
   showroomTitle: ["Explore the interactive showroom", "Explorează showroom-ul interactiv"],
   showroomIntro: ["Open any of the six demos to change the filters, drill into results and follow each KPI to the underlying records. Every demo uses synthetic data.", "Deschide oricare dintre cele șase demo-uri pentru a schimba filtrele, a detalia rezultatele și a urmări fiecare KPI până la înregistrările sursă. Toate demo-urile folosesc date sintetice."],
   engageTitle: ["A defined project or recurring support", "Proiect cu obiectiv clar sau suport recurent"],
-  engageCopy: ["Work directly with an independent consultant to build reporting, validate a migration or support your existing data platforms on a recurring basis.", "Lucrezi direct cu un consultant independent pentru a construi rapoarte, a valida o migrare sau a asigura suport recurent pentru platformele de date existente."],
+  engageCopy: ["Work directly with an independent consultant through defined projects, recurring BI support or flexible fractional consulting.", "Lucrezi direct cu un consultant independent, prin proiecte cu obiective clare, suport BI recurent sau consultanță flexibilă."],
   stackNote: ["The carousel icons are original ALVOREM concepts, not vendor logos. ALVOREM is independent. Python and its logo are trademarks of the Python Software Foundation. dbt and its logo are trademarks of dbt Labs, LLC.", "Pictogramele din carusel sunt reprezentări originale ALVOREM, nu sigle ale furnizorilor. ALVOREM este independent. Python și sigla sa sunt mărci ale Python Software Foundation. dbt și sigla sa sunt mărci ale dbt Labs, LLC."],
   pause: ["Pause animation", "Oprește animația"],
   resume: ["Resume animation", "Reia animația"],

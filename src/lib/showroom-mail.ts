@@ -54,7 +54,7 @@ export function enquiryMime(enquiry: Enquiry) {
 type ProviderStage = "oauth" | "gmail";
 type ProviderCategory = "authorization" | "configuration" | "rate_limit" | "timeout" | "delivery";
 type ProviderReason = "invalid_grant" | "invalid_client" | "invalid_scope" | "unauthorized_client" |
-  "access_denied" | "api_disabled" | "invalid_response" | "request_failed" | "rejected" | "unexpected";
+  "access_denied" | "api_disabled" | "invalid_response" | "request_failed" | "redirect_blocked" | "rejected" | "unexpected";
 
 export class MailDeliveryError extends Error {
   readonly stage: ProviderStage;
@@ -89,13 +89,19 @@ async function readProviderJson(response: Response, stage: ProviderStage) {
 
 async function providerRequest(request: typeof fetch, stage: ProviderStage, url: string, init: RequestInit, timeout: number) {
   const signal = AbortSignal.timeout(timeout);
+  let response: Response;
   try {
-    return await request(url, { ...init, signal, redirect: "error" });
+    // Workers does not implement redirect: "error". Never forward credentials on redirects.
+    response = await request(url, { ...init, signal, redirect: "manual" });
   } catch (error) {
     const timedOut = signal.aborted ||
       (error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError"));
     throw new MailDeliveryError(stage, timedOut ? "timeout" : "delivery", "request_failed");
   }
+  if ((response.status >= 300 && response.status < 400) || response.type === "opaqueredirect" || response.redirected) {
+    throw new MailDeliveryError(stage, "delivery", "redirect_blocked", response.status);
+  }
+  return response;
 }
 
 function oauthFailure(status: number, code: unknown) {
@@ -142,11 +148,13 @@ async function gmailAccessToken(config: GmailConfig, request: typeof fetch) {
   return token;
 }
 
-export function gmailAuthorizationCheck(config: GmailConfig, request = fetch): MailTransport {
+const runtimeFetch: typeof fetch = (input, init) => globalThis.fetch(input, init);
+
+export function gmailAuthorizationCheck(config: GmailConfig, request = runtimeFetch): MailTransport {
   return async () => { await gmailAccessToken(config, request); };
 }
 
-export function gmailTransport(config: GmailConfig, request = fetch): MailTransport {
+export function gmailTransport(config: GmailConfig, request = runtimeFetch): MailTransport {
   return async enquiry => {
     const token = await gmailAccessToken(config, request);
     const response = await providerRequest(request, "gmail", "https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {

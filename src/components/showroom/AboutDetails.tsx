@@ -87,7 +87,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
       <section aria-labelledby="consultant-title" className={style.sectionIntro}>
         <p className={style.eyebrow}>{label(["Independent expertise", "Expertiză independentă"])}</p>
         <h2 id="consultant-title">{label(["The consultant behind ALVOREM", "Consultantul din spatele ALVOREM"])}</h2>
-        <p>{label(["Work directly with an experienced data and business intelligence specialist, from requirements and data modelling to validation, documentation and ongoing support.", "Lucrezi direct cu un specialist cu experiență în date și business intelligence, de la cerințe și modelarea datelor până la validare, documentare și suport recurent."])}</p>
+        <p>{label(["Work directly with an independent senior data and BI specialist with 6+ years of professional experience. The focus is enterprise reporting, semantic modelling, source-to-target reconciliation, and maintaining existing analytics platforms.", "Lucrezi direct cu un specialist senior independent în date și BI, cu peste 6 ani de experiență profesională. Ariile principale sunt raportarea enterprise, modelarea semantică, reconcilierea sursă–destinație și mentenanța platformelor de analiză existente."])}</p>
       </section>
 
       <Lifecycle locale={locale} />

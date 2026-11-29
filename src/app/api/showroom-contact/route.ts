@@ -1,7 +1,7 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { createLocalContactLimiter, handleShowroomContact, type ContactDiagnostic } from "@/lib/showroom-contact";
 import { contactOriginHeader } from "@/lib/showroom-contact-options";
-import { gmailAuthorizationCheck, gmailTransport } from "@/lib/showroom-mail";
+import { gmailAuthorizationCheck, gmailTransport, type Enquiry } from "@/lib/showroom-mail";
 import { showroomMode } from "@/lib/showroom-dev";
 import { publicOrigin } from "@/lib/showroom-paths";
 import { securityHeaders } from "@/lib/showroom-security";
@@ -41,7 +41,13 @@ export async function POST(request: Request) {
     ? { clientId: clientId.trim(), clientSecret: clientSecret.trim(), refreshToken: refreshToken.trim() }
     : null;
   const delivery = gmailConfig && (live || oauthOnly)
-    ? { transport: oauthOnly ? gmailAuthorizationCheck(gmailConfig) : gmailTransport(gmailConfig), simulated: oauthOnly }
+    ? {
+        transport: oauthOnly ? async (enquiry: Enquiry) => {
+          await gmailAuthorizationCheck(gmailConfig)(enquiry);
+          console.info("showroom_contact_oauth_check", JSON.stringify({ stage: "oauth", outcome: "token_exchange_confirmed" }));
+        } : gmailTransport(gmailConfig),
+        simulated: oauthOnly,
+      }
     : live || oauthOnly || mode === "public" ? null : undefined;
 
   const result = await handleShowroomContact(request, async () => {

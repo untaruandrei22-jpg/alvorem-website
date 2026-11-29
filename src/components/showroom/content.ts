@@ -152,7 +152,7 @@ export const ui = {
   studio: ["Independent data consultancy", "Consultanță independentă de date"],
   headline: ["Business intelligence.", "Business intelligence."],
   headlineAccent: ["Built to be used.", "Pentru decizii de zi cu zi."],
-  pitch: ["Build reporting your team can trust, validate complex migrations, or get hands-on support for the systems you already run.", "Construiește rapoarte de încredere, validează migrări complexe sau obține suport pentru sistemele pe care le folosești deja."],
+  pitch: ["Build reporting your team can trust, validate complex migrations, or get hands-on Power BI, Tableau and data platform support.", "Construiește rapoarte de încredere, validează migrări complexe sau obține suport pentru Power BI, Tableau și platformele de date."],
   explore: ["Explore the Showroom", "Explorează showroom-ul"],
   discuss: ["Discuss Your Project", "Discută despre proiectul tău"],
   location: ["Romania · Remote across Europe", "România · Colaborări remote în Europa"],

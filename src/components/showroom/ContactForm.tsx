@@ -81,19 +81,19 @@ export function ContactForm({ locale, service, commercial }: { locale: Locale; s
         <label>{label(copy.email)}<input required name="email" placeholder={label(copy.sampleEmail)} type="email" autoComplete="email" maxLength={contactLengths.email} /></label>
       </div>
       <label>{label(copy.description)}<textarea required name="description" placeholder={label(copy.sampleDescription)} rows={5} minLength={20} maxLength={contactLengths.description} /></label>
-      <details className={style.optionalDetails} open={service ? true : undefined}>
+      <details className={style.optionalDetails} open={service ? true : undefined} onInvalidCapture={event => { event.currentTarget.open = true; }}>
         <summary>{label(copy.optional)}</summary>
         <div className={style.formGrid}>
-        <label>{label(copy.company)}<input name="company" placeholder={label(copy.sampleCompany)} autoComplete="organization" minLength={2} maxLength={contactLengths.company} /></label>
-        <label>{label(copy.country)}<input name="country" placeholder={label(copy.sampleCountry)} autoComplete="country-name" minLength={2} maxLength={contactLengths.country} /></label>
-        <label>{label(copy.service)}<select name="service" defaultValue={service ?? ""}>
-          <option value="">{label(copy.choose)}</option>
-          {serviceOptions.map(([id, en, ro]) => <option key={id} value={id}>{label([en, ro])}</option>)}
-        </select></label>
-        <label>{label(copy.workload)}<select name="workload" defaultValue="">
-          <option value="">{label(copy.choose)}</option>
-          {workloadOptions.map(([id, en, ro]) => <option key={id} value={id}>{label([en, ro])}</option>)}
-        </select></label>
+          <label>{label(copy.company)}<input name="company" placeholder={label(copy.sampleCompany)} autoComplete="organization" minLength={2} maxLength={contactLengths.company} /></label>
+          <label>{label(copy.country)}<input name="country" placeholder={label(copy.sampleCountry)} autoComplete="country-name" minLength={2} maxLength={contactLengths.country} /></label>
+          <label>{label(copy.service)}<select name="service" defaultValue={service ?? ""}>
+            <option value="">{label(copy.choose)}</option>
+            {serviceOptions.map(([id, en, ro]) => <option key={id} value={id}>{label([en, ro])}</option>)}
+          </select></label>
+          <label>{label(copy.workload)}<select name="workload" defaultValue="">
+            <option value="">{label(copy.choose)}</option>
+            {workloadOptions.map(([id, en, ro]) => <option key={id} value={id}>{label([en, ro])}</option>)}
+          </select></label>
         </div>
       </details>
       <div hidden><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>

@@ -2,7 +2,8 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
-import { readFileSync, writeFileSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, rmSync, existsSync } from "node:fs";
+import { request as httpRequest } from "node:http";
 import { dirname, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
@@ -52,8 +53,8 @@ function withheld(r, label) {
   assert(r.body.includes("Coming soon."), label + ": expected legacy page");
   assert(!r.body.includes(legal.B2B_LEGAL_PFA_NAME), label + ": no legal fixture leak");
 }
-async function withWorker(label, vars, probe) {
-  writeFileSync(configPath, JSON.stringify({ ...config, vars: { RECOVERY_LOCAL_ONLY: "1", ...vars } }));
+async function withWorker(label, vars, probe, direct = false) {
+  writeFileSync(configPath, JSON.stringify({ ...config, ...(direct ? { main: "../../.open-next/worker.js" } : {}), vars: { RECOVERY_LOCAL_ONLY: "1", ...vars } }));
   let output = "";
   const child = spawn(process.execPath, [wranglerBin, "dev", "--local", "--ip", "127.0.0.1", "--port", "8791", "--config", configPath], { env: childEnv, stdio: ["ignore", "pipe", "pipe"] });
   child.stdout.on("data", chunk => { output = (output + chunk).slice(-20000); });
@@ -64,12 +65,12 @@ async function withWorker(label, vars, probe) {
       if (child.exitCode !== null) break;
       try {
         const r = await fetch(local + "/health", { signal: AbortSignal.timeout(1000) });
-        if (r.status === 404) { ready = true; break; }
+        if (direct || r.status === 404) { ready = true; break; }
       } catch { /* local process starting */ }
       await sleep(1000);
     }
     assert(ready, label + ": local Worker did not start");
-    const r = await get("public", "/");
+    const r = direct ? await directGet("/") : await get("public", "/");
     console.log(JSON.stringify({ scenario: label, status: r.status, bindingPublic: r.headers.get("x-recovery-binding-public"), processPublic: r.headers.get("x-recovery-process-public"), comingSoon: r.body.includes("Coming soon.") }));
     await probe(r);
     console.log("PASS " + label);
@@ -127,4 +128,51 @@ await withWorker("private-dev", { ...flags, B2B_SHOWROOM_PUBLIC: "0", B2B_SHOWRO
   assert.equal(r.status, 200);
   assert.equal(JSON.parse(r.body).code, "preview_accepted");
 });
+// Exercise the actual production entry point and real request paths. The
+// previous prefixed wrapper cannot establish asset-first routing behavior.
+function directGet(path, navigate = false) {
+  return new Promise((resolveResponse, reject) => {
+    const req = httpRequest({ hostname: "127.0.0.1", port: 8791, path, method: "GET",
+      headers: { Host: "alvorem.ro", ...(navigate ? { "Sec-Fetch-Mode": "navigate" } : {}) },
+    }, res => {
+      res.setEncoding("utf8");
+      let body = "";
+      res.on("data", chunk => { body += chunk; });
+      res.on("end", () => {
+        const headers = new Headers();
+        for (const [k,v] of Object.entries(res.headers)) if (typeof v === "string") headers.set(k,v);
+        resolveResponse({ status: res.statusCode, headers, body });
+      });
+      res.on("error", reject);
+    });
+    req.setTimeout(15000, () => req.destroy(new Error("Local request timeout")));
+    req.on("error", reject);
+    req.end();
+  });
+}
+const assets = resolve(here, "../../.open-next/assets");
+const guarded = ["/", "/ro", "/showroom", "/about", "/contact", "/legal", "/privacy", ...["executive","procurement","migration","monitoring","matching","finance"].map(id => "/showroom/" + id)];
+const paths = [...guarded, ...guarded.filter(p => p !== "/ro").map(p => p === "/" ? "/ro" : "/ro" + p)];
+for (const path of new Set(paths)) {
+  const relative = path === "/" ? "" : path.slice(1);
+  const candidates = relative ? [relative, relative + ".html", relative + "/index.html"] : ["index.html"];
+  const matches = candidates.filter(p => existsSync(resolve(assets, p)) && (p.endsWith(".html") || readFileSafe(resolve(assets,p))));
+  console.log(JSON.stringify({ guardedPath: path, staticMatches: matches }));
+}
+function readFileSafe(path) {
+  try { return readFileSync(path).length >= 0; } catch { return false; }
+}
+await withWorker("direct-production-entry", { ...legal, ...flags }, async home => {
+  shown(home, "direct home");
+  for (const path of new Set(paths)) {
+    shown(await directGet(path), "direct " + path);
+    shown(await directGet(path, true), "direct navigate " + path);
+  }
+  assert.match((await directGet("/robots.txt")).body, /Disallow:\s*\//i);
+  assert(!(await directGet("/sitemap.xml")).body.includes("<loc>"));
+}, true);
+await withWorker("direct-production-disabled", { ...legal, ...flags, B2B_SHOWROOM_PUBLIC: "0" }, async home => {
+  withheld(home, "direct disabled");
+}, true);
+
 console.log("PASS all local runtime gates; no real mail or provider deployment");

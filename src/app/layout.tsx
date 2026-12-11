@@ -15,15 +15,9 @@ import { localeHeader, nonceHeader } from "@/lib/showroom-paths";
 import { publicShowroomConfigured } from "@/lib/showroom-release-settings";
 
 export const metadata: Metadata = {
-  title: "ALVOREM — Your business, simpler.",
-  description:
-    "AI agents built around your business — ready to answer, report and automate whenever you need them.",
+  title: "ALVOREM",
+  description: "Business intelligence, automation and data reconciliation for B2B distributors.",
   metadataBase: new URL("https://alvorem.ro"),
-  openGraph: {
-    title: "ALVOREM — Your business, simpler.",
-    description: "AI agents that understand your business and handle the work that slows you down.",
-    type: "website",
-  },
 };
 
 const themeScript = `

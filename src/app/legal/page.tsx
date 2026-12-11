@@ -8,5 +8,5 @@ export const generateMetadata = () => showroomMetadata("/legal");
 
 export default async function Page() {
   if (!await showroomEnabled()) notFound();
-  return <Showroom><LegalDocument document="legal" locale="en" /></Showroom>;
+  return <Showroom page="contact"><LegalDocument document="legal" locale="en" /></Showroom>;
 }

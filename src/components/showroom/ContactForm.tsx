@@ -3,7 +3,7 @@
 import { localizedPath } from "@/lib/showroom-paths";
 import Link from "./ShowroomLink";
 import { useState, type FormEvent } from "react";
-import { contactLengths, serviceOptions, workloadOptions, type ContactService } from "@/lib/showroom-contact-options";
+import { contactLengths, serviceOptions, type ContactService } from "@/lib/showroom-contact-options";
 import { localize } from "./site-copy";
 import type { Locale } from "./model";
 import style from "./showroom.module.css";
@@ -14,7 +14,6 @@ const copy = {
   email: ["Business email", "Email profesional"],
   country: ["Country", "Țară"],
   service: ["Service of interest", "Serviciul de interes"],
-  workload: ["Estimated weekly workload", "Volum estimat de lucru pe săptămână"],
   description: ["Project description", "Descrierea proiectului"],
   choose: ["Not specified", "Nespecificat"],
   optional: ["Optional project details", "Detalii opționale despre proiect"],
@@ -22,7 +21,7 @@ const copy = {
   sampleCompany: ["Example: Northwind Analytics", "Exemplu: Northwind Analytics"],
   sampleEmail: ["alex@example.com", "alex@example.com"],
   sampleCountry: ["Example: Netherlands", "Exemplu: Țările de Jos"],
-  sampleDescription: ["What are you working on, what needs to change, and what is your target date?", "La ce lucrezi, ce ai vrea să schimbi și când ai nevoie de rezultat?"],
+  sampleDescription: ["What decision are you trying to make, and what is difficult to measure or explain?", "Ce decizie vrei să iei și ce rezultat este greu de măsurat sau de explicat?"],
   privacy: ["Privacy notice", "Notă de confidențialitate"],
   notice: ["This DEV form validates test enquiries without saving their content or sending any email. Use sample details and avoid confidential information.", "Formularul DEV validează solicitările de test fără a salva conținutul sau a trimite emailuri. Folosește date fictive și evită informațiile confidențiale."],
   fullNotice: ["Read the privacy policy", "Citește politica de confidențialitate"],
@@ -89,10 +88,6 @@ export function ContactForm({ locale, service, commercial }: { locale: Locale; s
           <label>{label(copy.service)}<select name="service" defaultValue={service ?? ""}>
             <option value="">{label(copy.choose)}</option>
             {serviceOptions.map(([id, en, ro]) => <option key={id} value={id}>{label([en, ro])}</option>)}
-          </select></label>
-          <label>{label(copy.workload)}<select name="workload" defaultValue="">
-            <option value="">{label(copy.choose)}</option>
-            {workloadOptions.map(([id, en, ro]) => <option key={id} value={id}>{label([en, ro])}</option>)}
           </select></label>
         </div>
       </details>

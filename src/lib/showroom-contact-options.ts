@@ -6,6 +6,8 @@ export const serviceOptions = [
   ["maintenance", "Tableau Server and Talend ETL maintenance", "Mentenanță Tableau Server și Talend ETL"],
   ["quality", "Data quality and migration validation", "Calitatea datelor și validarea migrărilor"],
   ["support", "Recurring BI support", "Suport BI recurent"],
+  ["audit", "Business Performance Audit", "Business Performance Audit"],
+  ["partnership", "Delivery partnership", "Parteneriat de livrare"],
   ["other", "Other or still defining the project", "Alt serviciu sau proiect în curs de definire"],
 ] as const;
 

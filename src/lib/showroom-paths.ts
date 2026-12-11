@@ -1,7 +1,18 @@
 import { projectIds } from "../components/showroom/model.ts";
 
 export const publicOrigin = "https://alvorem.ro";
-export const showroomPaths = ["/", "/showroom", "/about", "/contact", ...projectIds.map(id => `/showroom/${id}`), "/privacy", "/legal"];
+export const businessPages = {
+  "/": "home", "/solutions": "solutions", "/industries": "industries",
+  "/business-performance-audit": "audit", "/partnerships": "partnerships", "/about": "about",
+} as const;
+export const distributionPath = "/showroom/distribution";
+export const showroomPaths = [
+  ...Object.keys(businessPages), "/showroom", "/contact", distributionPath,
+  ...projectIds.map(id => `/showroom/${id}`), "/privacy", "/legal",
+];
+export function businessPage(path: string) {
+  return Object.hasOwn(businessPages, path) ? businessPages[path as keyof typeof businessPages] : undefined;
+}
 const paths = new Set(showroomPaths);
 export type ShowroomLocale = "en" | "ro";
 export const localeHeader = "x-alvorem-showroom-locale";

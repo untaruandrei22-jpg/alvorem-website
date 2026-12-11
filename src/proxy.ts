@@ -26,7 +26,7 @@ export function proxy(request: NextRequest) {
   const csp = showroomCsp(nonce, process.env.NODE_ENV === "development");
   incoming.set(nonceHeader, nonce);
   incoming.set("Content-Security-Policy", csp);
-  if (route && (publicReady || route.locale === "ro" || route.base === "/privacy" || route.base === "/legal")) incoming.set(localeHeader, route.locale);
+  if (route && (publicReady || devReady)) incoming.set(localeHeader, route.locale);
 
   const response = NextResponse.next({ request: { headers: incoming } });
   for (const [name, value] of Object.entries(securityHeaders)) response.headers.set(name, value);

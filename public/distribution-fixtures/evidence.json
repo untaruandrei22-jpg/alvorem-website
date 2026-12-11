@@ -1,0 +1,14 @@
+{
+  "CRN-108": {
+    "label": "Notă de credit omisă",
+    "evidence": "CRN-108 figurează în financiar, lipsește din exportul managerial și indică factura INV-102.",
+    "action": "Includeți tipul credit în extragere și reconciliați totalul notelor de credit la fiecare închidere.",
+    "owner": "Controlling și responsabil raportare"
+  },
+  "INV-105": {
+    "label": "Cost incomplet",
+    "evidence": "Ambele exporturi conțin INV-105 cu același venit. Costul este 118.000 RON în raportare și 122.000 RON în financiar. Cauza din sistem a acestei diferențe rămâne de verificat.",
+    "action": "Verificați regula de preluare a costului și semnalați diferențele de cost la nivel de document.",
+    "owner": "Financiar și responsabil ERP"
+  }
+}

@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "./ShowroomLink";
+import Image from "next/image";
+import { demoNote, discovery, openDemo, tagline } from "@/components/business/copy";
+import businessStyle from "@/components/business/business.module.css";
 import { useEffect } from "react";
 import { seoCopy } from "@/lib/showroom-seo-copy";
 import { localizedPath, showroomPath } from "@/lib/showroom-paths";
@@ -9,17 +12,14 @@ import { cases, ui } from "./content";
 import { ArchitectureMark } from "./ArchitectureMark";
 import { Dashboard } from "./Dashboard";
 import { ContactForm } from "./ContactForm";
-import { TechnologyMarquee } from "./TechnologyMarquee";
 import { localize as labels, navigation, siteCopy, type ShowroomPage } from "./site-copy";
-import { HeroShowcase } from "./HeroShowcase";
 import { ProjectPreview } from "./ProjectPreview";
-import { AboutPage } from "./AboutDetails";
 import { demoService, type ContactService } from "@/lib/showroom-contact-options";
 import { projectIds, type Locale, type ProjectId } from "./model";
 import style from "./showroom.module.css";
 
 function Brand({ home }: { home: string }) {
-  return <Link className={style.brand} href="/" aria-label={`ALVOREM · ${home}`}><i aria-hidden="true" />ALVOREM</Link>;
+  return <Link className={style.brand} href="/" aria-label={`ALVOREM · ${home}`}><Image src="/brand/alvorem-wordmark.svg" alt="" width={174} height={21} priority unoptimized /></Link>;
 }
 
 function Header({ locale, page, isDemo }: { locale: Locale; page?: ShowroomPage; isDemo: boolean }) {
@@ -58,7 +58,7 @@ function Footer({ locale }: { locale: Locale }) {
     <footer className={style.footer}>
       <div className={`${style.wrap} ${style.footerInside}`}>
         <Brand home={label(ui.top)} />
-        <p>{label(ui.studio)}</p>
+        <p>{tagline}</p>
         <div className={style.footerLinks}><Link href="/contact">{label(ui.contact)}</Link><Link href={localizedPath("/privacy", locale)}>{label(["Privacy", "Confidențialitate"])}</Link><Link href={localizedPath("/legal", locale)}>{label(["Legal", "Informații legale"])}</Link></div>
       </div>
     </footer>
@@ -101,37 +101,6 @@ function ProjectInvitation({ locale }: { locale: Locale }) {
   );
 }
 
-function Landing({ locale }: { locale: Locale }) {
-  const label = labels(locale);
-  return (
-    <>
-      <section className={style.hero} id="home">
-        <div className={`${style.wrap} ${style.heroInside}`}>
-          <div className={style.heroCopy}>
-            <p className={style.eyebrow}><span />{label(ui.studio)}</p>
-            <h1>{label(ui.headline)}<br /><em>{label(ui.headlineAccent)}</em></h1>
-            <p className={style.pitch}>{label(ui.pitch)}</p>
-            <div className={style.heroActions}>
-              <Link className={style.primary} href="/showroom">{label(ui.explore)}</Link>
-              <Link className={style.secondary} href="/contact">{label(ui.discuss)}</Link>
-            </div>
-          </div>
-          <HeroShowcase locale={locale} />
-        </div>
-      </section>
-      <section className={`${style.wrap} ${style.section} ${style.homeProjects}`} id="showroom">
-        <div className={style.sectionIntro}>
-          <h2>{label(ui.showcaseTitle)}</h2>
-          <p>{label(ui.showcaseIntro)}</p>
-        </div>
-        <ProjectGrid locale={locale} />
-      </section>
-      <TechnologyMarquee locale={locale} />
-      <div className={`${style.wrap} ${style.section}`}><ProjectInvitation locale={locale} /></div>
-    </>
-  );
-}
-
 function Listing({ locale }: { locale: Locale }) {
   const label = labels(locale);
   return (
@@ -140,6 +109,12 @@ function Listing({ locale }: { locale: Locale }) {
         <h1>{label(siteCopy.showroomTitle)}</h1>
         <p>{label(siteCopy.showroomIntro)}</p>
       </header>
+      <section className={businessStyle.feature}>
+        <div><p className={businessStyle.kicker}>{label(demoNote)}</p>
+          <h2>{label(["How a distributor reconciles margin", "Cum reconciliază marja un distribuitor"])}</h2>
+          <p>{label(["Compare reported margin with finance, then drill into the credit note and cost differences.", "Compară marja raportată cu financiarul, apoi verifică nota de credit și diferențele de cost."])}</p>
+        </div><Link className={style.primary} href="/showroom/distribution">{label(openDemo)}</Link>
+      </section>
       <ProjectGrid locale={locale} />
       <div className={style.pageEnd}><ProjectInvitation locale={locale} /></div>
     </div>
@@ -151,10 +126,9 @@ function Contact({ locale, service, commercial = false }: { locale: Locale; serv
   return (
     <div className={`${style.wrap} ${style.section} ${style.innerPage} ${style.contactPage}`}>
       <header className={`${style.sectionIntro} ${style.pageIntro}`}>
-        <h1>{label(ui.discuss)}</h1>
+        <h1>{label(discovery)}</h1>
         <p>{label(siteCopy.contactIntro)}</p>
-        <p className={style.location}>{label(ui.engagement)}</p>
-        <p>{label(["Prefer email? ", "Preferi emailul? "])}<a className={style.back} href="mailto:hello@alvorem.ro">hello@alvorem.ro</a></p>
+        <p>{label(["Prefer email? ", "Preferi emailul? "])}<a className={style.back} href="mailto:hello@alvorem.ro">hello@alvorem.ro</a> · <a className={style.back} href="mailto:andrei@alvorem.ro">andrei@alvorem.ro</a></p>
       </header>
       <ContactForm key={service} locale={locale} service={service} commercial={commercial} />
     </div>
@@ -204,22 +178,19 @@ function Project({ project, locale }: { project: ProjectId; locale: Locale }) {
   );
 }
 
-const pages = { home: Landing, showroom: Listing, about: AboutPage, contact: Contact };
-
-export function Showroom({ page = "home", project, service, commercial, children }: { page?: ShowroomPage; project?: ProjectId; service?: ContactService; commercial?: boolean; children?: React.ReactNode }) {
+export function Showroom({ page = "home", project, service, commercial, children, featuredDemo }: { page?: ShowroomPage; project?: ProjectId; service?: ContactService; commercial?: boolean; children?: React.ReactNode; featuredDemo?: boolean }) {
   const { locale, routeLocale } = useLocale();
   const label = labels(locale);
-  const currentPage = project ? "showroom" : page;
+  const currentPage = project || featuredDemo ? "showroom" : page;
   const path = project ? `/showroom/${project}` : navigation.find(item => item.page === currentPage)!.href;
   useEffect(() => { if (!routeLocale && !children) document.title = seoCopy(path, locale).title; }, [path, locale, routeLocale, children]);
-  const Page = pages[page];
 
   return (
     <div className={style.site} data-b2b-showroom data-no-translate>
       <a className={style.skip} href="#showroom-content">{label(ui.skip)}</a>
-      <Header locale={locale} page={children ? undefined : currentPage} isDemo={Boolean(project)} />
+      <Header locale={locale} page={currentPage} isDemo={Boolean(project) || Boolean(featuredDemo)} />
       <main id="showroom-content" tabIndex={-1}>
-        {children ?? (project ? <Project key={project} project={project} locale={locale} /> : <Page locale={locale} service={service} commercial={commercial} />)}
+        {children ?? (project ? <Project key={project} project={project} locale={locale} /> : page === "contact" ? <Contact locale={locale} service={service} commercial={commercial} /> : <Listing locale={locale} />)}
       </main>
       <Footer locale={locale} />
     </div>

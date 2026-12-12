@@ -1,0 +1,57 @@
+name: Deploy approved ALVOREM UAT candidate
+on:
+  push:
+    branches: [uat/phase4.1-deploy]
+    paths: [.github/workflows/alvorem-uat-phase41.yml]
+permissions:
+  contents: read
+concurrency:
+  group: alvorem-uat-phase41
+  cancel-in-progress: false
+jobs:
+  upload-uat:
+    if: github.repository == 'untaruandrei22-jpg/alvorem-website' && github.ref == 'refs/heads/uat/phase4.1-deploy'
+    environment: alvorem-uat-phase41
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      CI: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - name: Check out the approved base
+        uses: actions/checkout@v4
+        with:
+          ref: a4e76a3c28d3df934b8440b00388b9cd594f469a
+          persist-credentials: false
+      - name: Restore and verify the exact candidate
+        shell: bash
+        env:
+          UAT_BUNDLE_B64: ${{ secrets.ALVOREM_UAT_PHASE41_BUNDLE }}
+        run: |
+          set -euo pipefail
+          candidate_bundle=$(mktemp)
+          trap 'rm -f "$candidate_bundle"' EXIT
+          test -n "$UAT_BUNDLE_B64"
+          printf '%s' "$UAT_BUNDLE_B64" | base64 --decode > "$candidate_bundle"
+          printf '%s  %s\n' 'e484ccfae26f683e8cfcbee8a57ec11e27a2c18360f5dfe7c5ec4920481458a9' "$candidate_bundle" | sha256sum --check
+          git bundle verify "$candidate_bundle"
+          git fetch --no-tags "$candidate_bundle" refs/heads/uat/phase4.1
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = 'cfae6f05fdbb89a386a095c8b4015c433a3f39b2'
+      - name: Use Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Bundle the approved UAT Worker
+        run: |
+          npm ci
+          ./node_modules/.bin/opennextjs-cloudflare build --config infra/showroom-uat/wrangler.jsonc
+      - name: Upload an inactive version to the UAT Worker
+        env:
+          CLOUDFLARE_ACCOUNT_ID: 60cb9fba118bdbbc9cedf06aa576d52a
+          CLOUDFLARE_API_TOKEN: ${{ secrets.ALVOREM_UAT_PHASE41_TOKEN }}
+        run: |
+          test "$(git rev-parse HEAD)" = 'cfae6f05fdbb89a386a095c8b4015c433a3f39b2'
+          ./node_modules/.bin/wrangler versions upload --config infra/showroom-uat/wrangler.jsonc --keep-vars \
+            --tag cfae6f05fdbb89a386a095c8b4015c433a3f39b2 --message 'ALVOREM UAT Phase 4.1'

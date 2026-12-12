@@ -1,0 +1,79 @@
+name: Windows npm installation check
+
+on:
+  push:
+    branches:
+      - qa/windows-npm-config-v2
+    paths:
+      - .github/workflows/windows-npm-config-check.yml
+
+permissions: {}
+
+jobs:
+  install:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - name: Install pinned Wrangler with separate npm config files
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $testRoot = Join-Path $env:RUNNER_TEMP ('npm config test ' + [Guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $testRoot | Out-Null
+          try {
+              $nodeVersion = 'v24.24.0'
+              $nodeFolder = "node-$nodeVersion-win-x64"
+              $runtimeZip = Join-Path $testRoot "$nodeFolder.zip"
+              Invoke-WebRequest -UseBasicParsing -Uri "https://nodejs.org/dist/$nodeVersion/$nodeFolder.zip" -OutFile $runtimeZip -TimeoutSec 120
+              $requiredRuntimeHash = '97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc'
+              if ((Get-FileHash -LiteralPath $runtimeZip -Algorithm SHA256).Hash -ine $requiredRuntimeHash) { throw 'Node archive hash mismatch.' }
+              Expand-Archive -LiteralPath $runtimeZip -DestinationPath $testRoot
+              $nodeDirectory = Join-Path $testRoot $nodeFolder
+              $node = Join-Path $nodeDirectory 'node.exe'
+              $npmCli = Join-Path $nodeDirectory 'node_modules/npm/bin/npm-cli.js'
+              $runtime = & $node -p "process.platform + ' ' + process.arch + ' ' + process.version"
+              if ($LASTEXITCODE -ne 0 -or $runtime -ne 'win32 x64 v24.24.0') { throw 'Unexpected runtime.' }
+              $npmVersion = & $node $npmCli --version
+              if ($LASTEXITCODE -ne 0 -or $npmVersion -ne '11.21.3') { throw 'Unexpected npm version.' }
+              $toolchain = Join-Path $testRoot 'toolchain'
+              New-Item -ItemType Directory -Path $toolchain | Out-Null
+              $lock = Join-Path $toolchain 'package-lock.json'
+              $publicLock = 'https://raw.githubusercontent.com/untaruandrei22-jpg/alvorem-website/a4e76a3c28d3df934b8440b00388b9cd594f469a/package-lock.json'
+              Invoke-WebRequest -UseBasicParsing -Uri $publicLock -OutFile $lock -TimeoutSec 60
+              $npmManifest = @'
+          {
+            "name": "alvorem-uat-deployment",
+            "version": "1.0.0",
+            "private": true,
+            "dependencies": { "wrangler": "4.169.0" }
+          }
+          '@
+              [System.IO.File]::WriteAllText((Join-Path $toolchain 'package.json'), $npmManifest)
+              $userConfig = Join-Path $testRoot 'user.npmrc'
+              $globalConfig = Join-Path $testRoot 'global.npmrc'
+              New-Item -ItemType File -Path $userConfig, $globalConfig | Out-Null
+              $npmCache = Join-Path $testRoot 'npm-cache'
+              Get-ChildItem Env: | Where-Object { $_.Name -match '^NPM_CONFIG_' } | ForEach-Object { Remove-Item -LiteralPath ('Env:' + $_.Name) }
+              Push-Location -LiteralPath $toolchain
+              try {
+                  $env:NPM_CONFIG_USERCONFIG = $userConfig
+                  $env:NPM_CONFIG_GLOBALCONFIG = $globalConfig
+                  & $node $npmCli install --package-lock-only --ignore-scripts --no-audit --no-fund --registry 'https://registry.npmjs.org/' --cache $npmCache
+                  if ($LASTEXITCODE -ne 0) { throw 'Reproducing the toolchain lock failed.' }
+                  $requiredLockHash = '836aa424c15a65d4e2a0921f95aa69f12f9e2410621dfc821092c89c9ffbb947'
+                  if ((Get-FileHash -LiteralPath $lock -Algorithm SHA256).Hash -ine $requiredLockHash) { throw 'Toolchain lock differs from the verified package.' }
+                  Write-Host "Verified Windows runtime $runtime, npm $npmVersion, and exact toolchain lock."
+                  & $node $npmCli ci --ignore-scripts --include=optional --no-audit --no-fund --registry 'https://registry.npmjs.org/' --cache $npmCache
+                  if ($LASTEXITCODE -ne 0) { throw 'Installing the pinned Wrangler toolchain failed.' }
+                  $wrangler = Join-Path $toolchain 'node_modules/wrangler/bin/wrangler.js'
+                  $installed = & $node $wrangler --version | Select-Object -Last 1
+                  if ($LASTEXITCODE -ne 0 -or $installed -ne '4.169.0') { throw 'Unexpected Wrangler version.' }
+                  if ((Get-FileHash -LiteralPath $lock -Algorithm SHA256).Hash -ine $requiredLockHash) { throw 'Install changed the lockfile.' }
+                  Write-Host "WINDOWS_NPM_INSTALL_OK Wrangler $installed"
+              } finally {
+                  Remove-Item -LiteralPath 'Env:NPM_CONFIG_USERCONFIG', 'Env:NPM_CONFIG_GLOBALCONFIG' -ErrorAction SilentlyContinue
+                  Pop-Location
+              }
+          } finally {
+              Remove-Item -LiteralPath $testRoot -Recurse -Force -ErrorAction Stop
+          }

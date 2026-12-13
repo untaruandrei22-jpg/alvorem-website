@@ -37,6 +37,13 @@ async function makeContext(settings={}) {
   const context=await browser.newContext(settings);
   await context.addInitScript(monitor);
   const page=await context.newPage();
+  // Authenticate each isolated browser context with the scoped review share link, if provided.
+  if(base.searchParams.has("_vercel_share")) {
+    const response=await page.goto(base.href,{waitUntil:"domcontentloaded",timeout:25000});
+    assert.equal(response.status(),200,"Review share link must open");
+    assert.equal(new URL(page.url()).origin,base.origin,"Unexpected authentication redirect");
+    await page.locator("main [data-phase5-page]").waitFor();
+  }
   page.on("pageerror",error=>report.errors.push({url:page.url(),error:error.message}));
   return {context,page};
 }
@@ -87,6 +94,18 @@ async function functional() {
   for(const lang of ["en","ro"]) for(const theme of ["light","dark"]) {
     const {page,context}=await makeContext({viewport:{width:390,height:844},colorScheme:theme,reducedMotion:"reduce",hasTouch:true,isMobile:true});
     await visit(page,"",lang);
+    for (const width of [320,375,390,430]) {
+      await page.setViewportSize({width,height:844});
+      const geometry=await page.locator("[data-theme-select]").evaluate(select=>{
+        const control=select.parentElement, svg=control.querySelector("svg"), menu=document.querySelector("[data-menu-toggle]");
+        const a=control.getBoundingClientRect(), b=svg.getBoundingClientRect(), c=menu.getBoundingClientRect();
+        const language=control.nextElementSibling.nextElementSibling.getBoundingClientRect();
+        return {width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,iconWidth:b.width,iconHeight:b.height,contained:b.left>=a.left&&b.right<=a.right&&b.top>=a.top&&b.bottom<=a.bottom,nonOverlap:a.right<=language.left&&language.right<=c.left};
+      });
+      assert.equal(geometry.iconWidth,18); assert.equal(geometry.iconHeight,18);
+      assert(geometry.contained && geometry.nonOverlap && geometry.scroll<=geometry.width+1,JSON.stringify(geometry));
+    }
+    await page.setViewportSize({width:390,height:844});
     const focus=page.locator("[data-menu-toggle]");
     await focus.press("Enter");
     await page.locator("#site-navigation").waitFor();
@@ -129,7 +148,11 @@ async function functional() {
     await bridge.waitFor();
     await page.getByRole("group",{name:/Filter demonstrations|Filtrează demonstrațiile/}).getByRole("button").nth(2).press("Space");
     assert.equal(await page.locator("[data-phase5-demo]").count(),2);
-    assert.match(await page.locator("[data-phase5-page] [role=status]").innerText(),/2/);
+    const filterStatus=page.locator("[data-phase5-page] [role=status]");
+    assert(await filterStatus.isVisible());
+    assert.match(await filterStatus.innerText(),/2.*6/);
+    await page.getByRole("group",{name:/Filter demonstrations|Filtrează demonstrațiile/}).getByRole("button").first().press("Space");
+    assert.equal(await page.locator("[data-phase5-demo]").count(),6);
     const featured=page.locator(`main a[href="${path("/showroom/distribution",lang)}"]`).first();
     await featured.click();
     await page.locator("[data-distribution-kpi]").first().waitFor();
@@ -138,6 +161,12 @@ async function functional() {
     assert.equal(starting[1].replace(/\D/g,""),"108500");
     await page.locator("#category").selectOption({index:1});
     assert.notDeepEqual(await metrics.allTextContents(),starting);
+    await page.locator("#category").selectOption("");
+    assert.deepEqual(await metrics.allTextContents(),starting);
+    await page.locator(`main a[href="${path("/contact?service=audit#message",lang)}"]`).click();
+    await page.locator("#enquiry-heading").waitFor();
+    assert.equal(await page.locator("main form").isVisible(),true);
+    assert.equal(await page.locator("select[name=service]").inputValue(),"audit");
 
     for(const id of demoIds.filter(id=>id!=="distribution")) {
       assert.equal((await visit(page,"/showroom/"+id,lang)).status(),200);

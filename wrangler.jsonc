@@ -1,0 +1,53 @@
+// Staged upload only. No routes, secret values or live deployment commands.
+// Preserve all existing runtime variables. Exact approved application source is unchanged.
+{
+  "name": "alvorem-website",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-28",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "keep_vars": true,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "alvorem-website"
+    }
+  ],
+  "images": {
+    "binding": "IMAGES"
+  },
+  "ratelimits": [
+    {
+      "name": "SHOWROOM_CONTACT_LIMIT",
+      "namespace_id": "86112803",
+      "simple": {
+        "limit": 4,
+        "period": 60
+      }
+    }
+  ],
+  "secrets": {
+    "required": [
+      "B2B_SHOWROOM_PUBLIC",
+      "B2B_SHOWROOM_INDEX",
+      "B2B_CONTACT_MODE",
+      "B2B_LEGAL_ADDRESS",
+      "B2B_LEGAL_CUI",
+      "B2B_LEGAL_ENQUIRY_RETENTION",
+      "B2B_LEGAL_PFA_NAME",
+      "B2B_LEGAL_PHONE",
+      "B2B_LEGAL_REGISTRATION",
+      "B2B_GMAIL_CLIENT_ID",
+      "B2B_GMAIL_CLIENT_SECRET",
+      "B2B_GMAIL_REFRESH_TOKEN",
+      "B2B_SHOWROOM_DEV",
+      "PRIVATE_AI_DEMO_STAGING_CANARY_TOKEN"
+    ]
+  }
+}

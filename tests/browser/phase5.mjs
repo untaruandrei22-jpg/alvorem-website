@@ -158,6 +158,7 @@ async function functional() {
     await page.getByRole("button",{name:/^Close enquiry|^Închide solicitarea/}).press("Space");
     await page.waitForFunction(()=>document.activeElement?.id==="open-message" && window.location.hash==="");
     assert.equal(await page.locator("main form").isVisible(),false);
+    await visit(page,"/about",lang);
     await visit(page,"/contact#book",lang);
     await page.locator("#enquiry-heading").waitFor();
     assert.match(await page.locator("#book h2").innerText(),/20/);

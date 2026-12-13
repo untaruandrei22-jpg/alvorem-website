@@ -12,6 +12,12 @@ const categories = {
   Instalații: "Installation",
 } as const;
 
+const adjustments: { label: string; start: number; end: number; value: number }[] = [];
+for (const { id, impact } of sample.exceptions) {
+  const start = adjustments.at(-1)?.end ?? sample.reported;
+  adjustments.push({ label: id, start, end: start + impact, value: impact });
+}
+
 export function DistributionExhibit({ locale }: { locale: Locale }) {
   const t = localize(locale);
   const number = new Intl.NumberFormat(locale === "ro" ? "ro-RO" : "en-GB");
@@ -19,14 +25,9 @@ export function DistributionExhibit({ locale }: { locale: Locale }) {
   const money = (value: number) => number.format(value) + " RON";
   const [view, setView] = useState<"bridge" | "categories">("bridge");
 
-  let running = sample.reported;
   const bridge = [
     { label: t(["Reported", "Raportată"]), start: 0, end: sample.reported, value: sample.reported },
-    ...sample.exceptions.map(({ id, impact }) => {
-      const start = running;
-      running += impact;
-      return { label: id, start, end: running, value: impact };
-    }),
+    ...adjustments,
     { label: t(["Reconciled", "Reconciliată"]), start: 0, end: sample.reconciled, value: sample.reconciled },
   ];
   const endpoints = bridge.map(({ end }) => end);

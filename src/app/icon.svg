@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <defs>
-    <linearGradient id="bg" x1="18" y1="12" x2="110" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#252243"/><stop offset="1" stop-color="#0D0C1D"/></linearGradient>
-    <linearGradient id="alvo" x1="25" y1="91" x2="69" y2="33" gradientUnits="userSpaceOnUse"><stop stop-color="#D8B58F"/><stop offset=".42" stop-color="#FFF8ED"/><stop offset=".68" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CDB294"/></linearGradient>
-    <linearGradient id="orem" x1="59" y1="94" x2="103" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#4930AD"/><stop offset=".42" stop-color="#7560F0"/><stop offset=".7" stop-color="#D0C3FF"/><stop offset="1" stop-color="#6244D1"/></linearGradient>
-    <filter id="glow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  </defs>
-  <rect x="4" y="4" width="120" height="120" rx="29" fill="url(#bg)"/>
-  <g filter="url(#glow)" fill="none" stroke-width="5.5"><circle cx="53" cy="64" r="27" stroke="url(#alvo)"/><circle cx="75" cy="64" r="27" stroke="url(#orem)"/></g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#161d26"/><g transform="translate(9 12)"><path fill="#bba17d" d="M0 38 23 0 46 38H37L23 12 9 38Z M18 31 26 19 28 23 23 31Z"/></g></svg>

@@ -1,0 +1,128 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border-bottom: 1px solid var(--alv-panel-edge);
+  background: var(--cine-backdrop);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -50% -23% -25% 44%;
+  border-radius: 48%;
+  border: 1px solid var(--cine-rim);
+  box-shadow: inset 0 0 72px var(--cine-reflection), 0 0 58px var(--cine-reflection);
+  pointer-events: none;
+  transform: rotate(-23deg);
+}
+
+.heroInner {
+  display: grid;
+  grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr);
+  align-items: center;
+  gap: clamp(.85rem, 1.8vw, 2rem);
+  min-height: clamp(32rem, 64vh, 43rem);
+  padding-block: clamp(2.45rem, 4vw, 4.7rem);
+}
+
+.heroText { position: relative; z-index: 1; container-type: inline-size; }
+.heroText h1 {
+  margin: .24em 0 .24em;
+  font-size: clamp(3.1rem, 16.4cqw, 8.15rem);
+  line-height: .96;
+  letter-spacing: -.067em;
+  font-weight: 400;
+  text-wrap: initial;
+}
+.heroText h1 em { display: block; color: var(--cine-emphasis); font-weight: 400; }
+.heroText h1 span { display: block; }
+.heroLead { min-height: 3lh; max-width: 32rem; margin: 0; color: var(--alv-subtle-ink); line-height: 1.63; font-size: clamp(1.02rem, 1.52vw, 1.24rem); }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.heroText .actions { display: grid; justify-items: start; grid-template-columns: max-content max-content; }
+@container (max-width: 40rem) {
+  .heroText .actions { grid-template-columns: minmax(0, 1fr); }
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 108%;
+  margin-inline-start: -4%;
+}
+.stage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 5% 1% 10%;
+  height: 15%;
+  background: radial-gradient(ellipse, var(--cine-ground) 0%, transparent 68%);
+  transform: rotate(-5deg);
+  pointer-events: none;
+}
+.sculpture {
+  position: absolute;
+  inset: -5% -3% -3%;
+  filter: drop-shadow(0 26px 26px var(--cine-art-shadow));
+  pointer-events: none;
+}
+.sculpture::before, .sculpture::after { content: ""; position: absolute; inset: 0; background: center / contain no-repeat; }
+.sculpture::before { background-image: var(--cine-rings-light); opacity: var(--cine-light-opacity); }
+.sculpture::after { background-image: var(--cine-rings-dark); opacity: calc(1 - var(--cine-light-opacity)); }
+.motionControl {
+  position: absolute;
+  z-index: 1;
+  inset: auto 7% 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--alv-control-edge);
+  background: var(--alv-surface);
+  color: var(--alv-accent-ink);
+  cursor: pointer;
+}
+.motionControl:hover { background: var(--alv-selected); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sculpture { animation: drift 15s ease-in-out infinite; }
+  .sculpture::before, .sculpture::after { transition: opacity 210ms ease; }
+  .stage[data-paused="true"] .sculpture { animation-play-state: paused; }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(3px) rotate(-1.3deg); }
+  50% { transform: translateY(-13px) rotate(1.55deg); }
+}
+@media (max-width: 1040px) {
+  .heroInner { min-height: 30rem; }
+}
+
+@media (max-width: 760px) {
+  .heroInner { grid-template-columns: minmax(0, 1fr); }
+  .heroInner { padding-block: 2.5rem .85rem; gap: .35rem; }
+  .heroText { padding-inline-end: .1rem; }
+  .heroLead { max-width: 30rem; }
+  .hero::before { inset: 18% -90% -55% -31%; }
+  .stage { width: min(105%, 34rem); margin-inline: auto; margin-block: .3rem .55rem; }
+  .stage::after { inset-inline: 5%; }
+  .sculpture { inset: 0 -2% -2%; filter: drop-shadow(0 15px 15px var(--cine-art-shadow)); }
+  .sculpture::before { background-image: var(--cine-rings-light-compact); }
+  .sculpture::after { background-image: var(--cine-rings-dark-compact); }
+  .motionControl { inset: auto 3% 3% auto; }
+}
+
+@media (max-width: 470px) {
+  .heroInner { padding-block-start: 2.15rem; }
+  .heroLead { font-size: 1rem; }
+  .actions { gap: .56rem; margin-top: 1.12rem; }
+  .actions a { font-size: .79rem; padding-inline: .82rem; }
+  .stage { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motionControl { display: none; }
+}

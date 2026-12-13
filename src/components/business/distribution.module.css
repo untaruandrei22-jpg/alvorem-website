@@ -1,0 +1,34 @@
+.demo { min-block-size: 100svh; padding-block: 2rem 4rem; }
+.intro { padding-block: 1.65rem .6rem; }
+.intro h1 { font-size: clamp(2.4rem, 5vw, 4.65rem); margin-block: .2em; }
+.intro p:last-child { color: var(--muted); max-width: 46rem; }
+.metrics, .columns { display: grid; gap: .8rem; margin-block: .8rem; }
+.metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.metrics div, .panel { min-width: 0; background: var(--alv-surface); border: 1px solid var(--edge); padding: clamp(1rem, 2.2vw, 1.55rem); }
+.metrics div { border-top: 2px solid var(--alv-accent-edge); }
+.metrics dt, .metrics small, .panel p { color: var(--muted); }
+.metrics dd { margin: 0; }
+.metrics strong { color: var(--blue); font: 500 clamp(1.3rem, 2.7vw, 2.2rem) Lora, Georgia, serif; display: block; margin-block: .25rem; }
+.metrics small { display: block; }
+.panel h2 { font-size: clamp(1.25rem, 2.4vw, 1.66rem); margin-bottom: .45rem; }
+.panel { margin-block: .8rem; }
+.columns .panel { margin: 0; }
+.breakdown { margin: .45rem 0 0; }
+.breakdown div, .panel summary { display: flex; justify-content: space-between; gap: .65rem; padding: .55rem 0; border-top: 1px solid var(--edge); }
+.breakdown dd { flex: 0 0 auto; margin: 0; font-weight: 650; }
+.breakdown dd, .panel strong { font-variant-numeric: tabular-nums; }
+.negative { color: var(--alv-loss); }
+.panel details { margin-top: .65rem; }
+.panel summary { display: list-item; list-style-position: inside; cursor: pointer; font-weight: 650; }
+.panel summary strong { margin-inline-start: .65rem; white-space: nowrap; }
+.panel details p { margin-block: .4rem; }
+.panel ol { padding-inline-start: 1.35rem; }
+.panel li { padding-block: .18rem; }
+.panel li strong { margin-inline-start: .25rem; }
+.records { overflow: auto; margin-block: .65rem; }
+.records table { width: 100%; border-collapse: collapse; font-size: .79rem; white-space: nowrap; }
+.records :is(th, td) { text-align: start; padding: .45rem .65rem; border-bottom: 1px solid var(--edge); }
+.actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-block-start: 1.5rem; }
+@media (max-width: 700px) { .metrics, .columns { grid-template-columns: 1fr; } }
+.loading { min-block-size: 90vh; }

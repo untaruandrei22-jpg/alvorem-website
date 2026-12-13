@@ -11,30 +11,16 @@ import { LocaleProvider } from "@/components/LocaleProvider";
 import { PublicComingSoon } from "@/components/PublicComingSoon";
 import { SiteLocaleCopy } from "@/components/SiteLocaleCopy";
 import "./globals.css";
+import "./business-themes.css";
+import { themeBootstrap } from "@/lib/appearance";
+import { localeHeader, nonceHeader } from "@/lib/showroom-paths";
+import { publicShowroomConfigured } from "@/lib/showroom-release-settings";
 
 export const metadata: Metadata = {
-  title: "ALVOREM — Your business, simpler.",
-  description:
-    "AI agents built around your business — ready to answer, report and automate whenever you need them.",
+  title: "ALVOREM",
+  description: "Business intelligence, automation and data reconciliation for B2B distributors.",
   metadataBase: new URL("https://alvorem.ro"),
-  openGraph: {
-    title: "ALVOREM — Your business, simpler.",
-    description: "AI agents that understand your business and handle the work that slows you down.",
-    type: "website",
-  },
 };
-
-const themeScript = `
-  (() => {
-    try {
-      const stored = localStorage.getItem("alvorem-theme");
-      const preferred = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      document.documentElement.dataset.theme = stored === "dark" || stored === "light" ? stored : preferred;
-    } catch (_) {
-      document.documentElement.dataset.theme = "light";
-    }
-  })();
-`;
 
 const localeScript = `
   (() => {
@@ -54,23 +40,32 @@ const publicHosts = new Set(["alvorem.ro", "www.alvorem.ro"]);
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const requestHeaders = await headers();
-  const host = (requestHeaders.get("x-forwarded-host") || requestHeaders.get("host") || "")
+  const host = (requestHeaders.get("host") || "")
     .split(":")[0]
     .toLowerCase();
-  const isPublicComingSoonHost = publicHosts.has(host);
+  const isPublicComingSoonHost = publicHosts.has(host) && !publicShowroomConfigured();
+  const explicit = requestHeaders.get(localeHeader);
+  const locale = explicit === "ro" || explicit === "en" ? explicit : undefined;
+  const nonce = requestHeaders.get(nonceHeader) ?? undefined;
+  const isUat = process.env.B2B_SHOWROOM_UAT === "1";
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={locale ?? "en"} data-locale={locale} suppressHydrationWarning>
       <head>
-        {!isPublicComingSoonHost && <script dangerouslySetInnerHTML={{ __html: themeScript }} />}
-        {!isPublicComingSoonHost && <script dangerouslySetInnerHTML={{ __html: localeScript }} />}
+        {!isPublicComingSoonHost && <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeBootstrap }} />}
+        {!isPublicComingSoonHost && !locale && <script nonce={nonce} dangerouslySetInnerHTML={{ __html: localeScript }} />}
       </head>
       <body>
         {isPublicComingSoonHost ? (
           <PublicComingSoon />
         ) : (
-          <LocaleProvider>
+          <LocaleProvider routeLocale={locale}>
             <SiteLocaleCopy />
+            {isUat && (
+              <p className="uat-indicator" data-uat-indicator>
+                {locale === "ro" ? "UAT · Mediu de test · Folosește date fictive" : "UAT · Test environment · Use fictional data"}
+              </p>
+            )}
             {children}
           </LocaleProvider>
         )}

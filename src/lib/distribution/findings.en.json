@@ -1,0 +1,14 @@
+{
+  "CRN-108": {
+    "label": "Missing credit note",
+    "evidence": "CRN-108 is in finance but absent from the management export. It refers to invoice INV-102.",
+    "action": "Include credit notes in the export and reconcile their total at each close.",
+    "owner": "Controlling and reporting"
+  },
+  "INV-105": {
+    "label": "Understated cost",
+    "evidence": "Both exports show the same revenue for INV-105. Cost is RON 118,000 in reporting and RON 122,000 in finance. The source-system cause still needs to be verified.",
+    "action": "Review the cost extraction rule and flag document-level differences.",
+    "owner": "Finance and ERP owner"
+  }
+}

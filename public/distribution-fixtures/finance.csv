@@ -1,0 +1,10 @@
+id,date,type,related,sku,product,category,customer,channel,qty,gross,discount,net,cogs
+INV-101,2026-11-03,sale,,EL-110,Modul de alimentare,Electrice,C-01,Distribuție,240,250000,10000,240000,210000
+INV-102,2026-11-05,sale,,EL-120,Tablou de control,Electrice,C-02,Proiecte,80,170000,10000,160000,145000
+INV-103,2026-11-09,sale,,IN-210,Pompă industrială,Instalații,C-03,Distribuție,50,207000,7000,200000,172000
+INV-104,2026-11-11,sale,,IN-220,Kit hidraulic,Instalații,C-04,Portal B2B,95,200000,10000,190000,169000
+INV-105,2026-11-16,sale,,CO-310,Filtru tehnic,Consumabile,C-05,Portal B2B,650,138000,8000,130000,122000
+INV-106,2026-11-20,sale,,CO-320,Cartuș filtrant,Consumabile,C-06,Distribuție,500,98000,8000,90000,71500
+RET-107,2026-11-23,return,INV-101,EL-110,Modul de alimentare,Electrice,C-01,Distribuție,-10,-10000,0,-10000,-5500
+CRN-108,2026-11-26,credit,INV-102,EL-120,Tablou de control,Electrice,C-02,Proiecte,0,-7500,0,-7500,0
+FIN-CLOSE,2026-11-30,control,,,,,,,0,0,0,992500,884000

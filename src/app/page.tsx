@@ -1,21 +1,11 @@
-import { HomeCompactTeam } from "@/components/HomeCompactTeam";
-import { HomeFooter } from "@/components/HomeLocaleSections";
-import { HomeTrustCTA } from "@/components/HomeTrustCTA";
-import { HomepageHero } from "@/components/HomepageHero";
-import { LocalizedSkipLink } from "@/components/LocalizedSkipLink";
-import { SiteHeader } from "@/components/SiteHeader";
-import styles from "./home.module.css";
+import { BusinessRoute } from "@/components/business/BusinessRoute";
+import { showroomMetadata } from "@/lib/showroom-seo";
+import { showroomEnabled } from "@/lib/showroom-dev";
+import { PublicComingSoon } from "@/components/PublicComingSoon";
 
-export default function Home() {
-  return (
-    <main className={styles.page} id="top">
-      <LocalizedSkipLink />
-      <SiteHeader activePage="home" />
+export const generateMetadata = () => showroomMetadata("/");
 
-      <HomepageHero />
-      <HomeCompactTeam />
-      <HomeTrustCTA />
-      <HomeFooter />
-    </main>
-  );
+export default async function Page() {
+  if (!await showroomEnabled()) return <PublicComingSoon />;
+  return <BusinessRoute page="home" />;
 }

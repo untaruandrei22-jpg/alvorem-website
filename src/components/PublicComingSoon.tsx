@@ -15,9 +15,7 @@ export function PublicComingSoon() {
         <h1>Coming soon.</h1>
 
         <p className="cs-description">
-          A brighter tomorrow for businesses,
-          <br />
-          powered by private AI.
+          Business intelligence, automation and data reconciliation.
         </p>
 
         <div className="cs-bottom">

@@ -1,0 +1,18 @@
+import type { Pair } from "@/components/business/copy";
+
+export const talk: Pair = ["Let’s talk","Hai să discutăm"];
+export const explore: Pair = ["Explore solutions","Explorează soluțiile"];
+export const solutions = [
+  { id: "reconciliation", icon: "layers", title: ["Data Integration & Reconciliation","Integrare și reconciliere"], summary: ["Bring ERP, finance and reporting together. Explain where totals differ.","Reunește datele ERP, financiare și de raportare. Explică diferențele dintre totaluri."], detail: ["Agree a source of truth, trace exceptions to records and document the adjustments finance can reproduce.","Stabilim sursele, urmărim excepțiile până la documente și documentăm ajustările pe care financiarul le poate reproduce."], href: "/showroom/distribution" },
+  { id: "quality", icon: "shield", title: ["Data Quality","Calitatea datelor"], summary: ["Find missing records, duplicates and inconsistent rules before they affect decisions.","Identifică lipsurile, duplicatele și regulile inconsistente înainte să afecteze deciziile."], detail: ["Define what passes each check, who owns an exception and how to verify the correction.","Stabilim criteriile de verificare, cine răspunde de fiecare excepție și cum validăm corecția."], href: "/showroom/migration" },
+  { id: "bi", icon: "bars", title: ["Business Intelligence","Business Intelligence"], summary: ["Understand margin, costs and performance with indicators your team can verify.","Înțelege marja, costurile și performanța cu indicatori pe care echipa îi poate verifica."], detail: ["Deliver a focused report, indicator definitions and a path from each figure back to source.","Livrăm un raport orientat spre decizii, definițiile indicatorilor și trasabilitate până la sursă."], href: "/showroom/executive" },
+  { id: "automation", icon: "spark", title: ["Process Automation & AI","Automatizarea proceselor și AI"], summary: ["Reduce repetitive tasks and apply AI where it has a clear business purpose.","Redu munca repetitivă și folosește AI acolo unde are un scop de business clar."], detail: ["Map the workflow, automate predictable steps and keep human review where a decision needs it.","Mapăm fluxul, automatizăm pașii predictibili și păstrăm verificarea umană unde decizia o cere."], href: "/showroom/finance" },
+  { id: "performance", icon: "target", title: ["Business Performance Audit","Business Performance Audit"], summary: ["See what drives reported margin and where to take action first.","Vezi ce influențează marja raportată și unde merită să intervii mai întâi."], detail: ["Review one closed period. Receive a reproducible reconciliation, an exception register and prioritised actions.","Analizăm o perioadă închisă. Primești o reconciliere reproductibilă, un registru al excepțiilor și acțiuni prioritizate."], href: "/business-performance-audit" },
+] as const;
+
+export const processStages = [
+  { icon: "search", title: ["Discover","Explorăm"], description: ["Understand your business, challenges and goals.","Înțelegem afacerea, provocările și obiectivele."] },
+  { icon: "layers", title: ["Design","Proiectăm"], description: ["Agree the solution, scope and evidence for acceptance.","Agreăm soluția, perimetrul și dovezile pentru acceptare."] },
+  { icon: "build", title: ["Build","Construim"], description: ["Implement and validate with the people who will use it.","Implementăm și validăm cu oamenii care vor folosi soluția."] },
+  { icon: "run", title: ["Run","Operăm"], description: ["Support the handover, refine the solution and help it evolve.","Sprijinim predarea, îmbunătățim soluția și o adaptăm în timp."] },
+] as const;

@@ -1,21 +1,8 @@
-import type { Metadata } from "next";
-import { AboutContent } from "@/components/AboutContent";
-import { HomeFooter } from "@/components/HomeLocaleSections";
-import { LocalizedSkipLink } from "@/components/LocalizedSkipLink";
-import { SiteHeader } from "@/components/SiteHeader";
+import { BusinessRoute } from "@/components/business/BusinessRoute";
+import { showroomMetadata } from "@/lib/showroom-seo";
 
-export const metadata: Metadata = {
-  title: "About — ALVOREM",
-  description: "Why ALVOREM exists, what ALVO and OREM mean, and the Christian-driven principles behind the company.",
-};
+export const generateMetadata = () => showroomMetadata("/about");
 
-export default function AboutPage() {
-  return (
-    <main id="top">
-      <LocalizedSkipLink />
-      <SiteHeader activePage="about" />
-      <AboutContent />
-      <HomeFooter />
-    </main>
-  );
+export default async function Page() {
+  return <BusinessRoute page="about" />;
 }

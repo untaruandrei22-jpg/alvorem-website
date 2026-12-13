@@ -1626,6 +1626,16 @@ html[data-theme="dark"] .step-card:hover {
   }
 }
 
+.uat-indicator {
+  margin: 0;
+  padding: 0.32rem 1rem;
+  border-bottom: 1px solid var(--alv-edge);
+  background: var(--alv-base);
+  color: var(--alv-pearl);
+  text-align: center;
+  font: 600 0.75rem/1.5 Montserrat, sans-serif;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

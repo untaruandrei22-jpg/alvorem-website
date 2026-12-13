@@ -129,7 +129,13 @@ export function ProjectPreview({ project, locale, compact = false }: { project: 
   const label = localize(locale);
   const Graphic = graphics[project];
   const chart = <svg viewBox="0 0 300 82" className={style.previewChart} aria-hidden="true" focusable="false"><Graphic locale={locale} /></svg>;
-  if (compact) return chart;
+  if (compact) {
+    const metric = previewMetrics(project)[0];
+    return <div className={style.compactPreview}>
+      {metric && <div className={style.compactMetric}><small>{label(cases[project].measures[metric.index].label)}</small><strong>{formatValue(metric.value, metric.format, locale, true)}</strong></div>}
+      {chart}
+    </div>;
+  }
   return (
     <div className={style.cardGraphic}>
       <div className={style.thumbnailMetrics}>

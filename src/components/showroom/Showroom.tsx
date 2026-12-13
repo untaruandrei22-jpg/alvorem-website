@@ -25,9 +25,9 @@ function Brand({ home }: { home: string }) {
   return <Link className={phase5.brand} href="/" aria-label={`ALVOREM · ${home}`}>
     {/* Approved outlines remain crisp at all pixel densities. */}
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img alt="" width="210" height="38" src="/brand/phase5/wordmark-light.svg" />
+    <img alt="" aria-hidden="true" width="210" height="38" src="/brand/phase5/wordmark-light.svg" />
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img alt="" width="210" height="38" src="/brand/phase5/wordmark-dark.svg" />
+    <img alt="" aria-hidden="true" width="210" height="38" src="/brand/phase5/wordmark-dark.svg" />
   </Link>;
 }
 
@@ -142,7 +142,7 @@ function Project({ project, locale }: { project: ProjectId; locale: Locale }) {
       </section>
       <div className={style.detailContact}>
         <Link className={style.secondary} href="/showroom">{label(ui.back)}</Link>
-        <Link className={style.primary} href={`/contact?service=${demoService[project]}`}>
+        <Link className={style.primary} href={`/contact?service=${demoService[project]}#message`}>
           {label(siteCopy.projectContact[project])}
         </Link>
       </div>

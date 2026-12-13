@@ -539,6 +539,12 @@
   :global(:root[data-theme="dark"]) .flow[data-flow="home"] .flowFrame { --flow-image: image-set(url("/brand/phase5/home-dark-768.webp") 1x, url("/brand/phase5/home-dark-1536.webp") 2x); }
   :global(:root[data-theme="dark"]) .flow[data-flow="solutions"] .flowFrame { --flow-image: image-set(url("/brand/phase5/solutions-dark-768.webp") 1x, url("/brand/phase5/solutions-dark-1536.webp") 2x); }
 }
+@media (max-width: 440px) {
+  .flow[data-flow="home"] .flowFrame { --flow-image: image-set(url("/brand/phase5/home-light-768.webp") 2x, url("/brand/phase5/home-light-1536.webp") 3x); }
+  .flow[data-flow="solutions"] .flowFrame { --flow-image: image-set(url("/brand/phase5/solutions-light-768.webp") 2x, url("/brand/phase5/solutions-light-1536.webp") 3x); }
+  :global(:root[data-theme="dark"]) .flow[data-flow="home"] .flowFrame { --flow-image: image-set(url("/brand/phase5/home-dark-768.webp") 2x, url("/brand/phase5/home-dark-1536.webp") 3x); }
+  :global(:root[data-theme="dark"]) .flow[data-flow="solutions"] .flowFrame { --flow-image: image-set(url("/brand/phase5/solutions-dark-768.webp") 2x, url("/brand/phase5/solutions-dark-1536.webp") 3x); }
+}
 
 /* Editorial typography and satin surfaces used by the five commercial pages. */
 .page, .siteHeader, .footer {

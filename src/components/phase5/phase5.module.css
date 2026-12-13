@@ -1082,24 +1082,24 @@
 }
 .page .contactHero .photo[data-artwork="contact"] img { object-fit: contain; object-position: center; }
 
-/* Phase 5.4.3 — quiet, editorial Contact composition; approved artwork unchanged. */
+/* Phase 5.4.4 — final Contact balance: full-width two-column editorial composition. */
 .page .contactHero {
   align-items: center;
-  gap: clamp(1.5rem,4vw,4.2rem);
-  padding-block: clamp(.6rem,1.8vw,1.55rem);
+  gap: clamp(1.25rem,2.4vw,2.5rem);
+  padding-block: clamp(.5rem,1.25vw,1.15rem);
 }
 .page .contactHero .photo[data-artwork="contact"] {
   width: 100%;
-  max-width: 40rem;
-  justify-self: end;
+  max-width: none;
+  justify-self: stretch;
   align-self: center;
   aspect-ratio: 1671 / 941;
   border: 0;
   border-radius: .75rem;
   background: transparent;
   box-shadow: none;
-  mask-image: linear-gradient(90deg, transparent, black 5%, black 97%, transparent),
-    linear-gradient(180deg, transparent, black 3%, black 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 4%, black 97%, transparent),
+    linear-gradient(180deg, transparent, black 3%, black 97%, transparent);
   mask-composite: intersect;
 }
 .page .contactHero .photo[data-artwork="contact"]::after { box-shadow: none; }
@@ -1111,27 +1111,33 @@
 :global(:root[data-theme="dark"]) .page .contactHero .photo[data-artwork="contact"] img {
   filter: saturate(.86) brightness(.93);
 }
+.page .contactHero .lead { max-width: none; }
+.page .contactHero .leadCopy { max-width: 49ch; line-height: 1.55; }
+.page .contactHero .contactAside { max-width: 44ch; }
 @media (min-width: 901px) {
   .page .contactHero {
-    grid-template-columns: minmax(0,1.08fr) minmax(0,1fr);
+    grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr);
   }
-  .page .contactHero .lead { max-width: 34rem; }
+  .page .contactHero .photo[data-artwork="contact"] {
+    max-width: 53rem;
+    justify-self: start;
+  }
 }
 @media (max-width: 900px) {
   .page .contactHero {
     grid-template-columns: minmax(0,1fr);
-    gap: 1.25rem;
+    gap: 1rem;
     padding-block: .3rem .6rem;
   }
   .page .contactHero .photo[data-artwork="contact"] {
-    max-width: 36rem;
+    max-width: 43rem;
     justify-self: center;
   }
 }
 @media (max-width: 480px) {
   .page .contactHero { gap: .85rem; }
   .page .contactHero .photo[data-artwork="contact"] {
-    width: 94%;
+    width: 100%;
     max-width: 100%;
   }
 }

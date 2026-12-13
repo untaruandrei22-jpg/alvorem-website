@@ -77,7 +77,7 @@ export function DistributionDemo({ locale }: { locale: ShowroomLocale }) {
       {failed && <p role="alert">{t(["The synthetic data could not be loaded. Reload the page to try again.", "Datele sintetice nu au putut fi încărcate. Reîncarcă pagina pentru a încerca din nou."])}</p>}
       {!data && !failed && <p className={styles.loading} role="status">{t(["Loading synthetic data…", "Se încarcă datele sintetice…"])}</p>}
       {data && <>
-        <div className={shell.filters}>
+        <div className={`${shell.filters} ${styles.filterBar}`}>
           {(["category", "channel"] as const).map(key => (
             <label key={key}>{key === "category" ? t(["Category", "Categorie"]) : t(["Channel", "Canal"])}
               <select id={key} value={filters[key] ?? ""} onChange={event => setFilters({ ...filters, [key]: event.target.value })}>

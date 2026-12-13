@@ -80,7 +80,7 @@ export function Dashboard({ project, locale }: { project: ProjectId; locale: Loc
       </div>
       <div className={style.metrics} aria-live="polite">
         {model.measures.map((measure, index) => (
-          <div className={style.metric} key={index}>
+          <div className={style.metric} data-primary-metric={index === model.summary || undefined} key={index}>
             <p>{label(study.measures[index].label)}</p>
             <strong>{formatValue(rows.length ? measure.calculate(rows) : null, measure.format, locale)}</strong>
             <small>{label(study.measures[index].definition)}</small>

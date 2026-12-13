@@ -42,6 +42,12 @@ export function Photo({ artwork, alt, className }: { artwork: "contact" | "appro
   </div>;
 }
 
+const stages: readonly Pair[] = [
+  ["Identify exports, spreadsheets and their reporting grain.", "Identificăm exporturile, fișierele și nivelul de detaliu."],
+  ["Match records and trace exceptions back to finance.", "Potrivim înregistrările și explicăm excepțiile cu echipa financiară."],
+  ["Use figures your team can reproduce and trust.", "Folosești cifre pe care echipa le poate reproduce și verifica."],
+];
+
 const phases: readonly Pair[] = [["Scattered sources","Surse fragmentate"],["Reconciled data","Date reconciliate"],["Trusted insights","Indicatori verificați"]];
 
 export function FlowVisual({ mode, locale }: { mode: "home" | "solutions"; locale: Locale }) {
@@ -50,17 +56,11 @@ export function FlowVisual({ mode, locale }: { mode: "home" | "solutions"; local
   return <figure className={styles.flow} data-flow={mode} data-stage={active ?? "all"}>
     <div className={styles.flowFrame} role="img" aria-label={label(mode === "home" ? ["Source documents and tangled streams pass through a reconciliation frame into clear reporting panels.","Documentele și fluxurile dispersate traversează o zonă de reconciliere și ajung în panouri de raportare."] : ["Irregular data flows resolve into aligned parallel streams.","Fluxuri de date neregulate se ordonează în trasee paralele."])}>
       <div className={styles.flowArtwork} />
-      {mode === "home" && <svg className={styles.glassSignal} viewBox="0 0 222 256" aria-hidden="true">
-        <path className={styles.glassBack} d="M22 64 148 24v155L22 211zM39 62l133-39v167L39 226z" />
-        <path className={styles.glassFace} d="M62 64 200 23v185L62 238z" />
-        <path className={styles.glassBars} d="M108 127v-14m12 11V98m12 23V88m12 29V91m12 21V75m12 34V62m12 44V48" />
-        <path className={styles.glassLine} d="m108 187 13-16 13 3 14-22 12 3 20-23" />
-        <circle className={styles.glassLine} cx="86" cy="155" r="13" />
-      </svg>}
       {mode === "home" && active !== null && <span key={active} className={styles.progressLight} aria-hidden="true" />}
     </div>
     {mode === "home" && <figcaption className={styles.flowSteps} aria-label={label(["Data transformation stages","Etapele transformării datelor"])}>
       {phases.map((step,index)=><button type="button" key={step[0]} aria-pressed={active === index} onClick={()=>setActive(active === index ? null : index)}>{label(step)}</button>)}
+      <p className={styles.flowCaption} aria-live="polite">{active === null ? "" : label(stages[active])}</p>
     </figcaption>}
   </figure>;
 }

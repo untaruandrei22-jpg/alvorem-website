@@ -1,0 +1,32 @@
+{
+  "month": "2026-11",
+  "reported": 120000,
+  "reconciled": 108500,
+  "control": 108500,
+  "residual": 0,
+  "marginRate": 10.93198992443325,
+  "exceptions": [
+    {
+      "id": "CRN-108",
+      "impact": -7500
+    },
+    {
+      "id": "INV-105",
+      "impact": -4000
+    }
+  ],
+  "categories": [
+    {
+      "name": "Consumabile",
+      "margin": 26500
+    },
+    {
+      "name": "Electrice",
+      "margin": 33000
+    },
+    {
+      "name": "Instalații",
+      "margin": 49000
+    }
+  ]
+}

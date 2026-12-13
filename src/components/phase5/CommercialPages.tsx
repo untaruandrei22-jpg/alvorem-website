@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import type { ReactNode } from "react";
+import { useEffect, useState } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import Link from "@/components/showroom/ShowroomLink";
 import { localize } from "@/components/showroom/site-copy";
 import { cases } from "@/components/showroom/content";
@@ -10,7 +10,7 @@ import { ContactForm } from "@/components/showroom/ContactForm";
 import type { Locale, ProjectId } from "@/components/showroom/model";
 import type { ContactService } from "@/lib/showroom-contact-options";
 import { type Pair, tagline } from "@/components/business/copy";
-import sample from "@/components/business/audit-sample.json";
+import { DistributionExhibit } from "./DistributionExhibit";
 import { explore, processStages, solutions, talk } from "./copy";
 import { FlowVisual, Icon, Photo } from "./Visuals";
 import styles from "./phase5.module.css";
@@ -55,7 +55,7 @@ export function Phase5Home({ locale }: { locale: Locale }) {
   return <article className={styles.page} data-phase5-page="home">
     <div className={`${styles.hero} ${styles.homeHero}`}>
       <Lead label={t(["Data · Automation · AI · Performance","Date · Automatizare · AI · Performanță"])}
-        heading={t(["From scattered data to business","De la date dispersate la"])} accent={t(["clarity.","decizii clare."])}
+        heading={t(["From scattered\ndata to business","De la date dispersate la"])} accent={t(["clarity.","decizii clare."])}
         copy={t(["We turn complex data and manual processes into reliable reporting, simpler workflows and measurable results.","Transformăm datele complexe și procesele manuale în raportare fiabilă, fluxuri mai simple și rezultate măsurabile."])}>
         <div className={styles.actions}><CTA href="/solutions">{t(explore)}</CTA><CTA href="/about" secondary>{t(["See how it works","Vezi cum lucrăm"])}</CTA></div>
       </Lead>
@@ -70,7 +70,7 @@ export function Phase5Solutions({ locale }: { locale: Locale }) {
   const t = localize(locale);
   return <article className={styles.page} data-phase5-page="solutions">
     <div className={`${styles.hero} ${styles.solutionsHero}`}>
-      <Lead label={t(["Solutions","Soluții"])} heading={t(["Your challenges. Our expertise.","Provocările tale. Expertiza noastră."])} accent={t(["Shared progress.","Progres împreună."])}
+      <Lead label={t(["Solutions","Soluții"])} heading={t(["Your challenges.\nOur expertise.","Provocările tale. Expertiza noastră."])} accent={t(["Shared progress.","Progres împreună."])}
         copy={t(["We start with a business problem and build a solution your team can use and verify.","Pornim de la o problemă de business și construim o soluție pe care echipa o poate folosi și verifica."])}>
         <div className={styles.actions}><CTA href={primary}>{t(["Discuss your needs","Discută despre ce ai nevoie"])}</CTA><CTA href="/showroom" secondary>{t(["See solutions in action","Vezi soluțiile în acțiune"])}</CTA></div>
       </Lead>
@@ -107,42 +107,26 @@ const exhibits: ReadonlyArray<{id:ProjectId; group:Filter; name:Pair}> = [
   { id:"finance", group:"automation", name:["Finance & Margin","Financiar și marjă"] },
 ];
 
-function DistributionPreview({ locale }: { locale: Locale }) {
-  const t = localize(locale);
-  const money = (value: number) => new Intl.NumberFormat(locale === "ro" ? "ro-RO" : "en-GB").format(value) + " RON";
-  const values = [
-    { label: t(["Reported margin","Marjă raportată"]), value: sample.reported },
-    { label: t(["Reconciled margin","Marjă reconciliată"]), value: sample.margin },
-    { label: t(["Finance control","Control financiar"]), value: sample.margin + sample.residual },
-  ];
-  return <div className={styles.distributionPreview}>
-    <p className={styles.previewLabel}>{t(["Distribution overview","Distribuție pe scurt"])} <span>{t(["Synthetic data","Date sintetice"])}</span></p>
-    <dl>{values.map(item=><div key={item.label}><dt>{item.label}</dt><dd>{money(item.value)}</dd></div>)}</dl>
-    <svg viewBox="0 0 610 69" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 65H610" className={styles.baseline}/>
-      {values.map((entry,index)=><rect key={entry.label} x={index*204+20} y={65 - entry.value / sample.reported * 54} width="163" height={entry.value / sample.reported*54} rx="3" />)}
-    </svg>
-  </div>;
-}
-
 export function Phase5Showroom({ locale }: { locale: Locale }) {
   const t = localize(locale);
   const [filter,setFilter] = useState<Filter>("all");
   const visible = exhibits.filter(exhibit=>filter === "all" || exhibit.group === filter);
   const showConcepts = filter === "all" || filter === "automation" || filter === "analytics";
   return <article className={styles.page} data-phase5-page="showroom">
+    <div className={styles.exhibitionStage}>
     <div className={`${styles.hero} ${styles.showroomHero}`}>
       <Lead label="Showroom" heading={t(["See what we can","Vezi ce putem"])} accent={t(["build together.","construi împreună."])}
         copy={t(["Explore working examples of data, automation and business insight on synthetic datasets.","Explorează exemple funcționale de analiză și automatizare pe seturi de date sintetice."])}/>
       <Photo artwork="showroom" alt={t(["Two colleagues discussing a project.","Doi colegi discută despre un proiect."])}/>
     </div>
     <section className={styles.distributionFeature}>
-      <div><p className={styles.eyebrow}>{t(["Featured functional demo","Demo funcțional recomandat"])}</p><h2>{t(["Distribution Performance","Performanță în distribuție"])}</h2>
+      <div className={styles.featureCopy}><p className={styles.eyebrow}>{t(["Featured functional demo","Demo funcțional recomandat"])}</p><h2>{t(["Distribution Performance","Performanță în distribuție"])}</h2>
         <p>{t(["Trace the margin difference to a credit note and incomplete product cost.","Urmărește diferența de marjă până la o notă de credit și un cost incomplet."])}</p>
         <CTA href="/showroom/distribution">{t(["Launch demo","Deschide demo-ul"])}</CTA>
       </div>
-      <DistributionPreview locale={locale} />
+      <DistributionExhibit locale={locale} />
     </section>
+    </div>
     <section className={styles.exhibition}>
       <div className={styles.galleryHead}><h2>{t(["Explore the showroom","Explorează showroom-ul"])}</h2>
         <div className={styles.filters} role="group" aria-label={t(["Filter demonstrations","Filtrează demonstrațiile"])}>
@@ -191,24 +175,48 @@ export function Phase5About({ locale }: { locale: Locale }) {
 
 export function Phase5Contact({ locale, service, commercial }: { locale: Locale; service?: ContactService; commercial: boolean }) {
   const t = localize(locale);
-  const [booking,setBooking] = useState(false);
+  const [intent, setIntent] = useState<"book" | "message" | null>(null);
+  useEffect(() => {
+    const readIntent = () => {
+      const hash = window.location.hash;
+      setIntent(hash === "#book" ? "book" : hash === "#message" ? "message" : null);
+    };
+    readIntent();
+    window.addEventListener("hashchange", readIntent);
+    return () => window.removeEventListener("hashchange", readIntent);
+  }, []);
+  useEffect(() => {
+    if (!intent) return;
+    document.getElementById(intent)?.scrollIntoView({ block: "start" });
+    document.getElementById("enquiry-heading")?.focus({ preventScroll: true });
+  }, [intent]);
+  function openEnquiry(event: MouseEvent<HTMLAnchorElement>, next: "book" | "message") {
+    event.preventDefault();
+    if (window.location.hash !== event.currentTarget.hash) window.history.pushState(null, "", event.currentTarget.hash);
+    if (intent === next) {
+      document.getElementById("enquiry-heading")?.focus({ preventScroll: true });
+      document.getElementById(next)?.scrollIntoView({ block: "start" });
+    } else {
+      setIntent(next);
+    }
+  }
   return <article className={styles.page} data-phase5-page="contact">
     <div className={`${styles.hero} ${styles.contactHero}`}>
       <Lead label={t(["Contact","Contact"])} heading={t(["Let’s build","Construim"])} accent={t(["what’s next.","ce urmează."])}
         copy={t(["A focused conversation about your goals, challenges and opportunities.","O discuție clară despre obiectivele, provocările și oportunitățile tale."])}>
-        <a className={styles.primary} href="#book" onClick={()=>setBooking(true)}>{t(["Book a call","Programează o discuție"])}<Icon name="arrow"/></a>
+        <a className={styles.primary} href="#book" onClick={event=>openEnquiry(event,"book")} aria-controls="enquiry">{t(["Book a call","Programează o discuție"])}<Icon name="arrow"/></a>
       </Lead>
       <Photo artwork="contact" alt={t(["A business video meeting on a laptop in a softly lit office.","O întâlnire video de business pe laptop, într-un birou iluminat discret."])}/>
     </div>
-    <section className={styles.closing}><Icon name="mail"/><div><h2>{t(["Prefer to send a message?","Preferi să trimiți un mesaj?"])}</h2>
+    <section className={`${styles.closing} ${styles.messageStrip}`}><Icon name="mail"/><div><h2>{t(["Prefer to send a message?","Preferi să trimiți un mesaj?"])}</h2>
       <p>{t(["Share a few details so we can have a useful conversation.","Spune-ne câteva detalii ca să avem o discuție utilă."])}</p></div>
-      <a className={styles.secondary} href="#message" onClick={()=>setBooking(false)}>{t(["Send a message","Trimite un mesaj"])}<Icon name="arrow"/></a>
+      <a className={styles.secondary} href="#message" onClick={event=>openEnquiry(event,"message")} aria-controls="enquiry">{t(["Send a message","Trimite un mesaj"])}<Icon name="arrow"/></a>
     </section>
-    <section className={styles.contactFormSection} id="message">
-      <div id="book"><h2>{t(booking ? ["Request a 20-minute call","Solicită o discuție de 20 de minute"] : ["Tell us what you’re working on","Spune-ne la ce lucrezi"])}</h2>
+    <section className={styles.contactFormSection} id="enquiry" hidden={!intent}>
+      <div id="message"><div id="book"><h2 id="enquiry-heading" tabIndex={-1}>{t(intent === "book" ? ["Request a 20-minute call","Solicită o discuție de 20 de minute"] : ["Tell us what you’re working on","Spune-ne la ce lucrezi"])}</h2>
         <p>{t(["For a call, include a time zone and two convenient time windows. We’ll confirm a slot by email.","Pentru o discuție, include fusul orar și două intervale convenabile. Confirmăm ora prin email."])}</p>
         <a href="mailto:hello@alvorem.ro">hello@alvorem.ro</a>
-      </div>
+      </div></div>
       <ContactForm locale={locale} service={service} commercial={commercial} />
     </section>
   </article>;

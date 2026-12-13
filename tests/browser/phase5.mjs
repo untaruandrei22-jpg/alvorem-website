@@ -8,12 +8,12 @@ const engine = process.env.ALVOREM_ENGINE || "chromium";
 const executablePath = process.env.ALVOREM_BROWSER;
 const base = new URL(process.env.ALVOREM_PREVIEW_URL || "http://127.0.0.1:3360");
 assert.ok(base.hostname === "127.0.0.1" || base.hostname.endsWith(".vercel.app"), "Review environment only");
-const out = process.env.ALVOREM_EVIDENCE || "../work/qa/phase50/browser";
+const out = process.env.ALVOREM_EVIDENCE || "../work/qa/phase51/browser";
 await mkdir(out, { recursive: true });
 const browser = await {chromium,firefox,webkit}[engine].launch({executablePath:executablePath||undefined,args:engine==="chromium"?["--no-sandbox","--disable-dev-shm-usage"]:[]});
 const pages = { home: "", solutions: "/solutions", showroom:"/showroom", about:"/about", contact:"/contact" };
 const demoIds = ["executive","procurement","migration","monitoring","matching","finance","distribution"];
-const sizes = { desktop:{width:1440,height:1000}, tablet:{width:820,height:1180}, mobile:{width:390,height:844} };
+const sizes = { desktop:{width:1600,height:1000}, tablet:{width:820,height:1180}, mobile:{width:390,height:844} };
 const report={renderer:engine,version:browser.version(),origin:base.origin,visuals:[],functional:[],accessibility:[],performance:[],errors:[]};
 const path=(route,lang)=>lang==="ro"?"/ro"+route:route||"/";
 const visit=(page,route,lang="en")=>page.goto(new URL(path(route,lang),base).href,{waitUntil:"load",timeout:25000});
@@ -116,6 +116,17 @@ async function functional() {
 
     await visit(page,pages.showroom,lang);
     assert.equal(await page.locator("[data-phase5-demo]").count(),6);
+    const bridge=page.locator('[data-exhibit-chart="bridge"]');
+    assert.match(await bridge.innerText(),/CRN-108/);
+    assert.match(await bridge.innerText(),/INV-105/);
+    const chart=page.getByRole("group",{name:/Analytical view|Vedere analitică/});
+    await chart.getByRole("button").nth(1).press("Space");
+    const categories=page.locator('[data-exhibit-chart="categories"]');
+    assert.equal(await categories.locator("dt").count(),3);
+    const categoryMargins=(await categories.locator("strong").allTextContents()).map(text=>Number(text.replace(/\D/g,"")));
+    assert.equal(categoryMargins.reduce((sum,value)=>sum+value),108500);
+    await chart.getByRole("button").first().press("Space");
+    await bridge.waitFor();
     await page.getByRole("group",{name:/Filter demonstrations|Filtrează demonstrațiile/}).getByRole("button").nth(2).press("Space");
     assert.equal(await page.locator("[data-phase5-demo]").count(),2);
     assert.match(await page.locator("[data-phase5-page] [role=status]").innerText(),/2/);
@@ -140,6 +151,14 @@ async function functional() {
     }
 
     await visit(page,"/contact",lang);
+    assert.equal(await page.locator("main form").isVisible(),false);
+    await page.locator('main a[href="#message"]').press("Enter");
+    await page.locator("#enquiry-heading").waitFor();
+    await page.waitForFunction(()=>document.activeElement?.id==="enquiry-heading");
+    await visit(page,"/contact#book",lang);
+    await page.locator("#enquiry-heading").waitFor();
+    assert.match(await page.locator("#book h2").innerText(),/20/);
+    await visit(page,"/contact",lang);
     await page.locator('main a[href="#book"]').click();
     await page.waitForFunction(()=>window.location.hash==="#book");
     assert.match(await page.locator("#book h2").innerText(),/20/);
@@ -148,7 +167,7 @@ async function functional() {
     assert.equal(await form.locator('[name="name"]').evaluate(e=>e.validity.valueMissing),true);
     if(lang==="en" && theme==="light") {
       await form.locator('[name="name"]').fill("Fictional Example");
-      await form.locator('[name="email"]').fill("phase50@example.com");
+      await form.locator('[name="email"]').fill("phase51@example.com");
       await form.locator('[name="description"]').fill("Synthetic ALVOREM preview verification. Time zone CET and preferred windows are fictional.");
       const submission=page.waitForResponse(r=>r.request().method()==="POST"&&r.url().endsWith("/api/showroom-contact"));
       await form.getByRole("button",{name:/Test enquiry|Testează solicitarea/i}).click();
@@ -159,7 +178,7 @@ async function functional() {
     }
     assert.equal((await visit(page,"/privacy",lang)).status(),200);
     assert.equal((await visit(page,"/legal",lang)).status(),200);
-    report.functional.push({lang,theme,checks:["5 mobile nav links and keyboard focus","language/theme persistence","reduced motion","home transformation control","five solution details","showroom category filter","all seven demo filters and outputs","call intent","form validation","privacy/legal links"]});
+    report.functional.push({lang,theme,checks:["5 mobile nav links and keyboard focus","language/theme persistence","reduced motion","home transformation control","five solution details","showroom category filter","exhibit bridge and category totals","all seven demo filters and outputs","call and message intent / direct anchor / focus","form validation","privacy/legal links"]});
     console.log("FUNCTIONAL",lang,theme);
     await context.close();
   }

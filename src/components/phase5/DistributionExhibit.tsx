@@ -50,7 +50,7 @@ export function DistributionExhibit({ locale }: { locale: Locale }) {
       <div><dt>{t(["Residual vs. finance", "Diferență față de financiar"])}</dt><dd>{money(sample.residual)}</dd></div>
     </dl>
     <div className={styles.chartHeader}>
-      <h4>{title} <span>· {view === "bridge" ? t([`axis from ${money(floor)}`, `axă de la ${money(floor)}`]) : "RON"}</span></h4>
+      <h4 aria-live="polite" aria-atomic="true">{title} <span>· {view === "bridge" ? t([`axis from ${money(floor)}`, `axă de la ${money(floor)}`]) : "RON"}</span></h4>
       <div className={styles.chartSwitch} role="group" aria-label={t(["Analytical view", "Vedere analitică"])}>
         <span aria-hidden="true" data-chart-choice={view} />
         <button type="button" aria-pressed={view === "bridge"} onClick={() => setView("bridge")}>{t(["Bridge", "Punte"])}</button>

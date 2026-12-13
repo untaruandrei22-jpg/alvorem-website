@@ -130,10 +130,11 @@ export function Phase5Showroom({ locale }: { locale: Locale }) {
     <section className={styles.exhibition}>
       <div className={styles.galleryHead}><h2>{t(["Explore the showroom","Explorează showroom-ul"])}</h2>
         <div className={styles.filters} role="group" aria-label={t(["Filter demonstrations","Filtrează demonstrațiile"])}>
-          {filterNames.map(item=><button type="button" key={item.id} onClick={()=>setFilter(item.id)} aria-pressed={item.id===filter}>{t(item.title)}</button>)}
+          {filterNames.map(item=><button type="button" key={item.id} onClick={()=>setFilter(item.id)} aria-pressed={item.id===filter} aria-controls="showroom-exhibits">{t(item.title)}</button>)}
         </div>
       </div>
-      <ul className={styles.exhibitList} key={filter}>
+      <p className={styles.filterStatus} role="status" aria-atomic="true">{t([`Showing ${visible.length} of ${exhibits.length} additional functional demos`, `Afișăm ${visible.length} din ${exhibits.length} demo-uri funcționale suplimentare`])}</p>
+      <ul className={styles.exhibitList} id="showroom-exhibits">
         {visible.map(({id,name})=><li key={id} data-phase5-demo={id}>
           <Link href={`/showroom/${id}`} className={styles.exhibitCard}>
             <div className={styles.miniPreview} aria-hidden="true"><ProjectPreview project={id} locale={locale} compact/></div>
@@ -145,7 +146,6 @@ export function Phase5Showroom({ locale }: { locale: Locale }) {
         {filter !== "analytics" && <details><summary>{t(["AI Business Assistant","Asistent AI pentru business"])} <small>{t(["Concept","Concept"])}</small></summary><p>{t(["An illustrative assistant could explain a variance using a controlled set of documents. Validation and human review would be agreed for each use case.","Un asistent ar putea explica o abatere pe baza unor documente controlate. Validarea și verificarea umană s-ar stabili pentru fiecare caz."])}</p></details>}
         {filter !== "automation" && <details><summary>{t(["Inventory & Stock","Inventar și stocuri"])} <small>{t(["Concept","Concept"])}</small></summary><p>{t(["An illustrative stock review would compare expected demand, on-hand inventory and supplier lead times.","O analiză ilustrativă ar compara cererea estimată, stocul disponibil și termenele de livrare ale furnizorilor."])}</p></details>}
       </div>}
-      <p className={styles.visuallyHidden} role="status">{t([`${visible.length} functional examples`,`${visible.length} exemple funcționale`])}</p>
     </section>
     <Closing locale={locale} heading={["Your business. Your challenges. Let’s build together.","Afacerea ta, provocările tale. Construim împreună."]} copy={["Discuss what a practical example could look like for your team.","Discutăm cum ar arăta un exemplu util pentru echipa ta."]}/>
   </article>;
@@ -183,7 +183,11 @@ export function Phase5Contact({ locale, service, commercial }: { locale: Locale;
     };
     readIntent();
     window.addEventListener("hashchange", readIntent);
-    return () => window.removeEventListener("hashchange", readIntent);
+    window.addEventListener("popstate", readIntent);
+    return () => {
+      window.removeEventListener("hashchange", readIntent);
+      window.removeEventListener("popstate", readIntent);
+    };
   }, []);
   useEffect(() => {
     if (!intent) return;
@@ -220,7 +224,7 @@ export function Phase5Contact({ locale, service, commercial }: { locale: Locale;
         document.getElementById(intent === "book" ? "open-call" : "open-message")?.focus();
       }}><Icon name="close"/>{t(["Close enquiry","Închide solicitarea"])}</button>
       <div id="message"><div id="book"><h2 id="enquiry-heading" tabIndex={-1}>{t(intent === "book" ? ["Request a 20-minute call","Solicită o discuție de 20 de minute"] : ["Tell us what you’re working on","Spune-ne la ce lucrezi"])}</h2>
-        <p>{t(["For a call, include a time zone and two convenient time windows. We’ll confirm a slot by email.","Pentru o discuție, include fusul orar și două intervale convenabile. Confirmăm ora prin email."])}</p>
+        <p>{t(intent === "book" ? ["For a call, include a time zone and two convenient time windows. We’ll confirm a slot by email.","Pentru o discuție, include fusul orar și două intervale convenabile. Confirmăm ora prin email."] : ["Tell us a little about your project and the outcome you need. We’ll reply by email.","Spune-ne câteva detalii despre proiect și rezultatul dorit. Îți răspundem prin email."])}</p>
         <a href="mailto:hello@alvorem.ro">hello@alvorem.ro</a>
       </div></div>
       <ContactForm locale={locale} service={service} commercial={commercial} />

@@ -211,6 +211,11 @@
   .commitment { grid-template-columns:minmax(0,.46fr) minmax(0,1fr); }
   .commitment > a:last-child { grid-column:2; justify-self:start; }
 }
+@media (761px <= width <= 1010px) {
+  .hero:not(.showroomHero) { grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr); }
+  .page .hero h1 { font-size: clamp(2.35rem, 4.8vw, 3.4rem); max-width: none; }
+  .hero .leadCopy { max-width: 35ch; }
+}
 @media (max-width: 760px) {
   .page, .footerInner, .siteHeader > div { width: min(100% - 2rem, 1370px); }
   .page { padding-top:1.65rem; }

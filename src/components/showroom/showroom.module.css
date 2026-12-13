@@ -665,3 +665,40 @@
   .themeSegments span { transition: translate 180ms ease-out; }
   .themeSegments button, .language button { transition: color 170ms ease, background-color 170ms ease; }
 }
+
+/* Phase 5.3.1 — mobile header: explicit icon geometry for Safari/WebKit. */
+.themeControl > svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  min-width: 0;
+  max-width: 100%;
+  pointer-events: none;
+}
+@media (max-width: 520px) {
+  .headerInside { gap: .5rem; min-height: 64px; }
+  .headerInside > a { flex: 0 1 auto; min-width: 0; }
+  .headerInside > a img { max-width: 100%; }
+  .headerTools { flex: 0 0 auto; gap: .375rem; }
+  .themeControl {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    overflow: hidden;
+  }
+  .themeControl select { font-size: 16px; }
+  .language { flex: 0 0 auto; height: 44px; align-items: center; padding: 2px; }
+  .header .language button { min-width: 32px; min-height: 38px; padding-inline: .35rem; }
+  .menuButton { flex: 0 0 auto; height: 44px; border-radius: 999px; padding-inline: .7rem; }
+}
+@media (max-width: 400px) {
+  .menuButton { width: 44px; padding: 0; }
+  .menuButton span { display: none; }
+}
+@media (max-width: 340px) {
+  .headerTools { gap: .25rem; }
+  .headerInside { gap: .35rem; }
+  .header .language button { min-width: 29px; padding-inline: .25rem; }
+}

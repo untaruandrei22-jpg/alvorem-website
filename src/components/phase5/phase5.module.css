@@ -1019,3 +1019,22 @@
   .flowSteps button, .flowSteps button > span, .stepMark { transition: background-color 180ms ease, border-color 180ms ease; }
   .solutionCard, .exhibitCard { transition: border-color 180ms ease, box-shadow 210ms ease, background-color 180ms ease; }
 }
+
+/* Phase 5.4 — production readiness, no artwork or palette changes. */
+.filterStatus { color: var(--alv-muted); font-size: .79rem; line-height: 1.4; margin: 0 0 .45rem; font-variant-numeric: tabular-nums; }
+.filters button:focus-visible, .chartSwitch button:focus-visible { outline: 2px solid var(--alv-accent-ink); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .filters button, .chartSwitch button { min-height: 44px; }
+  .metrics > div, .metrics > div + div { min-width: 0; overflow-wrap: anywhere; }
+  .metrics dd { line-height: 1.28; }
+  .bridge dt, .bridge dd { overflow-wrap: anywhere; }
+  .chartHeader { flex-wrap: wrap; row-gap: .45rem; }
+  .contactFormSection :is(input,textarea,select) { font-size: 16px; max-width: 100%; }
+  .closeEnquiry { min-height: 44px; }
+}
+@media (max-width: 360px) {
+  .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .metrics > div:last-child { grid-column: 1 / -1; }
+  .categories > div { grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: .35rem; }
+  .categories dd { grid-template-columns: minmax(0,1fr) auto; gap: .3rem; }
+}

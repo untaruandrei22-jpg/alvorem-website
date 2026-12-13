@@ -1073,3 +1073,11 @@
   .distributionPreview .metrics dd { font-size: clamp(.88rem,3.8vw,1.15rem); }
   .distributionPreview .bridge svg { height: 90px; }
 }
+
+/* Phase 5.4.2 — CEO-approved contact photography; preserve the full image and embedded branding. */
+.page .contactHero .photo[data-artwork="contact"] {
+  aspect-ratio: 1671 / 941;
+  mask-image: none;
+  max-height: none;
+}
+.page .contactHero .photo[data-artwork="contact"] img { object-fit: contain; object-position: center; }

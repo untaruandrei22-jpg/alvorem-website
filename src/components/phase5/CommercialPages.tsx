@@ -211,7 +211,7 @@ export function Phase5Contact({ locale, service, commercial }: { locale: Locale;
         <a id="open-call" className={styles.primary} href="#book" onClick={event=>openEnquiry(event,"book")} aria-controls="enquiry" aria-expanded={intent === "book"}>{t(["Book a call","Programează o discuție"])}<Icon name="arrow"/></a>
         <p className={styles.contactAside}>{t(["Have a business challenge in mind? Bring one example to the call.","Ai o provocare de business în minte? Adu un exemplu în discuție."])}</p>
       </Lead>
-      <Photo artwork="contact" alt={t(["A business video meeting on a laptop in a softly lit office.","O întâlnire video de business pe laptop, într-un birou iluminat discret."])}/>
+      <Photo artwork="contact" alt={t(["Illustrative ALVOREM workspace with a branded coffee cup, notebook and laptop, and a softly blurred business meeting in the background.","Imagine ilustrativă a unui spațiu de lucru ALVOREM, cu o ceașcă de cafea, agendă și laptop, și o întâlnire de business discret estompată în fundal."])}/>
     </div>
     <section className={`${styles.closing} ${styles.messageStrip}`}><Icon name="mail"/><div><h2>{t(["Prefer to send a message?","Preferi să trimiți un mesaj?"])}</h2>
       <p>{t(["Share a few details so we can have a useful conversation.","Spune-ne câteva detalii ca să avem o discuție utilă."])}</p></div>

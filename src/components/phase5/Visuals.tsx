@@ -37,8 +37,7 @@ export function Photo({ artwork, alt, className }: { artwork: "contact" | "appro
   return <div className={`${styles.photo} ${className ?? ""}`} data-artwork={artwork}>
     {/* Local, authored responsive candidates share the same crop and require no image proxy. */}
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img alt={alt} src={`/brand/phase5/${artwork}-960.webp`} srcSet={[480,960,1536].map(width=>`/brand/phase5/${artwork}-${width}.webp ${width}w`).join(", ")} sizes={artwork === "contact" || artwork === "approach" ? "(max-width: 760px) 95vw, 58vw" : "(max-width: 760px) 95vw, 36vw"} width={1536} height={1024} loading={artwork === "commitment" ? "lazy" : "eager"} fetchPriority={artwork === "commitment" ? "low" : "high"} />
-    {artwork === "contact" && <span className={styles.screenBrand} aria-hidden="true"><Phase5Mark />ALVOREM</span>}
+    <img alt={alt} src={`/brand/phase5/${artwork}-960.webp`} srcSet={[480,960,1536].map(width=>`/brand/phase5/${artwork}-${width}.webp ${width}w`).join(", ")} sizes={artwork === "contact" || artwork === "approach" ? "(max-width: 760px) 95vw, 58vw" : "(max-width: 760px) 95vw, 36vw"} width={1536} height={artwork === "contact" ? 865 : 1024} loading={artwork === "commitment" ? "lazy" : "eager"} fetchPriority={artwork === "commitment" ? "low" : "high"} />
   </div>;
 }
 

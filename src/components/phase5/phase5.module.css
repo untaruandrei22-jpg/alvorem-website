@@ -1038,3 +1038,38 @@
   .categories > div { grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: .35rem; }
   .categories dd { grid-template-columns: minmax(0,1fr) auto; gap: .3rem; }
 }
+
+/* Phase 5.4.1 — showroom exhibit and thumbnail presentation only. */
+.distributionPreview {
+  border-radius: .85rem;
+  border-color: var(--alv-panel-edge);
+  background: var(--alv-surface);
+  box-shadow: 0 14px 35px -29px var(--alv-ink);
+}
+.distributionPreview .previewHeader h3 { font-size: clamp(1rem,1.25vw,1.2rem); font-weight: 650; }
+.distributionPreview .metrics { gap: .45rem; }
+.distributionPreview .metrics > div {
+  padding: .55rem .6rem;
+  border-radius: .58rem;
+  background: var(--alv-base);
+}
+.distributionPreview .metrics > [data-key-figure] {
+  border-color: var(--alv-accent-edge);
+  background: var(--alv-selected);
+}
+.distributionPreview .metrics dd { font-family: system-ui,sans-serif; font-size: clamp(.9rem,1.35vw,1.25rem); letter-spacing: -.04em; font-weight: 620; }
+.distributionPreview .chartHeader { margin-block: .6rem .45rem; }
+.distributionPreview .chartSwitch { border-radius: 999px; }
+.distributionPreview .bridge svg { height: clamp(78px,7vw,112px); }
+.distributionPreview .bridge dl { margin-top: .5rem; }
+.distributionPreview .bridge dd { font-variant-numeric: tabular-nums; }
+.distributionPreview .categories { min-height: 132px; }
+.distributionPreview .categories dd span { height: .55rem; }
+.distributionPreview .categories dd i { background: var(--alv-chart-primary,var(--ink-edge)); }
+.exhibitCard .miniPreview { padding: .48rem; background: var(--alv-base); border-radius: .55rem; }
+.exhibitCard .miniPreview svg { width: 100%; height: auto; }
+@media (max-width: 760px) {
+  .distributionPreview .metrics > div { padding: .48rem .35rem; }
+  .distributionPreview .metrics dd { font-size: clamp(.88rem,3.8vw,1.15rem); }
+  .distributionPreview .bridge svg { height: 90px; }
+}

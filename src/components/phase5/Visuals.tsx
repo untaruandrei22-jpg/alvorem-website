@@ -56,10 +56,10 @@ export function FlowVisual({ mode, locale }: { mode: "home" | "solutions"; local
   return <figure className={styles.flow} data-flow={mode} data-stage={active ?? "all"}>
     <div className={styles.flowFrame} role="img" aria-label={label(mode === "home" ? ["Source documents and tangled streams pass through a reconciliation frame into clear reporting panels.","Documentele și fluxurile dispersate traversează o zonă de reconciliere și ajung în panouri de raportare."] : ["Irregular data flows resolve into aligned parallel streams.","Fluxuri de date neregulate se ordonează în trasee paralele."])}>
       <div className={styles.flowArtwork} />
-      {mode === "home" && active !== null && <span key={active} className={styles.progressLight} aria-hidden="true" />}
+      {mode === "home" && <span className={styles.progressLight} aria-hidden="true" />}
     </div>
     {mode === "home" && <figcaption className={styles.flowSteps} aria-label={label(["Data transformation stages","Etapele transformării datelor"])}>
-      {phases.map((step,index)=><button type="button" key={step[0]} aria-pressed={active === index} onClick={()=>setActive(active === index ? null : index)}>{label(step)}</button>)}
+      {phases.map((step,index)=><button type="button" key={step[0]} aria-pressed={active === index} onClick={()=>setActive(active === index ? null : index)}><span aria-hidden="true">0{index + 1}</span>{label(step)}</button>)}
       <p className={styles.flowCaption} aria-live="polite">{active === null ? "" : label(stages[active])}</p>
     </figcaption>}
   </figure>;

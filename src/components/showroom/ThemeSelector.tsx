@@ -53,19 +53,35 @@ export function ThemeSelector({ locale }: { locale: Locale }) {
     window.dispatchEvent(new Event(themeChanged));
   }
 
+  const icons = {
+    light: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></>,
+    dark: <path d="M20.9 14.4a9 9 0 0 1-11.3-11.3 9 9 0 1 0 11.3 11.3Z" />,
+    system: <path d="M4 5h16v11H4zM9 20h6m-3-4v4" />,
+  };
+  const icon = (value: ThemePreference) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {icons[value]}
+    </svg>
+  );
+
   return (
-    <div className={style.themeControl}>
-      <svg className={style.themeSun} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-      </svg>
-      <svg className={style.themeMoon} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M20.9 14.4a9 9 0 0 1-11.3-11.3 9 9 0 1 0 11.3 11.3Z" />
-      </svg>
-      <select aria-label={copy.label} title={copy.label} value={preference ?? "system"} disabled={preference === null}
-        onChange={(event) => choose(event.currentTarget.value)} data-theme-select>
-        {themePreferences.map(value => <option key={value} value={value}>{copy[value]}</option>)}
-      </select>
-    </div>
+    <>
+      <div className={style.themeControl}>
+        {icon(preference ?? "system")}
+        <select aria-label={copy.label} title={copy.label} value={preference ?? "system"} disabled={preference === null}
+          onChange={(event) => choose(event.currentTarget.value)} data-theme-select>
+          {themePreferences.map(value => <option key={value} value={value}>{copy[value]}</option>)}
+        </select>
+      </div>
+      <div className={style.themeSegments} role="group" aria-label={copy.label} data-theme-segments>
+        <span aria-hidden="true" data-choice={preference ?? "system"} />
+        {(["light", "dark", "system"] as const).map(value => (
+          <button type="button" key={value} aria-label={copy[value]} title={copy[value]} aria-pressed={(preference ?? "system") === value}
+            disabled={preference === null} onClick={() => choose(value)}>
+            {icon(value)}
+          </button>
+        ))}
+      </div>
+    </>
   );
 }

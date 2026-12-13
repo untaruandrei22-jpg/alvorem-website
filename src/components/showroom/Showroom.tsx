@@ -3,7 +3,7 @@
 import Link from "./ShowroomLink";
 import { tagline } from "@/components/business/copy";
 import { Phase5Contact, Phase5Showroom } from "@/components/phase5/CommercialPages";
-import { Icon, Phase5Mark } from "@/components/phase5/Visuals";
+import { Icon } from "@/components/phase5/Visuals";
 import { solutions, talk } from "@/components/phase5/copy";
 import phase5 from "@/components/phase5/phase5.module.css";
 import { useEffect, useRef, useState } from "react";
@@ -23,7 +23,11 @@ const primaryPages = navigation.filter(item => !["industries", "audit", "partner
 
 function Brand({ home }: { home: string }) {
   return <Link className={phase5.brand} href="/" aria-label={`ALVOREM · ${home}`}>
-    <Phase5Mark /> <span>ALVOREM</span>
+    {/* Approved outlines remain crisp at all pixel densities. */}
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img alt="" width="210" height="38" src="/brand/phase5/wordmark-light.svg" />
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img alt="" width="210" height="38" src="/brand/phase5/wordmark-dark.svg" />
   </Link>;
 }
 

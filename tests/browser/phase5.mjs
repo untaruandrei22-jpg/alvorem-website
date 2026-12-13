@@ -8,7 +8,7 @@ const engine = process.env.ALVOREM_ENGINE || "chromium";
 const executablePath = process.env.ALVOREM_BROWSER;
 const base = new URL(process.env.ALVOREM_PREVIEW_URL || "http://127.0.0.1:3360");
 assert.ok(base.hostname === "127.0.0.1" || base.hostname.endsWith(".vercel.app"), "Review environment only");
-const out = process.env.ALVOREM_EVIDENCE || "../work/qa/phase51/browser";
+const out = process.env.ALVOREM_EVIDENCE || "../work/qa/phase52/browser";
 await mkdir(out, { recursive: true });
 const browser = await {chromium,firefox,webkit}[engine].launch({executablePath:executablePath||undefined,args:engine==="chromium"?["--no-sandbox","--disable-dev-shm-usage"]:[]});
 const pages = { home: "", solutions: "/solutions", showroom:"/showroom", about:"/about", contact:"/contact" };
@@ -155,6 +155,9 @@ async function functional() {
     await page.locator('main a[href="#message"]').press("Enter");
     await page.locator("#enquiry-heading").waitFor();
     await page.waitForFunction(()=>document.activeElement?.id==="enquiry-heading");
+    await page.getByRole("button",{name:/^Close enquiry|^Închide solicitarea/}).press("Space");
+    await page.waitForFunction(()=>document.activeElement?.id==="open-message" && window.location.hash==="");
+    assert.equal(await page.locator("main form").isVisible(),false);
     await visit(page,"/contact#book",lang);
     await page.locator("#enquiry-heading").waitFor();
     assert.match(await page.locator("#book h2").innerText(),/20/);
@@ -167,7 +170,7 @@ async function functional() {
     assert.equal(await form.locator('[name="name"]').evaluate(e=>e.validity.valueMissing),true);
     if(lang==="en" && theme==="light") {
       await form.locator('[name="name"]').fill("Fictional Example");
-      await form.locator('[name="email"]').fill("phase51@example.com");
+      await form.locator('[name="email"]').fill("phase52@example.com");
       await form.locator('[name="description"]').fill("Synthetic ALVOREM preview verification. Time zone CET and preferred windows are fictional.");
       const submission=page.waitForResponse(r=>r.request().method()==="POST"&&r.url().endsWith("/api/showroom-contact"));
       await form.getByRole("button",{name:/Test enquiry|Testează solicitarea/i}).click();
@@ -178,7 +181,16 @@ async function functional() {
     }
     assert.equal((await visit(page,"/privacy",lang)).status(),200);
     assert.equal((await visit(page,"/legal",lang)).status(),200);
-    report.functional.push({lang,theme,checks:["5 mobile nav links and keyboard focus","language/theme persistence","reduced motion","home transformation control","five solution details","showroom category filter","exhibit bridge and category totals","all seven demo filters and outputs","call and message intent / direct anchor / focus","form validation","privacy/legal links"]});
+    await page.setViewportSize({width:1600,height:1000});
+    await visit(page,"",lang);
+    const segments=page.locator("[data-theme-segments]");
+    await segments.getByRole("button",{name:lang==="ro"?"Întunecată":"Dark",exact:true}).press("Space");
+    assert.equal(await page.locator("html").getAttribute("data-theme"),"dark");
+    await segments.getByRole("button",{name:lang==="ro"?"Luminoasă":"Light",exact:true}).press("Space");
+    assert.equal(await page.locator("html").getAttribute("data-theme"),"light");
+    await segments.getByRole("button",{name:lang==="ro"?"Sistem":"System",exact:true}).press("Space");
+    assert.equal(await page.locator("html").getAttribute("data-theme"),theme);
+    report.functional.push({lang,theme,checks:["5 mobile nav links and keyboard focus","language/theme persistence","reduced motion","home transformation control","five solution details","showroom category filter","exhibit bridge and category totals","all seven demo filters and outputs","call and message intent / direct anchor / focus / close","three desktop theme segments","form validation","privacy/legal links"]});
     console.log("FUNCTIONAL",lang,theme);
     await context.close();
   }

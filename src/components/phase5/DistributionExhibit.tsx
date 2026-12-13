@@ -46,12 +46,13 @@ export function DistributionExhibit({ locale }: { locale: Locale }) {
     </header>
     <dl className={styles.metrics}>
       <div><dt>{t(["Reported margin", "Marjă raportată"])}</dt><dd>{money(sample.reported)}</dd></div>
-      <div><dt>{t(["Reconciled margin", "Marjă reconciliată"])}</dt><dd>{money(sample.reconciled)}</dd></div>
+      <div data-key-figure><dt>{t(["Reconciled margin", "Marjă reconciliată"])}</dt><dd>{money(sample.reconciled)}</dd></div>
       <div><dt>{t(["Residual vs. finance", "Diferență față de financiar"])}</dt><dd>{money(sample.residual)}</dd></div>
     </dl>
     <div className={styles.chartHeader}>
       <h4>{title} <span>· {view === "bridge" ? t([`axis from ${money(floor)}`, `axă de la ${money(floor)}`]) : "RON"}</span></h4>
       <div className={styles.chartSwitch} role="group" aria-label={t(["Analytical view", "Vedere analitică"])}>
+        <span aria-hidden="true" data-chart-choice={view} />
         <button type="button" aria-pressed={view === "bridge"} onClick={() => setView("bridge")}>{t(["Bridge", "Punte"])}</button>
         <button type="button" aria-pressed={view === "categories"} onClick={() => setView("categories")}>{t(["Categories", "Categorii"])}</button>
       </div>
@@ -64,7 +65,7 @@ export function DistributionExhibit({ locale }: { locale: Locale }) {
           <rect x={100*i+24} y={92-height(Math.max(start,end))} width="52" height={Math.abs(height(end)-height(start))} rx="2.5" className={i === 0 || i === bridge.length - 1 ? styles.totalBar : styles.adjustmentBar}/>
         </g>)}
       </svg>
-      <dl>{bridge.map(({label,value})=><div key={label}><dt>{label}</dt><dd>{value < 0 && "−"}{number.format(Math.abs(value))}</dd></div>)}</dl>
+      <dl>{bridge.map(({label,value})=><div key={label} data-adjustment={value < 0 || undefined}><dt>{label}</dt><dd>{value < 0 && "−"}{number.format(Math.abs(value))}</dd></div>)}</dl>
     </div> : <dl data-exhibit-chart="categories" className={styles.categories}>
       {sample.categories.map(({ name, margin }) => <div key={name}>
         <dt>{locale === "ro" ? name : categories[name as keyof typeof categories] ?? name}</dt>

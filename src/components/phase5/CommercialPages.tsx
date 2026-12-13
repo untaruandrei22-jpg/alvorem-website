@@ -34,7 +34,7 @@ function Process({ locale, compact = false }: { locale: Locale; compact?: boolea
   const t = localize(locale);
   return <section className={`${styles.process} ${compact ? styles.processCompact : ""}`}>
     <h2>{t(compact ? ["How we work","Cum lucrăm"] : ["A clear, collaborative process.","Un proces clar, construit împreună."])}</h2>
-    <ol>{processStages.map(item=><li key={item.title[0]}><Icon name={item.icon}/><div><h3>{t(item.title)}</h3><p>{t(item.description)}</p></div></li>)}</ol>
+    <ol>{processStages.map((item,index)=><li key={item.title[0]}><span className={styles.stepMark} aria-hidden="true"><Icon name={item.icon}/><span>0{index+1}</span></span><div><h3>{t(item.title)}</h3><p>{t(item.description)}</p></div></li>)}</ol>
   </section>;
 }
 
@@ -70,13 +70,13 @@ export function Phase5Solutions({ locale }: { locale: Locale }) {
   const t = localize(locale);
   return <article className={styles.page} data-phase5-page="solutions">
     <div className={`${styles.hero} ${styles.solutionsHero}`}>
-      <Lead label={t(["Solutions","Soluții"])} heading={t(["Your challenges.\nOur expertise.","Provocările tale. Expertiza noastră."])} accent={t(["Shared progress.","Progres împreună."])}
+      <Lead label={t(["Solutions","Soluții"])} heading={t(["Your challenges.\nOur expertise.","Provocările tale.\nExpertiza noastră."])} accent={t(["Shared progress.","Progres împreună."])}
         copy={t(["We start with a business problem and build a solution your team can use and verify.","Pornim de la o problemă de business și construim o soluție pe care echipa o poate folosi și verifica."])}>
         <div className={styles.actions}><CTA href={primary}>{t(["Discuss your needs","Discută despre ce ai nevoie"])}</CTA><CTA href="/showroom" secondary>{t(["See solutions in action","Vezi soluțiile în acțiune"])}</CTA></div>
       </Lead>
       <FlowVisual mode="solutions" locale={locale}/>
     </div>
-    <div className={styles.solutionCards}>{solutions.map(item=><section className={styles.solutionCard} id={item.id} key={item.id}>
+    <div className={styles.solutionCards}>{solutions.map(item=><section className={styles.solutionCard} id={item.id} key={item.id} data-solution={item.id}>
       <div><Icon name={item.icon} /><h2>{t(item.title)}</h2></div>
       <p>{t(item.summary)}</p>
       <details>
@@ -155,7 +155,7 @@ export function Phase5About({ locale }: { locale: Locale }) {
   const t = localize(locale);
   return <article className={styles.page} data-phase5-page="about">
     <div className={`${styles.hero} ${styles.aboutHero}`}>
-      <Lead label={t(["Our approach","Abordarea noastră"])} heading={t(["A structured path from challenge","Un parcurs clar de la provocare"])} accent={t(["to lasting impact.","la impact durabil."])}
+      <Lead label={t(["Our approach","Abordarea noastră"])} heading={t(["A structured path\nfrom challenge","Un parcurs clar\nde la provocare"])} accent={t(["to lasting impact.","la impact durabil."])}
         copy={t(["We combine business understanding and technical expertise to build practical solutions people can trust.","Combinăm înțelegerea afacerii și expertiza tehnică pentru a construi soluții practice, în care oamenii pot avea încredere."])}>
         <CTA href={primary}>{t(talk)}</CTA>
       </Lead>
@@ -204,15 +204,21 @@ export function Phase5Contact({ locale, service, commercial }: { locale: Locale;
     <div className={`${styles.hero} ${styles.contactHero}`}>
       <Lead label={t(["Contact","Contact"])} heading={t(["Let’s build","Construim"])} accent={t(["what’s next.","ce urmează."])}
         copy={t(["A focused conversation about your goals, challenges and opportunities.","O discuție clară despre obiectivele, provocările și oportunitățile tale."])}>
-        <a className={styles.primary} href="#book" onClick={event=>openEnquiry(event,"book")} aria-controls="enquiry">{t(["Book a call","Programează o discuție"])}<Icon name="arrow"/></a>
+        <a id="open-call" className={styles.primary} href="#book" onClick={event=>openEnquiry(event,"book")} aria-controls="enquiry" aria-expanded={intent === "book"}>{t(["Book a call","Programează o discuție"])}<Icon name="arrow"/></a>
+        <p className={styles.contactAside}>{t(["Have a business challenge in mind? Bring one example to the call.","Ai o provocare de business în minte? Adu un exemplu în discuție."])}</p>
       </Lead>
       <Photo artwork="contact" alt={t(["A business video meeting on a laptop in a softly lit office.","O întâlnire video de business pe laptop, într-un birou iluminat discret."])}/>
     </div>
     <section className={`${styles.closing} ${styles.messageStrip}`}><Icon name="mail"/><div><h2>{t(["Prefer to send a message?","Preferi să trimiți un mesaj?"])}</h2>
       <p>{t(["Share a few details so we can have a useful conversation.","Spune-ne câteva detalii ca să avem o discuție utilă."])}</p></div>
-      <a className={styles.secondary} href="#message" onClick={event=>openEnquiry(event,"message")} aria-controls="enquiry">{t(["Send a message","Trimite un mesaj"])}<Icon name="arrow"/></a>
+      <a id="open-message" className={styles.secondary} href="#message" onClick={event=>openEnquiry(event,"message")} aria-controls="enquiry" aria-expanded={intent === "message"}>{t(["Send a message","Trimite un mesaj"])}<Icon name="arrow"/></a>
     </section>
     <section className={styles.contactFormSection} id="enquiry" hidden={!intent}>
+      <button type="button" className={styles.closeEnquiry} onClick={() => {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        setIntent(null);
+        document.getElementById(intent === "book" ? "open-call" : "open-message")?.focus();
+      }}><Icon name="close"/>{t(["Close enquiry","Închide solicitarea"])}</button>
       <div id="message"><div id="book"><h2 id="enquiry-heading" tabIndex={-1}>{t(intent === "book" ? ["Request a 20-minute call","Solicită o discuție de 20 de minute"] : ["Tell us what you’re working on","Spune-ne la ce lucrezi"])}</h2>
         <p>{t(["For a call, include a time zone and two convenient time windows. We’ll confirm a slot by email.","Pentru o discuție, include fusul orar și două intervale convenabile. Confirmăm ora prin email."])}</p>
         <a href="mailto:hello@alvorem.ro">hello@alvorem.ro</a>

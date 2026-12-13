@@ -144,7 +144,7 @@ export function DistributionDemo({ locale }: { locale: ShowroomLocale }) {
         </section>
       </>}
       <div className={styles.actions}><Link className={shell.secondary} href={localizedPath("/business-performance-audit", locale)}>{t(["Explore the margin review", "Vezi analiza de marjă"])}</Link>
-        <Link className={shell.primary} href={localizedPath("/contact?service=audit", locale)}>{t(discovery)}</Link></div>
+        <Link className={shell.primary} href={localizedPath("/contact?service=audit#message", locale)}>{t(discovery)}</Link></div>
     </article>
   );
 }

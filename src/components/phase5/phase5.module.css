@@ -1141,3 +1141,15 @@
     max-width: 100%;
   }
 }
+
+/* 5.4.7 restored responsive artwork: 3840px variants are upscaled, not native 4K. */
+.flow[data-flow="home"] .flowFrame { --flow-image: image-set(url("/brand/restored/home-light-1536.webp") 1x, url("/brand/restored/home-light-2560.webp") 2x, url("/brand/restored/home-light-3840.webp") 3x); }
+:global(:root[data-theme="dark"]) .flow[data-flow="home"] .flowFrame { --flow-image: image-set(url("/brand/restored/home-dark-1536.webp") 1x, url("/brand/restored/home-dark-2560.webp") 2x, url("/brand/restored/home-dark-3840.webp") 3x); }
+.flow[data-flow="solutions"] .flowFrame { --flow-image: image-set(url("/brand/restored/solutions-light-1536.webp") 1x, url("/brand/restored/solutions-light-2560.webp") 2x, url("/brand/restored/solutions-light-3840.webp") 3x); }
+:global(:root[data-theme="dark"]) .flow[data-flow="solutions"] .flowFrame { --flow-image: image-set(url("/brand/restored/solutions-dark-1536.webp") 1x, url("/brand/restored/solutions-dark-2560.webp") 2x, url("/brand/restored/solutions-dark-3840.webp") 3x); }
+@media (max-width: 760px) {
+.flow[data-flow="home"] .flowFrame { --flow-image: image-set(url("/brand/restored/home-light-768.webp") 1x, url("/brand/restored/home-light-1536.webp") 2x, url("/brand/restored/home-light-2560.webp") 3x); }
+:global(:root[data-theme="dark"]) .flow[data-flow="home"] .flowFrame { --flow-image: image-set(url("/brand/restored/home-dark-768.webp") 1x, url("/brand/restored/home-dark-1536.webp") 2x, url("/brand/restored/home-dark-2560.webp") 3x); }
+.flow[data-flow="solutions"] .flowFrame { --flow-image: image-set(url("/brand/restored/solutions-light-768.webp") 1x, url("/brand/restored/solutions-light-1536.webp") 2x, url("/brand/restored/solutions-light-2560.webp") 3x); }
+:global(:root[data-theme="dark"]) .flow[data-flow="solutions"] .flowFrame { --flow-image: image-set(url("/brand/restored/solutions-dark-768.webp") 1x, url("/brand/restored/solutions-dark-1536.webp") 2x, url("/brand/restored/solutions-dark-2560.webp") 3x); }
+}

@@ -1,0 +1,5 @@
+# ALVOREM 5.4.7 — non-generative image restoration
+
+Owner approved restoration of the 13 remaining artwork compositions without new image generation. Exact Phase 5.4.6 production parent 5c66da3e3e4caa90e6c1f7e920412dc378e7b52b; previous Cloudflare rollback eedd6a93-45e5-4223-a40a-9c0981050d6a.
+
+Home and Solutions: 4 recovered PNG masters (1921–1923 px). Contact: exact approved 1671 × 941 PNG. Market Light and banner: exact source PNG crops matched to deployed crops with normalized template correlation >0.998. Source transfers encoded at WebP quality 94. About/Showroom best existing 1536px WebPs, original PNG raw access unavailable. Audit existing 647 × 582 WebPs. No new generation, no composition or business logic changes. 3840px outputs are conventional upscales, not native 4K. Five source-limited images capped at 1536px; further real detail requires higher-resolution originals. Generated assets built deterministically using pinned sharp; responsive selection, alpha preservation, gentle edge treatment and size/geometry checks. Dark market artwork from 5.4.6 unchanged. All current files preserved for rollback.

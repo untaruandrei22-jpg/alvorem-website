@@ -37,7 +37,7 @@ export function Photo({ artwork, alt, className }: { artwork: "contact" | "appro
   return <div className={`${styles.photo} ${className ?? ""}`} data-artwork={artwork}>
     {/* Local, authored responsive candidates share the same crop and require no image proxy. */}
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img alt={alt} src={`/brand/phase5/${artwork}-960.webp`} srcSet={[480,960,1536].map(width=>`/brand/phase5/${artwork}-${width}.webp ${width}w`).join(", ")} sizes={artwork === "contact" || artwork === "approach" ? "(max-width: 760px) 95vw, 58vw" : "(max-width: 760px) 95vw, 36vw"} width={1536} height={artwork === "contact" ? 865 : 1024} loading={artwork === "commitment" ? "lazy" : "eager"} fetchPriority={artwork === "commitment" ? "low" : "high"} />
+    <img alt={alt} src={`/brand/restored/${artwork}-768.webp`} srcSet={[480,768,1536,2560,3840].map(width=>`/brand/restored/${artwork}-${width}.webp ${width}w`).join(", ")} sizes={artwork === "contact" ? "(max-width: 900px) min(95vw, 688px), (min-width: 1600px) 848px, 58vw" : artwork === "approach" ? "(max-width: 760px) 95vw, (min-width: 1600px) 840px, 59vw" : artwork === "showroom" ? "(max-width: 760px) 95vw, (min-width: 1600px) 650px, 46vw" : "(max-width: 760px) 95vw, (min-width: 1600px) 480px, 34vw"} width={1536} height={artwork === "contact" ? 865 : artwork === "commitment" ? 1024 : 768} loading={artwork === "commitment" ? "lazy" : "eager"} fetchPriority={artwork === "commitment" ? "low" : "high"} />
   </div>;
 }
 

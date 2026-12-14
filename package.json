@@ -3,11 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node scripts/dev.mjs",
-    "build": "next build",
+    "dev": "npm run artwork:restore && node scripts/dev.mjs",
+    "build": "npm run artwork:restore && next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "node --no-warnings --experimental-strip-types --test tests/*.test.mjs"
+    "test": "node --no-warnings --experimental-strip-types --test tests/*.test.mjs",
+    "artwork:restore": "node scripts/restore-artwork.mjs"
   },
   "dependencies": {
     "@fontsource/lora": "^5.3.0",
@@ -24,6 +25,7 @@
     "@types/react-dom": "^19.0.0",
     "eslint": "^9.0.0",
     "eslint-config-next": "^16.0.0",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "sharp": "0.35.5"
   }
 }

@@ -74,3 +74,14 @@
   :global(:root[data-theme="dark"]) .heroArtwork[data-market-art="partnerships"] { --market-hero: url("/brand/phase5/partnerships-dark-768.webp"); }
   :global(:root[data-theme="dark"]) .heroArtwork[data-market-art="industries"] { --market-hero: url("/brand/phase5/industries-dark-768.webp"); }
 }
+
+/* 5.4.7 — restore exact Light crops and shared mountain banner; preserve 5.4.6 Dark masters. */
+:global(:root:not([data-theme="dark"])) .heroArtwork[data-market-art="partnerships"] { --market-hero: url("/brand/restored/partnerships-light-1536.webp"); }
+:global(:root:not([data-theme="dark"])) .heroArtwork[data-market-art="industries"] { --market-hero: url("/brand/restored/industries-light-1536.webp"); }
+:global(:root:not([data-theme="dark"])) .heroArtwork { mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 7%, #000 90%, transparent); mask-composite: intersect; }
+.bannerArtwork { background-image: url("/brand/restored/growth-banner-1536.webp"); }
+@media (max-width: 760px) and (max-resolution: 1.5dppx) {
+  :global(:root:not([data-theme="dark"])) .heroArtwork[data-market-art="partnerships"] { --market-hero: url("/brand/restored/partnerships-light-768.webp"); }
+  :global(:root:not([data-theme="dark"])) .heroArtwork[data-market-art="industries"] { --market-hero: url("/brand/restored/industries-light-768.webp"); }
+  .bannerArtwork { background-image: url("/brand/restored/growth-banner-768.webp"); }
+}

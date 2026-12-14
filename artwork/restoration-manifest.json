@@ -1,0 +1,173 @@
+{
+  "version": "5.4.7",
+  "method": "Non-generative Lanczos3 resampling, restrained luminance sharpening, high-quality WebP. No synthetic detail or native-4K claim.",
+  "artwork": [
+    {
+      "name": "home-dark",
+      "source": "artwork/restoration-inputs/home-dark.webp",
+      "width": 1923,
+      "height": 818,
+      "tiers": [
+        480,
+        768,
+        1536,
+        2560,
+        3840
+      ],
+      "origin": "Recovered approved PNG, high-quality WebP source"
+    },
+    {
+      "name": "home-light",
+      "source": "artwork/restoration-inputs/home-light.webp",
+      "width": 1923,
+      "height": 818,
+      "tiers": [
+        480,
+        768,
+        1536,
+        2560,
+        3840
+      ],
+      "origin": "Recovered approved PNG, high-quality WebP source"
+    },
+    {
+      "name": "solutions-dark",
+      "source": "artwork/restoration-inputs/solutions-dark.webp",
+      "width": 1921,
+      "height": 819,
+      "tiers": [
+        480,
+        768,
+        1536,
+        2560,
+        3840
+      ],
+      "origin": "Recovered approved PNG, high-quality WebP source"
+    },
+    {
+      "name": "solutions-light",
+      "source": "artwork/restoration-inputs/solutions-light.webp",
+      "width": 1923,
+      "height": 818,
+      "tiers": [
+        480,
+        768,
+        1536,
+        2560,
+        3840
+      ],
+      "origin": "Recovered approved PNG, high-quality WebP source"
+    },
+    {
+      "name": "contact",
+      "source": "artwork/restoration-inputs/contact.webp",
+      "width": 1671,
+      "height": 941,
+      "tiers": [
+        480,
+        768,
+        1536,
+        2560,
+        3840
+      ],
+      "origin": "Recovered approved PNG, high-quality WebP source"
+    },
+    {
+      "name": "partnerships-light",
+      "source": "artwork/restoration-inputs/partnerships-light.webp",
+      "width": 519,
+      "height": 302,
+      "tiers": [
+        768,
+        1536
+      ],
+      "origin": "Recovered exact approved PNG crop, source-limited"
+    },
+    {
+      "name": "industries-light",
+      "source": "artwork/restoration-inputs/industries-light.webp",
+      "width": 519,
+      "height": 357,
+      "tiers": [
+        768,
+        1536
+      ],
+      "origin": "Recovered exact approved PNG crop, source-limited"
+    },
+    {
+      "name": "growth-banner",
+      "source": "artwork/restoration-inputs/growth-banner.webp",
+      "width": 436,
+      "height": 199,
+      "tiers": [
+        768,
+        1536
+      ],
+      "origin": "Recovered exact approved PNG crop, source-limited"
+    },
+    {
+      "name": "showroom",
+      "source": "public/brand/phase5/showroom-1536.webp",
+      "width": 1536,
+      "height": 768,
+      "tiers": [
+        480,
+        768,
+        1536,
+        2560,
+        3840
+      ],
+      "origin": "Best existing approved WebP; original PNG not accessible"
+    },
+    {
+      "name": "approach",
+      "source": "public/brand/phase5/approach-1536.webp",
+      "width": 1536,
+      "height": 768,
+      "tiers": [
+        480,
+        768,
+        1536,
+        2560,
+        3840
+      ],
+      "origin": "Best existing approved WebP; original PNG not accessible"
+    },
+    {
+      "name": "commitment",
+      "source": "public/brand/phase5/commitment-1536.webp",
+      "width": 1536,
+      "height": 1024,
+      "tiers": [
+        480,
+        768,
+        1536,
+        2560,
+        3840
+      ],
+      "origin": "Best existing approved WebP; original PNG not accessible"
+    },
+    {
+      "name": "audit-dark",
+      "source": "public/brand/cinematic/audit-dark.webp",
+      "width": 647,
+      "height": 582,
+      "tiers": [
+        768,
+        1536
+      ],
+      "origin": "Existing approved WebP, source-limited"
+    },
+    {
+      "name": "audit-light",
+      "source": "public/brand/cinematic/audit-light.webp",
+      "width": 647,
+      "height": 582,
+      "tiers": [
+        768,
+        1536
+      ],
+      "origin": "Existing approved WebP, source-limited"
+    }
+  ]
+}

@@ -336,3 +336,7 @@
   .homeAudit .sculpture { width: 68%; max-height: 8rem; grid-row: 2; }
   .chapters[data-chapters="workflow"] .chapterControls button { padding-inline: .27rem; justify-items: start; gap: .25rem; grid-template-columns: minmax(0,1fr); font-size: .79rem; }
 }
+
+/* 5.4.7 — restored source-limited audit sculpture, preserving transparency. */
+.sculpture[data-artwork="audit"] { --art-light: url("/brand/restored/audit-light-1536.webp"); --art-dark: url("/brand/restored/audit-dark-1536.webp"); }
+@media (max-width: 760px) and (max-resolution: 1.5dppx) { .sculpture[data-artwork="audit"] { --art-light: url("/brand/restored/audit-light-768.webp"); --art-dark: url("/brand/restored/audit-dark-768.webp"); } }

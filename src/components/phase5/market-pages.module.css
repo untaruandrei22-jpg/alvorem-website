@@ -1,0 +1,67 @@
+/* Scoped Phase 5.4.5: only Industries and Partnerships. */
+.market { gap: clamp(1.6rem, 3vw, 3rem); }
+.market .hero { grid-template-columns: minmax(0,.84fr) minmax(0,1.35fr); gap: clamp(1.2rem,3vw,3rem); }
+.market .hero h1 { font-size: clamp(2.6rem,4vw,4.6rem); max-width: 15ch; }
+.market .hero h1 em { display: inline; }
+.market .hero p { max-width: 44ch; }
+.heroArtwork { margin: 0; min-width: 0; width: 100%; aspect-ratio: 1.8; background: center / contain no-repeat var(--market-hero); mask-image: radial-gradient(ellipse 75% 82% at 52% 50%, #000 65%, transparent 100%); }
+.heroArtwork[data-market-art="partnerships"] { --market-hero: url("/brand/phase5/partnerships-light.webp"); }
+.heroArtwork[data-market-art="industries"] { --market-hero: url("/brand/phase5/industries-light.webp"); aspect-ratio: 1.5; }
+:global(:root[data-theme="dark"]) .heroArtwork[data-market-art="partnerships"] { --market-hero: url("/brand/phase5/partnerships-dark.webp"); }
+:global(:root[data-theme="dark"]) .heroArtwork[data-market-art="industries"] { --market-hero: url("/brand/phase5/industries-dark.webp"); aspect-ratio: 2.12; }
+.section { min-width: 0; scroll-margin-top: 6rem; padding-top: clamp(1rem,2vw,1.8rem); border-top: 1px solid var(--alv-edge); }
+.section > h2 { margin: .45rem 0 .45rem; font-weight: 500; }
+.intro { margin: .25rem 0 1.1rem; }
+.cards { display: grid; gap: .75rem; align-items: stretch; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 1rem; }
+.cards[data-market-columns="5"] { grid-template-columns: repeat(5,minmax(0,1fr)); }
+.marketCard { --card-accent: #607d8b; display: flex; flex-direction: column; position: relative; overflow: hidden; min-width: 0; isolation: isolate; border: 1px solid var(--alv-panel-edge); border-bottom: 2px solid var(--card-accent); border-radius: .82rem; padding: clamp(.85rem,1.4vw,1.35rem); background: var(--alv-surface); }
+.marketCard:nth-child(2) { --card-accent: #8c9e8d; }
+.marketCard:nth-child(3) { --card-accent: #bba17d; }
+.marketCard:nth-child(4) { --card-accent: #9690a6; }
+.marketCard:nth-child(5) { --card-accent: #7a9a94; }
+.marketCard::after { content: ""; z-index: -1; position: absolute; inset: auto -12% -50% -12%; height: 85%; border-radius: 50%; background: radial-gradient(ellipse at 50% 20%, var(--card-accent),transparent 68%); opacity: .10; pointer-events: none; }
+.cardIcon { display: inline-grid; place-items: center; flex: 0 0 auto; width: 43px; height: 43px; margin-bottom: .8rem; border-radius: .65rem; border: 1px solid var(--alv-panel-edge); color: var(--phase5-emphasis); background: var(--alv-hover); }
+.cardIcon svg { width: 24px; height: 24px; }
+.marketCard h3 { margin: .15rem 0 .4rem; font-size: clamp(1.03rem,1.45vw,1.26rem); }
+.marketCard p { margin: 0 0 .8rem; font-size: .92rem; }
+.marketCard a, .evidence { color: var(--alv-accent-ink); display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; margin-top: auto; font-size: .85rem; font-weight: 650; text-decoration: none; overflow-wrap: anywhere; }
+.marketCard a:hover, .evidence:hover { text-decoration: underline; text-underline-offset: .2em; }
+.marketCard a svg,.evidence svg { width: 17px; height: 17px; flex: 0 0 auto; }
+.steps, .benefits { list-style: none; padding: 0; margin: 1.2rem 0 .25rem; display: grid; gap: .85rem; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.steps li { display: flex; align-items: flex-start; gap: .8rem; padding: .6rem .5rem; border-inline-end: 1px solid var(--alv-edge); }
+.steps li:last-child { border-inline-end: 0; }
+.steps li .cardIcon { margin: 0; }
+.steps h3,.benefits h3 { margin: 0 0 .35rem; }
+.steps p,.benefits p { margin: 0; font-size: .9rem; }
+.benefits { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.benefits li { border-inline-end: 1px solid var(--alv-edge); padding: .2rem .85rem; }
+.benefits li:first-child { padding-inline-start: 0; }
+.benefits li:last-child { border-inline-end: 0; }
+.benefits svg { width: 28px; height: 28px; color: var(--phase5-emphasis); margin-bottom: .7rem; }
+.valueSection { position: relative; }
+.outcomes { margin: 1rem 0 .25rem; display: grid; gap: .48rem; }
+.outcomes > div { display: grid; grid-template-columns: minmax(10rem, .32fr) minmax(0,1fr); align-items: center; gap: 1rem; border: 1px solid var(--alv-panel-edge); background: var(--alv-surface); border-radius: .65rem; padding: .68rem .9rem; }
+.outcomes dt { display: flex; align-items: center; gap: .65rem; font-weight: 650; }
+.outcomes dt svg { width: 22px; height: 22px; color: var(--phase5-emphasis); flex: 0 0 auto; }
+.outcomes dd { margin: 0; color: var(--alv-muted); line-height: 1.5; font-size: .91rem; border-inline-start: 1px solid var(--alv-edge); padding-inline-start: .9rem; }
+.banner { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(12rem,18vw,17rem); overflow: hidden; border: 1px solid var(--alv-panel-edge); border-radius: 1rem; padding: clamp(1.25rem,3vw,2.4rem); background: var(--alv-surface); }
+.banner > div { max-width: 51%; z-index: 1; }
+.banner h2 { font-size: clamp(1.55rem,2.6vw,2.55rem); font-weight: 500; }
+.banner p { margin: .55rem 0 1rem; max-width: 43ch; }
+.bannerArtwork { z-index: -1; position: absolute; inset: 0 0 0 32%; background: center right / cover no-repeat url("/brand/phase5/growth-banner.webp"); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+@media (max-width: 1100px) { .cards[data-market-columns="5"] { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 760px) {
+  .market .hero { grid-template-columns: minmax(0,1fr); gap: .8rem; }
+  .market .hero h1 { font-size: clamp(2.35rem,8vw,3.55rem); }
+  .heroArtwork { max-width: 40rem; margin-inline: auto; }
+  .cards, .cards[data-market-columns="5"], .benefits { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .steps { grid-template-columns: minmax(0,1fr); }
+  .steps li { border-inline-end: 0; border-bottom: 1px solid var(--alv-edge); padding: .55rem 0; }
+  .benefits li { border: 0; padding: .45rem 0; }
+  .outcomes > div { grid-template-columns: minmax(0,1fr); gap: .4rem; }
+  .outcomes dd { border: 0; padding: 0; }
+  .banner { padding-bottom: 8rem; }
+  .banner > div { max-width: 100%; }
+  .bannerArtwork { inset: auto 0 0; height: 9rem; mask-image: linear-gradient(180deg,transparent,#000 42%); }
+}
+@media (max-width: 420px) { .cards, .cards[data-market-columns="5"] { grid-template-columns: minmax(0,1fr); } }

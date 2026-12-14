@@ -65,3 +65,12 @@
   .bannerArtwork { inset: auto 0 0; height: 9rem; mask-image: linear-gradient(180deg,transparent,#000 42%); }
 }
 @media (max-width: 420px) { .cards, .cards[data-market-columns="5"] { grid-template-columns: minmax(0,1fr); } }
+
+/* 5.4.6 interim: independent native-resolution dark artwork, not enlarged mockup crops. */
+:global(:root[data-theme="dark"]) .heroArtwork[data-market-art="partnerships"] { --market-hero: url("/brand/phase5/partnerships-dark-hd.webp"); aspect-ratio: 1672 / 941; }
+:global(:root[data-theme="dark"]) .heroArtwork[data-market-art="industries"] { --market-hero: url("/brand/phase5/industries-dark-hd.webp"); aspect-ratio: 2; }
+:global(:root[data-theme="dark"]) .heroArtwork { mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 7%, #000 90%, transparent); mask-composite: intersect; }
+@media (max-width: 760px) and (max-resolution: 1.5dppx) {
+  :global(:root[data-theme="dark"]) .heroArtwork[data-market-art="partnerships"] { --market-hero: url("/brand/phase5/partnerships-dark-768.webp"); }
+  :global(:root[data-theme="dark"]) .heroArtwork[data-market-art="industries"] { --market-hero: url("/brand/phase5/industries-dark-768.webp"); }
+}

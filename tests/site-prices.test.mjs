@@ -31,3 +31,15 @@ test("every example exists in both languages and keeps the same figures", () => 
   assert.deepEqual(questions.map(item => item[4]), [4, 3, 3, 0]);
   assert.deepEqual(answers((_, en) => en).map(item => [item[3].length, item[4]]), questions.map(item => [item[3].length, item[4]]));
 });
+
+test("every cause in the examples says why it happens and how to fix it", () => {
+  for (const [index, label] of ["De reparat:", "The fix:"].entries()) {
+    for (const example of examples((ro, en) => index === 0 ? ro : en)) {
+      assert.equal(example.why.length, 2, example.id);
+      for (const [, value, text] of example.why) {
+        assert.ok(value > 0, example.id);
+        assert.match(text, new RegExp(`^.+ ${label} .+$`), example.id);
+      }
+    }
+  }
+});

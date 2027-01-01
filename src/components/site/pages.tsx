@@ -6,12 +6,11 @@ import type { BusinessPage } from "@/lib/showroom-paths";
 import { AlvoExample } from "./AlvoExample";
 import { PriceCalculator, TimeCalculator } from "./Calculators";
 import { EnquiryForm } from "./EnquiryForm";
-import { c, money, say, type Say } from "./kit";
+import { amount, c, money, say, type Say } from "./kit";
 import { NumberPanel } from "./NumberPanel";
 import { fees, plans } from "./prices";
 
 type PageProps = { locale: Locale };
-const narrow = { paddingBottom: "clamp(28px,4vw,44px)" };
 const motto = { marginTop: 20, fontWeight: 600 };
 const gapAbove = { marginTop: "clamp(48px,6vw,76px)" };
 
@@ -21,7 +20,7 @@ function Button({ href, children, kind = "" }: { href: string; children: ReactNo
 const talk = (L: Say) => L("Discutăm 20 de minute", "Talk for 20 minutes");
 
 function PageHead({ title, lead, children }: { title: ReactNode; lead: ReactNode; children?: ReactNode }) {
-  return <section className={c("w sec")} style={narrow}><h1 style={{ maxWidth: "15em" }}>{title}</h1><p className={c("lead")}>{lead}</p>{children}</section>;
+  return <section className={c("dk ph")}><div className={c("w sec")}><h1 style={{ maxWidth: "15em" }}>{title}</h1><p className={c("lead")}>{lead}</p>{children}</div></section>;
 }
 
 function List({ items, no = false }: { items: readonly string[]; no?: boolean }) {
@@ -62,14 +61,14 @@ function Home({ locale }: PageProps) {
   const L = say(locale);
   const block = { display: "block" };
   return <>
-    <section className={c("w sec two")}>
+    <section className={c("dk hero")}><div className={c("w sec two")}>
       <div>
         <h1>{L(<>Două rapoarte, două cifre diferite. <em style={block}>Pe care vă bazați?</em></>, <>Two reports, two different numbers. <em style={block}>Which one do you trust?</em></>)}</h1>
         <p className={c("lead")}>{L("Alegeți cifra în care nu aveți încredere. Vă arătăm care e cea corectă, de unde vine diferența și ce e de reparat.", "Choose the number you don’t trust. We show you which one is right, where the difference comes from and what to fix.")}</p>
         <div className={c("acts mt")}><Button href="/contact" kind="g">{talk(L)}</Button><Button href="/examples">{L("Vedeți exemple", "See examples")}</Button></div>
       </div>
       <div className={c("card")}><h2 style={{ font: "600 18px Inter,sans-serif", letterSpacing: 0, marginBottom: 14 }}>{L("Care cifră nu vă iese?", "Which number doesn’t add up?")}</h2><NumberPanel locale={locale} /></div>
-    </section>
+    </div></section>
     <section className={c("band")}><div className={c("w sec two")}>
       <div><h2>{L("Nu e vina oamenilor.", "It is not your people’s fault.")}</h2><p className={c("lead")}>{L("Datele stau în trei locuri și cineva le adună de mână în fiecare lună. O notă de credit se pierde, un cost rămâne vechi, iar raportul pare în regulă.", "The data lives in three places and someone puts it together by hand every month. A credit note gets lost, a cost stays old, and the report looks fine.")}</p></div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -77,7 +76,7 @@ function Home({ locale }: PageProps) {
     </div></section>
     <section className={c("w sec")}>
       <h2>{L("Trei pași până la răspuns", "Three steps to the answer")}</h2>
-      <Steps items={[
+      <Steps className="grid mt answer" items={[
         [L("Alegeți cifra", "Choose the number"), L("Una singură, pentru o lună deja închisă. Stabilim împreună, în scris, cum se calculează.", "Just one, for a month that is already closed. We agree together, in writing, how it is calculated.")],
         [L("Ne dați două fișiere", "Give us two files"), L("Exporturi din programele pe care le aveți deja. Nu schimbați nimic și nu instalați nimic.", "Exports from the programs you already use. You change nothing and install nothing.")],
         [L("Primiți răspunsul", "Get the answer"), L("În 10 zile lucrătoare de la primirea datelor: cifra corectă, documentele care explică diferența și ce e de reparat.", "Within 10 working days of receiving the data: the right number, the documents that explain the difference and what to fix.")],
@@ -88,16 +87,20 @@ function Home({ locale }: PageProps) {
       <div><h2>{L(<>Lucruri complicate, <em>explicate simplu.</em></>, <>Complicated things, <em>simply explained.</em></>)}</h2><p className={c("lead mute")}>{L("Fără stres. Folosiți ONE, întrebați ALVO și înțelegeți-vă mai bine afacerea.", "Stop stressing. Use ONE, ask ALVO and understand your business better.")}</p><p style={motto}>{L("ALVO răspunde. ONE verifică.", "ALVO answers. ONE checks.")}</p><div className={c("mt")}><Button href="/one">{L("Ce sunt ONE și ALVO?", "What are ONE and ALVO?")}</Button></div></div>
       <AlvoExample locale={locale} />
     </div></section>
-    <section className={c("w sec")} style={{ paddingBottom: 0 }}><div className={c("card two")}>
-      <div><h2>{L("Cât costă?", "What does it cost?")}</h2><p className={c("mute")} style={{ marginTop: 12 }}>{L("Începeți cu verificarea. Abonamentul vine doar dacă aveți nevoie de el.", "Start with the check. The subscription comes only if you need it.")}</p></div>
-      <div style={{ fontSize: 20 }}><p><b>{money(fees.audit, locale)}</b> {L("verificarea, o singură dată", "for the check, once")}</p><p style={{ margin: "8px 0 18px" }}>{L("de la", "from")} <b>{money(plans[0].price, locale)}</b> {L("pe lună, abonamentul", "a month for the subscription")}</p><div style={{ fontSize: 17 }}><Button href="/pricing">{L("Vedeți prețurile", "See the prices")}</Button></div></div>
+    <section className={c("price")} data-home-prices><div className={c("w sec")}>
+      <div className={c("gt")}><h2>{L("Cât costă?", "What does it cost?")}</h2><p>{L("Începeți cu verificarea. Abonamentul vine doar dacă aveți nevoie de el.", "Start with the check. The subscription comes only if you need it.")}</p></div>
+      <div className={c("gp")}>
+        <div><p className={c("huge")}>{amount(fees.audit, locale)}<small> {L("lei", "RON")}</small></p><p>{L("verificarea, o singură dată", "for the check, once")}</p></div>
+        <div><p className={c("huge")}><small>{L("de la", "from")} </small>{amount(plans[0].price, locale)}<small> {L("lei", "RON")}</small></p><p>{L("pe lună, abonamentul", "a month for the subscription")}</p></div>
+        <Button href="/pricing" kind="k">{L("Vedeți prețurile", "See the prices")}</Button>
+      </div>
     </div></section>
     <section className={c("w sec")}>
       <h2>{L("Cu cine lucrăm", "Who we work with")}</h2>
       <div className={c("grid mt")}>{([
         ["/how-we-work", L("Conduceți o firmă de distribuție", "You run a distribution company"), L("Vreți o cifră pe care să vă puteți baza când decideți.", "You want a number you can rely on when you decide.")],
         ["/accountants", L("Sunteți contabil", "You are an accountant"), L("Aveți clienți care vă sună că nu le ies cifrele.", "You have clients who call because the numbers don’t add up.")],
-      ] as const).map(([href, title, text]) => <Link className={c("card")} href={href} key={href}><h3>{title}</h3><p className={c("mute")} style={{ margin: "6px 0 14px" }}>{text}</p><span className={c("a")} style={{ textDecoration: "underline" }}>{L("Aflați mai mult", "Learn more")}</span></Link>)}</div>
+      ] as const).map(([href, title, text]) => <Link className={c("card who")} href={href} key={href}><h3>{title}</h3><p className={c("mute")} style={{ margin: "6px 0 14px" }}>{text}</p><span className={c("a")} style={{ textDecoration: "underline" }}>{L("Aflați mai mult", "Learn more")}</span></Link>)}</div>
     </section>
   </>;
 }

@@ -143,7 +143,7 @@ export function DistributionDemo({ locale }: { locale: ShowroomLocale }) {
             : <p>{t(["No actions for this selection.", "Nu există acțiuni pentru selecția curentă."])}</p>}
         </section>
       </>}
-      <div className={styles.actions}><Link className={shell.secondary} href={localizedPath("/business-performance-audit", locale)}>{t(["Explore the margin review", "Vezi analiza de marjă"])}</Link>
+      <div className={styles.actions}><Link className={shell.secondary} href={localizedPath("/how-we-work", locale)}>{t(["Explore the margin review", "Vezi analiza de marjă"])}</Link>
         <Link className={shell.primary} href={localizedPath("/contact?service=audit#message", locale)}>{t(discovery)}</Link></div>
     </article>
   );

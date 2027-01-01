@@ -14,7 +14,7 @@ export async function ShowroomStructured({ locale }: { locale: ShowroomLocale })
       { "@type": "WebSite", name: "ALVOREM", url: publicPageUrl("/", locale), inLanguage: locale, publisher: { "@id": organisation } },
       {
         "@type": "Service",
-        name: locale === "ro" ? "Consultanță business intelligence și analiză de date" : "Business intelligence and data analytics consulting",
+        name: locale === "ro" ? "Verificarea cifrelor și reconcilierea datelor" : "Number checks and data reconciliation",
         provider: { "@id": organisation },
         areaServed: [{ "@type": "Country", name: "Romania" }, { "@type": "Place", name: "Europe" }],
       },

@@ -1,16 +1,12 @@
 import type { Locale } from "./model";
 
-export type ShowroomPage = "home" | "showroom" | "about" | "contact" | "solutions" | "industries" | "audit" | "partnerships";
+export type ShowroomPage = "home" | "showroom" | "about" | "contact";
 
 export const localize = (locale: Locale) => (pair: readonly [string, string]) => pair[locale === "en" ? 0 : 1];
 
 export const navigation = [
   { page: "home", href: "/", label: ["Home", "Acasă"] },
-  { page: "solutions", href: "/solutions", label: ["Solutions", "Soluții"] },
-  { page: "industries", href: "/industries", label: ["Industries", "Industrii"] },
-  { page: "audit", href: "/business-performance-audit", label: ["Audit", "Audit"] },
   { page: "showroom", href: "/showroom", label: ["Showroom", "Showroom"] },
-  { page: "partnerships", href: "/partnerships", label: ["Partnerships", "Parteneriate"] },
   { page: "about", href: "/about", label: ["About", "Despre"] },
   { page: "contact", href: "/contact", label: ["Contact", "Contact"] },
 ] as const;

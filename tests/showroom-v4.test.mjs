@@ -104,3 +104,16 @@ test("architecture assets are the original Microsoft and Google diagram icons", 
     assert.equal(createHash("sha256").update(data).digest("hex"), expected);
   }
 });
+
+test("a visitor can leave a phone number instead of an email", async () => {
+  const withoutEmail = { ...payload, email: undefined };
+  let received;
+  const keep = { simulated: false, transport: async enquiry => { received = enquiry; } };
+  assert.equal((await handleShowroomContact(req({ ...withoutEmail, phone: "+40 721 000 000" }), async () => true, origin, keep)).status, 200);
+  assert.equal(received.email, "");
+  const mime = enquiryMime(received);
+  assert.doesNotMatch(mime, /Reply-To/);
+  assert.match(Buffer.from(mime.split("\r\n\r\n")[1], "base64").toString(), /\+40 721 000 000/);
+  for (const phone of [undefined, "", "0721", "call me maybe", "0721000000\r\nBcc: x@example.com", 721000000])
+    assert.equal((await handleShowroomContact(req({ ...withoutEmail, phone }), async () => true, origin, keep)).status, 400);
+});

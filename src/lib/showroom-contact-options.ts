@@ -21,6 +21,11 @@ export const workloadOptions = [
 
 export const contactLengths = { name: 100, company: 140, email: 254, country: 100, description: 4000 };
 
+/** A phone number people can actually be called on; kept to printable phone characters for the email body. */
+export function isPhone(value: string) {
+  return /^\+?[\d\s().\/-]{9,30}$/.test(value) && !/[\r\n]/.test(value) && value.replace(/\D/g, "").length >= 9;
+}
+
 // The DEV Worker overwrites this header before forwarding a contact POST.
 export const contactOriginHeader = "x-alvorem-contact-origin";
 

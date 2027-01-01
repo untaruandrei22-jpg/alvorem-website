@@ -1,4 +1,4 @@
-import { contactLengths, serviceOptions, workloadOptions } from "./showroom-contact-options.ts";
+import { contactLengths, isPhone, serviceOptions, workloadOptions } from "./showroom-contact-options.ts";
 
 import { enquiryMime, isReplyAddress, MailDeliveryError, type MailTransport } from "./showroom-mail.ts";
 
@@ -105,12 +105,17 @@ export async function handleShowroomContact(request: Request, allow: Limit, expe
     return delivery.simulated ? response("preview_accepted") : response("invalid_input", 400);
   }
 
-  const { name, company, country, email, description } = details;
+  const { name, company, country, description } = details;
+  const email = details.email === undefined ? "" : details.email;
+  const phone = details.phone === undefined ? "" : details.phone;
+  // An enquiry needs one way to reply: a valid email, or a phone number when no email is given.
+  const reachable = email === ""
+    ? typeof phone === "string" && isPhone(phone.trim())
+    : validText(email, 3, contactLengths.email) && isReplyAddress(email.trim()) && (phone === "" || (typeof phone === "string" && isPhone(phone.trim())));
   const service = serviceOptions.find(([id]) => id === (details.service === undefined || details.service === "" ? "other" : details.service));
   const workload = workloadOptions.find(([id]) => id === (details.workload === undefined || details.workload === "" ? "unsure" : details.workload));
   if (!validText(name, 2, contactLengths.name) || !optionalText(company, contactLengths.company) ||
-      !optionalText(country, contactLengths.country) || !validText(email, 3, contactLengths.email) ||
-      !isReplyAddress(email.trim()) || !service || !workload ||
+      !optionalText(country, contactLengths.country) || !reachable || !service || !workload ||
       !validText(description, 20, contactLengths.description)) {
     return response("invalid_input", 400);
   }
@@ -118,7 +123,7 @@ export async function handleShowroomContact(request: Request, allow: Limit, expe
   try {
     await delivery.transport({
       name: name.trim().replace(/\s+/g, " "), company: (company ?? "").trim().replace(/\s+/g, " "),
-      country: (country ?? "").trim().replace(/\s+/g, " "), email: email.trim(),
+      country: (country ?? "").trim().replace(/\s+/g, " "), email: String(email).trim(), phone: String(phone).trim(),
       description: description.trim(), service, workload, locale: details.locale === "ro" ? "ro" : "en",
     });
   } catch (error) {

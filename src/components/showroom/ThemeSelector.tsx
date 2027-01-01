@@ -19,7 +19,7 @@ function applyTheme(preference: ThemePreference, systemDark: boolean) {
 
 function subscribe(notify: () => void) {
   const system = window.matchMedia(darkPreference);
-  const systemChanged = () => applyTheme(currentPreference(), system.matches);
+  const systemChanged = () => { applyTheme(currentPreference(), system.matches); notify(); };
   const storageChanged = (event: StorageEvent) => {
     if (event.key !== themeStorageKey && event.key !== null) return;
     applyTheme(themePreference(event.newValue), system.matches);
@@ -42,16 +42,24 @@ const choices = {
   ro: { label: "Temă de culoare", system: "Sistem", light: "Luminoasă", dark: "Întunecată" },
 };
 
+function saveTheme(value: string) {
+  const next = themePreference(value);
+  applyTheme(next, window.matchMedia(darkPreference).matches);
+  try { window.localStorage.setItem(themeStorageKey, next); } catch { /* The active tab still follows the selection. */ }
+  window.dispatchEvent(new Event(themeChanged));
+}
+
+/** What is on screen now, and a switch to the other appearance. Null until the browser has started. */
+export function useTheme() {
+  const shown = useSyncExternalStore(subscribe, () => document.documentElement.dataset.theme === "dark" ? "dark" : "light", serverPreference);
+  return { shown, toggle: () => saveTheme(shown === "dark" ? "light" : "dark") };
+}
+
 export function ThemeSelector({ locale }: { locale: Locale }) {
   const preference = useSyncExternalStore(subscribe, currentPreference, serverPreference);
   const copy = choices[locale];
 
-  function choose(value: string) {
-    const next = themePreference(value);
-    applyTheme(next, window.matchMedia(darkPreference).matches);
-    try { window.localStorage.setItem(themeStorageKey, next); } catch { /* The active tab still follows the selection. */ }
-    window.dispatchEvent(new Event(themeChanged));
-  }
+  const choose = saveTheme;
 
   const icons = {
     light: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></>,

@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { isPublicHost, localeHeader, nonceHeader, publicOrigin, showroomHost, showroomPath } from "./lib/showroom-paths";
+import { isPublicHost, localeHeader, nonceHeader, prefersRomanian, publicOrigin, retiredTarget, showroomHost, showroomPath } from "./lib/showroom-paths";
 import { securityHeaders, showroomCsp } from "./lib/showroom-security";
 import { publicShowroomConfigured } from "./lib/showroom-release-settings";
 
@@ -14,6 +14,11 @@ export function proxy(request: NextRequest) {
   if (!publicReady && !devReady) return NextResponse.next({ request: { headers: incoming } });
 
   const path = request.nextUrl.pathname;
+  const origin = publicReady ? publicOrigin : `${request.nextUrl.protocol}//${request.headers.get("host")}`;
+  const moved = (to: string) => NextResponse.redirect(new URL(to + request.nextUrl.search, origin), { status: 307, headers: { "Cache-Control": "private, no-store" } });
+  const retired = retiredTarget(path);
+  if (retired) return moved(retired);
+  if (path === "/" && !request.headers.has("rsc") && prefersRomanian(request.headers.get("accept-language"), request.headers.get("referer"), request.headers.get("host"))) return moved("/ro");
   const route = showroomPath(path);
   const metadata = ["/robots.txt", "/sitemap.xml", "/api/showroom-contact"].includes(path);
   if (!route && !metadata && !path.startsWith("/_next/") && !path.includes(".")) {

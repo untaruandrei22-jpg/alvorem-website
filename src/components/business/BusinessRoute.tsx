@@ -1,23 +1,29 @@
 import { notFound } from "next/navigation";
-import { Showroom } from "@/components/showroom/Showroom";
-import { showroomEnabled } from "@/lib/showroom-dev";
+import { ContactPage, pages } from "@/components/site/pages";
+import { planName } from "@/components/site/prices";
+import { SitePage } from "@/components/site/SitePage";
+import { contactService } from "@/lib/showroom-contact-options";
+import { showroomMode } from "@/lib/showroom-dev";
+import { businessPages, type BusinessPage, type ShowroomLocale } from "@/lib/showroom-paths";
+import { contactUsesRealDelivery } from "@/lib/showroom-release-settings";
 import { ShowroomStructured } from "@/lib/showroom-structured";
-import type { ShowroomLocale } from "@/lib/showroom-paths";
-import { Phase5About, Phase5Home, Phase5Solutions } from "@/components/phase5/CommercialPages";
-import { MarketPage } from "@/components/phase5/MarketPages";
-import { BusinessContent } from "./BusinessContent";
-import type { BusinessPage } from "./copy";
 
 export async function BusinessRoute({ page, locale = "en" }: { page: BusinessPage; locale?: ShowroomLocale }) {
-  if (!await showroomEnabled()) notFound();
+  if (!await showroomMode()) notFound();
+  const Page = pages[page];
+  const path = Object.entries(businessPages).find(([, id]) => id === page)![0];
   return <>
     {page === "home" && <ShowroomStructured locale={locale} />}
-    <Showroom page={page}>
-      {page === "home" ? <Phase5Home locale={locale} /> :
-        page === "solutions" ? <Phase5Solutions locale={locale} /> :
-        page === "about" ? <Phase5About locale={locale} /> :
-        page === "industries" || page === "partnerships" ? <MarketPage page={page} locale={locale} /> :
-        <BusinessContent page={page} locale={locale} showPrice={page === "audit" && process.env.B2B_PUBLIC_AUDIT_PRICE === "1"} />}
-    </Showroom>
+    <SitePage locale={locale} path={path}><Page locale={locale} /></SitePage>
   </>;
+}
+
+export type ContactQuery = { service?: string | string[]; plan?: string | string[] };
+
+export async function ContactRoute({ query, locale = "en" }: { query: ContactQuery; locale?: ShowroomLocale }) {
+  const mode = await showroomMode();
+  if (!mode) notFound();
+  return <SitePage locale={locale} path="/contact">
+    <ContactPage locale={locale} plan={planName(query.plan)} service={contactService(query.service)} live={mode === "public" || contactUsesRealDelivery()} />
+  </SitePage>;
 }

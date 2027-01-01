@@ -5,7 +5,7 @@ import { providerDetails } from "@/lib/showroom-release-settings";
 import style from "./showroom.module.css";
 
 type Pair = readonly [string, string];
-const contact = "hello@alvorem.ro";
+const contact = "andrei@alvorem.ro";
 
 export async function LegalDocument({ document, locale }: { document: "privacy" | "legal"; locale: ShowroomLocale }) {
   const t = (value: Pair) => value[locale === "ro" ? 1 : 0];
@@ -32,7 +32,7 @@ export async function LegalDocument({ document, locale }: { document: "privacy" 
         <section>
           <h2>{t(["Enquiries and data processing", "Solicitări și prelucrarea datelor"])}</h2>
           {!details && <p>{t(["Use fictional data in this protected preview. Submissions are simulated without sending email.", "Folosește date fictive în acest mediu protejat. Solicitările sunt simulate, fără trimitere de email."])}</p>}
-          <p>{t(["The form requires your name, email and a short project description. Company, country and service of interest are optional. We use the information you provide to assess, reply to and follow up on your request. Providing information is voluntary; the required fields enable us to respond to an enquiry. Avoid including confidential or sensitive data.", "Formularul solicită obligatoriu numele, adresa de email și o scurtă descriere a proiectului. Compania, țara și serviciul de interes sunt opționale. Folosim informațiile furnizate pentru a evalua solicitarea, a răspunde și a continua discuția. Furnizarea informațiilor este voluntară; câmpurile obligatorii ne permit să răspundem solicitării. Evită datele confidențiale sau sensibile."])}</p>
+          <p>{t(["The form requires your name and either an email address or a phone number. Company, the number you want to discuss, the plan of interest and a message are optional. We use the information you provide to assess, reply to and follow up on your request. Providing information is voluntary; the required fields enable us to respond to an enquiry. Avoid including confidential or sensitive data.", "Formularul solicită obligatoriu numele și o adresă de email sau un număr de telefon. Compania, cifra despre care vrei să discuți, planul de interes și mesajul sunt opționale. Folosim informațiile furnizate pentru a evalua solicitarea, a răspunde și a continua discuția. Furnizarea informațiilor este voluntară; câmpurile obligatorii ne permit să răspundem solicitării. Evită datele confidențiale sau sensibile."])}</p>
           <p>{t(["For steps requested by an individual before a possible contract, the proposed basis is GDPR Article 6(1)(b). For company representatives and site security, the proposed basis is legitimate interests under Article 6(1)(f), namely handling business enquiries and preventing abuse. We do not use the form for newsletter subscriptions or automated decisions.", "Pentru demersurile cerute de o persoană înaintea unui posibil contract, temeiul propus este art. 6 alin. (1) lit. b) din GDPR. Pentru reprezentanții companiilor și securitatea site-ului, temeiul propus este interesul legitim conform art. 6 alin. (1) lit. f), respectiv gestionarea solicitărilor B2B și prevenirea abuzurilor. Formularul nu este folosit pentru abonarea la newsletter sau decizii automatizate."]).replace(details ? /proposed /g : /$^/, "").replace(details ? /propus /g : /$^/, "")}</p>
         </section>
         <section>

@@ -1,110 +1,19 @@
 "use client";
 
 import Link from "./ShowroomLink";
-import { tagline } from "@/components/business/copy";
-import { Phase5Contact, Phase5Showroom } from "@/components/phase5/CommercialPages";
-import { Icon } from "@/components/phase5/Visuals";
-import { solutions, talk } from "@/components/phase5/copy";
-import phase5 from "@/components/phase5/phase5.module.css";
-import { useEffect, useRef, useState } from "react";
+import { Phase5Showroom } from "@/components/phase5/CommercialPages";
+import { useEffect } from "react";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import siteStyles from "@/components/site/site.module.css";
 import { seoCopy } from "@/lib/showroom-seo-copy";
-import { localizedPath, showroomPath } from "@/lib/showroom-paths";
 import { useLocale } from "@/components/LocaleProvider";
 import { cases, ui } from "./content";
 import { ArchitectureMark } from "./ArchitectureMark";
 import { Dashboard } from "./Dashboard";
-import { ThemeSelector } from "./ThemeSelector";
 import { localize as labels, navigation, siteCopy, type ShowroomPage } from "./site-copy";
-import { demoService, type ContactService } from "@/lib/showroom-contact-options";
+import { demoService } from "@/lib/showroom-contact-options";
 import { type Locale, type ProjectId } from "./model";
 import style from "./showroom.module.css";
-
-const primaryPages = navigation.filter(item => !["industries", "audit", "partnerships"].includes(item.page));
-
-function Brand({ home }: { home: string }) {
-  return <Link className={phase5.brand} href="/" aria-label={`ALVOREM · ${home}`}>
-    {/* Approved outlines remain crisp at all pixel densities. */}
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img alt="" aria-hidden="true" width="210" height="38" src="/brand/phase5/wordmark-light.svg" />
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img alt="" aria-hidden="true" width="210" height="38" src="/brand/phase5/wordmark-dark.svg" />
-  </Link>;
-}
-
-function Header({ locale, page, isDemo }: { locale: Locale; page?: ShowroomPage; isDemo: boolean }) {
-  const label = labels(locale);
-  const { setLocale, routeLocale } = useLocale();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
-  const menu = useRef<HTMLElement>(null);
-  const menuLabel = label(["Menu", "Meniu"]);
-  useEffect(() => {
-    if (menuOpen) menu.current?.querySelector("a")?.focus({ preventScroll: true });
-  }, [menuOpen]);
-  function changeLanguage(next: Locale) {
-    setMenuOpen(false);
-    setLocale(next);
-    if (routeLocale && routeLocale !== next) {
-      const current = showroomPath(window.location.pathname);
-      if (current) window.location.assign(localizedPath(current.base, next) + window.location.search + window.location.hash);
-    }
-  }
-  return (
-    <header className={`${style.header} ${phase5.siteHeader}`} onKeyDown={event => {
-      if (event.key === "Escape" && menuOpen) {
-        setMenuOpen(false);
-        menuButton.current?.focus();
-      }
-    }}>
-      <div className={`${style.wrap} ${style.headerInside}`}>
-        <Brand home={label(ui.top)} />
-        <nav ref={menu} id="site-navigation" aria-label={label(ui.navLabel)} className={style.navigation} data-open={menuOpen}>
-          {primaryPages.map(({ page: item, href, label: text }) => (
-            <Link href={href} key={item} onClick={() => setMenuOpen(false)} aria-current={page === item ? isDemo ? "true" : "page" : undefined}>{label(text)}</Link>
-          ))}
-        </nav>
-        <div className={style.headerTools}>
-          <ThemeSelector locale={locale} />
-          <div className={style.language} role="group" aria-label={label(ui.language)}>
-            <button type="button" lang="en" aria-pressed={locale === "en"} onClick={() => changeLanguage("en")}>EN</button>
-            <button type="button" lang="ro" aria-pressed={locale === "ro"} onClick={() => changeLanguage("ro")}>RO</button>
-          </div>
-          <button ref={menuButton} className={style.menuButton} type="button" aria-label={menuLabel} data-menu-toggle
-            aria-controls="site-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
-            <Icon name={menuOpen ? "close" : "menu"} />
-            <span>{menuLabel}</span>
-          </button>
-          <Link className={`${phase5.primary} ${phase5.headerCTA}`} href="/contact#book">{label(talk)}<Icon name="arrow" /></Link>
-        </div>
-      </div>
-    </header>
-  );
-}
-
-function Footer({ locale }: { locale: Locale }) {
-  const label = labels(locale);
-  return (
-    <footer className={phase5.footer}>
-      <div className={phase5.footerInner}>
-        <div><Brand home={label(ui.top)}/><p>{tagline}</p></div>
-        <div className={phase5.footerGroup}><strong>{label(["Solutions","Soluții"])}</strong>
-          {solutions.map(solution=><Link key={solution.id} href={`/solutions#${solution.id}`}>{label(solution.title)}</Link>)}
-        </div>
-        <div className={phase5.footerGroup}><strong>{label(["Company","Companie"])}</strong>
-          <Link href="/about">{label(["About ALVOREM","Despre ALVOREM"])}</Link>
-          <Link href="/showroom">Showroom</Link>
-          <Link href="/partnerships">{label(["Partnerships","Parteneriate"])}</Link>
-          <Link href="/industries">{label(["Industries","Industrii"])}</Link>
-          <Link href="/contact">{label(ui.contact)}</Link>
-        </div>
-        <div className={phase5.footerGroup}><strong>{label(["Legal","Informații legale"])}</strong>
-          <Link href="/privacy">{label(["Privacy policy","Politica de confidențialitate"])}</Link>
-          <Link href="/legal">{label(["Legal information","Informații legale"])}</Link>
-        </div>
-      </div>
-    </footer>
-  );
-}
 
 function Project({ project, locale }: { project: ProjectId; locale: Locale }) {
   const study = cases[project];
@@ -150,7 +59,7 @@ function Project({ project, locale }: { project: ProjectId; locale: Locale }) {
   );
 }
 
-export function Showroom({ page = "home", project, service, commercial, children, featuredDemo }: { page?: ShowroomPage; project?: ProjectId; service?: ContactService; commercial?: boolean; children?: React.ReactNode; featuredDemo?: boolean }) {
+export function Showroom({ page = "showroom", project, children, featuredDemo }: { page?: ShowroomPage; project?: ProjectId; children?: React.ReactNode; featuredDemo?: boolean }) {
   const { locale, routeLocale } = useLocale();
   const label = labels(locale);
   const currentPage = project || featuredDemo ? "showroom" : page;
@@ -160,11 +69,11 @@ export function Showroom({ page = "home", project, service, commercial, children
   return (
     <div className={style.site} data-b2b-showroom data-no-translate>
       <a className={style.skip} href="#showroom-content">{label(ui.skip)}</a>
-      <Header locale={locale} page={currentPage} isDemo={Boolean(project) || Boolean(featuredDemo)} />
+      <div className={siteStyles.chromeFrame}><SiteHeader locale={locale} /></div>
       <main id="showroom-content" tabIndex={-1}>
-        {children ?? (project ? <Project key={project} project={project} locale={locale} /> : page === "contact" ? <Phase5Contact locale={locale} service={service} commercial={Boolean(commercial)} /> : <Phase5Showroom locale={locale} />)}
+        {children ?? (project ? <Project key={project} project={project} locale={locale} /> : <Phase5Showroom locale={locale} />)}
       </main>
-      <Footer locale={locale} />
+      <div className={siteStyles.chromeFrame}><SiteFooter locale={locale} /></div>
     </div>
   );
 }

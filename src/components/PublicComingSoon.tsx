@@ -21,7 +21,7 @@ export function PublicComingSoon() {
         <div className="cs-bottom">
           <div className="cs-line" />
           <span>A BRIGHTER TOMORROW.</span>
-          <a href="mailto:hello@alvorem.ro">hello@alvorem.ro</a>
+          <a href="mailto:andrei@alvorem.ro">andrei@alvorem.ro</a>
         </div>
       </div>
 

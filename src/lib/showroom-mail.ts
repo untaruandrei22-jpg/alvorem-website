@@ -1,11 +1,13 @@
 import { Buffer } from "node:buffer";
-import { serviceOptions, workloadOptions } from "./showroom-contact-options.ts";
+import { isPhone, serviceOptions, workloadOptions } from "./showroom-contact-options.ts";
 
 export const commercialMailbox = "hello@alvorem.ro";
 export type Enquiry = {
   name: string;
   company: string;
+  /** Empty when the visitor left only a phone number. */
   email: string;
+  phone?: string;
   country: string;
   service: (typeof serviceOptions)[number];
   workload: (typeof workloadOptions)[number];
@@ -23,12 +25,14 @@ export function isReplyAddress(value: string) {
 }
 
 export function enquiryMime(enquiry: Enquiry) {
-  if (!isReplyAddress(enquiry.email)) throw new Error("Invalid reply address");
+  const phone = enquiry.phone ?? "";
+  if (enquiry.email ? !isReplyAddress(enquiry.email) : !isPhone(phone)) throw new Error("Invalid reply address");
   const ro = enquiry.locale === "ro";
   const fields = [
     [ro ? "Nume" : "Name", enquiry.name],
     [ro ? "Companie" : "Company", enquiry.company || (ro ? "Nespecificată" : "Not provided")],
-    ["Email", enquiry.email],
+    ["Email", enquiry.email || (ro ? "Nespecificat" : "Not provided")],
+    ...(phone ? [[ro ? "Telefon" : "Phone", phone]] : []),
     [ro ? "Țară" : "Country", enquiry.country || (ro ? "Nespecificată" : "Not provided")],
     [ro ? "Serviciu" : "Service", enquiry.service[ro ? 2 : 1]],
     [ro ? "Volum estimat" : "Estimated workload", enquiry.workload[ro ? 2 : 1]],
@@ -42,7 +46,7 @@ export function enquiryMime(enquiry: Enquiry) {
   return [
     `From: ALVOREM <${commercialMailbox}>`,
     `To: ${commercialMailbox}`,
-    `Reply-To: ${enquiry.email}`,
+    ...(enquiry.email ? [`Reply-To: ${enquiry.email}`] : []),
     ro ? "Subject: ALVOREM | Solicitare comerciala" : "Subject: ALVOREM | New business enquiry",
     "MIME-Version: 1.0",
     'Content-Type: text/plain; charset="UTF-8"',

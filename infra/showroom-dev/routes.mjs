@@ -1,4 +1,4 @@
-const pages = new Set(["/", "/showroom", "/about", "/contact", "/solutions", "/industries", "/business-performance-audit", "/partnerships", "/privacy", "/legal", "/robots.txt", "/sitemap.xml"]);
+const pages = new Set(["/", "/showroom", "/about", "/contact", "/solutions", "/industries", "/business-performance-audit", "/partnerships", "/pricing", "/privacy", "/legal", "/robots.txt", "/sitemap.xml"]);
 const showcase = /^\/showroom\/(executive|procurement|migration|monitoring|matching|finance|distribution)$/;
 
 export function canServeShowroom(pathname, method) {

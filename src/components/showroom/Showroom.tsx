@@ -93,6 +93,7 @@ function Footer({ locale }: { locale: Locale }) {
         <div className={phase5.footerGroup}><strong>{label(["Company","Companie"])}</strong>
           <Link href="/about">{label(["About ALVOREM","Despre ALVOREM"])}</Link>
           <Link href="/showroom">Showroom</Link>
+          <Link href="/pricing">{label(["Prices","Prețuri"])}</Link>
           <Link href="/partnerships">{label(["Partnerships","Parteneriate"])}</Link>
           <Link href="/industries">{label(["Industries","Industrii"])}</Link>
           <Link href="/contact">{label(ui.contact)}</Link>

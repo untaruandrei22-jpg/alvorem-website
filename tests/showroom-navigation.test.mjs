@@ -5,7 +5,7 @@ import { projectIds } from "../src/components/showroom/model.ts";
 import { navigation } from "../src/components/showroom/site-copy.ts";
 
 test("the bilingual commercial destinations and six existing case studies are reachable", () => {
-  assert.deepEqual(navigation.map(({ href }) => href), ["/", "/solutions", "/industries", "/business-performance-audit", "/showroom", "/partnerships", "/about", "/contact"]);
+  assert.deepEqual(navigation.map(({ href }) => href), ["/", "/solutions", "/industries", "/business-performance-audit", "/showroom", "/pricing", "/partnerships", "/about", "/contact"]);
   for (const { href, label } of navigation) {
     assert.equal(label.length, 2);
     assert(canServeShowroom(href, "GET"));

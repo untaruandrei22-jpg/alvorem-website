@@ -109,7 +109,7 @@ async function functional() {
     const focus=page.locator("[data-menu-toggle]");
     await focus.press("Enter");
     await page.locator("#site-navigation").waitFor();
-    assert.equal(await page.locator("#site-navigation a").count(),5);
+    assert.equal(await page.locator("#site-navigation a").count(),6);
     assert.ok(await page.evaluate(()=>document.activeElement?.closest("#site-navigation")));
     await page.keyboard.press("Escape");
     assert.equal(await focus.getAttribute("aria-expanded"),"false");

@@ -3,7 +3,7 @@ import { projectIds } from "../components/showroom/model.ts";
 export const publicOrigin = "https://alvorem.ro";
 export const businessPages = {
   "/": "home", "/solutions": "solutions", "/industries": "industries",
-  "/business-performance-audit": "audit", "/partnerships": "partnerships", "/about": "about",
+  "/business-performance-audit": "audit", "/partnerships": "partnerships", "/pricing": "pricing", "/about": "about",
 } as const;
 export const distributionPath = "/showroom/distribution";
 export const showroomPaths = [

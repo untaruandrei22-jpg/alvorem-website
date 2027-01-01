@@ -47,7 +47,7 @@ function SampleFiles({ locale }: { locale: ShowroomLocale }) {
   );
 }
 
-export function BusinessContent({ page, locale, showPrice = false }: { page: Exclude<BusinessPage, "home" | "solutions" | "about">; locale: ShowroomLocale; showPrice?: boolean }) {
+export function BusinessContent({ page, locale, showPrice = false }: { page: Exclude<BusinessPage, "home" | "solutions" | "about" | "pricing">; locale: ShowroomLocale; showPrice?: boolean }) {
   const t = localize(locale);
   const href = (path: string) => localizedPath(path, locale);
   const button = (path: string, label: Pair, alternative = false) => <Link className={alternative ? shell.secondary : shell.primary} href={href(path)}>{t(label)}</Link>;

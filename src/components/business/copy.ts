@@ -1,6 +1,6 @@
 export type Pair = readonly [string, string];
 type Section = readonly [Pair, Pair];
-export type BusinessPage = "home" | "solutions" | "industries" | "audit" | "partnerships" | "about";
+export type BusinessPage = "home" | "solutions" | "industries" | "audit" | "partnerships" | "about" | "pricing";
 
 export const tagline = "PEOPLE · TECH · A BRIGHTER TOMORROW";
 export const discovery: Pair = ["Request a 20-minute call", "Solicită o discuție de 20 de minute"];

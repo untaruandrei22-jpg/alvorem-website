@@ -334,6 +334,7 @@ function translateDocument(locale: "en" | "ro", pathname: string) {
   }
 
   document.querySelectorAll<HTMLElement>("[aria-label], [title], [placeholder], img[alt]").forEach((element) => {
+    if (element.closest("[data-no-translate]")) return;
     for (const attribute of ["aria-label", "title", "placeholder", "alt"] as const) {
       const current = element.getAttribute(attribute);
       if (!current) continue;

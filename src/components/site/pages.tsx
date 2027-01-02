@@ -84,7 +84,7 @@ function Home({ locale }: PageProps) {
       <div className={c("mt")}><Guarantee L={L}><Button href="/how-we-work" kind="k">{L("Vedeți cum lucrăm", "See how we work")}</Button></Guarantee></div>
     </section>
     <section className={c("night")}><div className={c("w sec two")}>
-      <div><h2>{L(<>Lucruri complicate, <em>explicate simplu.</em></>, <>Complicated things, <em>simply explained.</em></>)}</h2><p className={c("lead mute")}>{L("Fără stres. Folosiți ONE, întrebați ALVO și înțelegeți-vă mai bine afacerea.", "Stop stressing. Use ONE, ask ALVO and understand your business better.")}</p><p style={motto}>{L("ALVO răspunde. ONE verifică.", "ALVO answers. ONE checks.")}</p><div className={c("mt")}><Button href="/one">{L("Ce sunt ONE și ALVO?", "What are ONE and ALVO?")}</Button></div></div>
+      <div><h2>{L(<>Lucruri complicate, <em>explicate simplu.</em></>, <>Complicated things, <em>simply explained.</em></>)}</h2><p className={c("lead mute")}>{L("Fără stres. Folosiți ONE, întrebați ALVO și înțelegeți-vă mai bine afacerea.", "Stop stressing. Use ONE, ask ALVO and understand your business better.")}</p><p className={c("mute")} style={{ marginTop: 14 }}>{L("Nu vă adaptați dumneavoastră la aplicație. Aplicația se adaptează la firma dumneavoastră.", "You don’t adapt to the app. The app adapts to your company.")}</p><p style={motto}>{L("ALVO răspunde. ONE verifică.", "ALVO answers. ONE checks.")}</p><div className={c("mt")}><Button href="/one">{L("Ce sunt ONE și ALVO?", "What are ONE and ALVO?")}</Button></div></div>
       <AlvoExample locale={locale} />
     </div></section>
     <section className={c("price")} data-home-prices><div className={c("w sec")}>
@@ -153,13 +153,13 @@ function Pricing({ locale }: PageProps) {
   const price = (value: string, when: string, text: string) => <><p style={{ fontSize: 22, color: "var(--ink)" }}><b>{value}</b> <span className={c("mute")} style={{ fontSize: 16 }}>{when}</span></p><p>{text}</p></>;
   return <>
     <PageHead title={L(<>Prețuri clare pentru <em>cifre clare.</em></>, <>Clear prices for <em>clear numbers.</em></>)} lead={L("Începeți cu o singură verificare. Abonamentul îl luați doar dacă aveți nevoie de el.", "Start with a single check. Take the subscription only if you need it.")}>
-      <p className={c("nota")}>{L("ONE nu este încă disponibil. Acum discutăm cu primele firme.", "ONE is not available yet. We are talking to the first companies now.")}</p>
+      <p className={c("nota")}>{L("Nu vă adaptați dumneavoastră la aplicație. ONE se adaptează la firma dumneavoastră.", "You don’t adapt to the app. ONE adapts to your company.")}</p>
     </PageHead>
     <section className={c("band")}><div className={c("w sec")}>
       <h2>{L("Plătiți pentru trei lucruri", "You pay for three things")}</h2>
       <Steps items={[
         [L("Verificarea", "The check"), price(m(fees.audit), L("o singură dată", "once"), L("Comparăm două fișiere dintr-o lună închisă. Primiți lista cu ce nu se potrivește și ce e de reparat.", "We compare two files from a closed month. You get the list of what doesn’t match and what to fix."))],
-        [L("Pregătirea", "The setup"), price(L("Preț fix", "Fixed price"), L("o singură dată", "once"), L("Pregătim ONE pentru programele dumneavoastră. Aflați prețul înainte să începem.", "We prepare ONE for your programs. You know the price before we start."))],
+        [L("Pregătirea", "The setup"), price(L("Preț fix", "Fixed price"), L("o singură dată", "once"), L("Adaptăm ONE la programele și nevoile firmei dumneavoastră. Aflați prețul înainte să începem.", "We adapt ONE to your programs and your company’s needs. You know the price before we start."))],
         [L("Abonamentul", "The subscription"), price(L("de la ", "from ") + m(plans[0].price), L("pe lună", "a month"), L("ONE repetă verificarea, ca diferențele noi să nu se adune.", "ONE repeats the check, so new differences don’t pile up."))],
       ]} />
       <p className={c("mt")}>{L("Nu sunteți obligat să luați abonamentul. Dacă verificarea arată că nu aveți nevoie de el, vă spunem.", "You don’t have to take the subscription. If the check shows you don’t need it, we will tell you.")}</p>
@@ -185,8 +185,8 @@ function Pricing({ locale }: PageProps) {
       [L("Ce poate costa în plus?", "What could cost extra?"), L(`Încă o sursă: ${m(fees.source)} pe lună. Mai multă muncă decât include planul: ${m(fees.hour)} pe oră. Stabilim mereu înainte, împreună.`, `One more source: ${m(fees.source)} a month. More work than your plan includes: ${m(fees.hour)} an hour. We always agree on it first.`)],
       [L("Pot să renunț?", "Can I stop?"), L("Da. Prima perioadă este de 3 luni. Apoi continuați de la o lună la alta.", "Yes. The first period is 3 months. After that you continue month by month.")],
       [L("Trebuie să schimb programele pe care le am?", "Do I have to change my programs?"), L("Nu. Salvați câte un fișier din fiecare program, iar ONE le citește.", "No. You save a file from each program, and ONE reads them.")],
-      [L("ALVO este inclus?", "Is ALVO included?"), L("Nu încă. ALVO este în pregătire și va avea un preț separat.", "Not yet. ALVO is in preparation and will be priced separately.")],
-      [L("Se vor schimba prețurile?", "Will these prices change?"), L("Se pot schimba până la lansarea ONE. Contează prețul din oferta scrisă.", "They may, until ONE launches. The price in your written offer is the one that counts.")],
+      [L("ALVO este inclus?", "Is ALVO included?"), L("Nu. ALVO are un preț separat, pe care îl aflați înainte să începem. Îl puteți încerca în demo, la discuție.", "No. ALVO is priced separately, and you know the price before we start. You can try it in the demo, on the call.")],
+      [L("Se vor schimba prețurile?", "Will these prices change?"), L("Cele de pe site se pot schimba. Contează prețul din oferta scrisă.", "The ones on the site may change. The price in your written offer is the one that counts.")],
     ]} /></section>
     <Closing L={L} />
   </>;
@@ -196,12 +196,12 @@ function One({ locale }: PageProps) {
   const L = say(locale);
   const text = { margin: "10px 0 16px" };
   return <>
-    <PageHead title={L(<>ONE compară. <em>ALVO explică.</em></>, <>ONE compares. <em>ALVO explains.</em></>)} lead={L("Instrumentele cu care lucrăm și pe care le veți putea folosi și dumneavoastră, când aveți nevoie de răspuns în fiecare lună.", "The tools we work with, and that you will be able to use too when you need the answer every month.")}>
-      <p className={c("nota")}>{L("ONE nu este încă disponibil. Acum discutăm cu primele firme.", "ONE is not available yet. We are talking to the first companies now.")}</p>
+    <PageHead title={L(<>ONE compară. <em>ALVO explică.</em></>, <>ONE compares. <em>ALVO explains.</em></>)} lead={L("Nu vă vindem o aplicație la care să vă adaptați. Aplicația noastră se adaptează la nevoile firmei dumneavoastră.", "We don’t sell you an app you have to adapt to. Our app adapts to what your company needs.")}>
+      <p className={c("nota")}>{L("Demo-ul funcționează, iar ALVO răspunde în el cu AI real. Îl încercați la discuție.", "The demo works, and ALVO answers in it with real AI. You try it on the call.")}</p>
     </PageHead>
     <section className={c("w")}><div className={c("two top")}>
       <div className={c("card")}><h2>ONE</h2><p className={c("mute")} style={text}>{L("Aplicația care pune sursele față în față.", "The app that puts your sources side by side.")}</p><List items={L(["Arată fiecare diferență, cu documentul ei", "Transformă problemele în sarcini", "Face rapoarte doar din cifre verificate"], ["Shows every difference, with its document", "Turns problems into tasks", "Builds reports only from checked numbers"])} /></div>
-      <div className={c("card")}><h2>ALVO</h2><p className={c("mute")} style={text}>{L("Puntea dintre afacerea dumneavoastră și AI.", "The bridge between your business and AI.")} <b style={{ color: "var(--em)" }}>{L("În pregătire.", "In preparation.")}</b></p><List items={L(["Întrebați în cuvintele dumneavoastră", "Răspunde din cifrele verificate și arată sursa", "Memoria lui stă în spațiul dumneavoastră privat"], ["Ask in your own words", "Answers from checked numbers and shows the source", "Its memory stays in your private space"])} /></div>
+      <div className={c("card")}><h2>ALVO</h2><p className={c("mute")} style={text}>{L("Puntea dintre afacerea dumneavoastră și AI.", "The bridge between your business and AI.")} <b style={{ color: "var(--em)" }}>{L("În demo răspunde deja cu AI real.", "In the demo it already answers with real AI.")}</b></p><List items={L(["Întrebați în cuvintele dumneavoastră", "Răspunde din cifrele verificate și arată sursa", "Memoria lui stă în spațiul dumneavoastră privat"], ["Ask in your own words", "Answers from checked numbers and shows the source", "Its memory stays in your private space"])} /></div>
     </div></section>
     <section className={c("night")} style={gapAbove}><div className={c("w sec two top")}>
       <div><h2>{L(<>Încercați o <em>întrebare</em></>, <>Try a <em>question</em></>)}</h2><p className={c("lead mute")}>{L("Fără stres și fără termeni tehnici.", "No stress and no technical terms.")}</p><p style={motto}>{L("ALVO răspunde. ONE verifică.", "ALVO answers. ONE checks.")}</p></div>
